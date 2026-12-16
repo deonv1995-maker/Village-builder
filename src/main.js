@@ -1,11 +1,13 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {createInput} from './input.js?v=0.0.12a';
+import {createInput} from './input.js?v=0.0.13';
 import {createSettings} from './settings.js?v=0.0.10';
 import {createJump} from './jump.js?v=0.0.6';
 import {createStance} from './stance.js?v=0.0.6';
-import {createInventory} from './inventory.js?v=0.0.11';
-import {createInventoryUI} from './inventory-ui.js?v=0.0.11';
+import {createInventory} from './inventory.js?v=0.0.13';
+import {createInventoryUI} from './inventory-ui.js?v=0.0.13';
 import {createFunctionsUI} from './functions-ui.js?v=0.0.12';
+import {createResources} from './resources.js?v=0.0.13';
+import {createInteraction} from './interaction.js?v=0.0.13';
 const settings=createSettings();
 const functionsUI=createFunctionsUI();
 const inventory=createInventory();
@@ -20,8 +22,11 @@ camera.rotation.order='YXZ';camera.position.set(0,config.eyeHeight,0);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(config.worldSize,config.worldSize),new THREE.MeshBasicMaterial({color:0x829e65}));ground.rotation.x=-Math.PI/2;scene.add(ground);
 const grid=new THREE.GridHelper(config.worldSize,100,0x637d4c,0x718b57);grid.position.y=0.005;scene.add(grid);
-const input=createInput(renderer.domElement,(dx,dy)=>{camera.rotation.y-=dx*config.lookSensitivity*settings.horizontalMultiplier;camera.rotation.x=THREE.MathUtils.clamp(camera.rotation.x-dy*config.lookSensitivity*settings.verticalMultiplier,-1.45,1.45);},isPaused,()=>{if(!stance.crouched)jump.request();},()=>{if(jump.grounded){stance.toggle();const status=document.querySelector('#stance-status');if(status)status.textContent=stance.crouched?'CROUCHED':'STANDING';}},()=>inventoryUI.show(),()=>functionsUI.show());
+scene.add(new THREE.HemisphereLight(0xffffff,0x68734b,2));const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(4,8,3);scene.add(sun);
+const resources=createResources(THREE,scene,config.worldSize);
+const interaction=createInteraction(THREE,scene,camera,resources,inventory);
+const input=createInput(renderer.domElement,(dx,dy)=>{camera.rotation.y-=dx*config.lookSensitivity*settings.horizontalMultiplier;camera.rotation.x=THREE.MathUtils.clamp(camera.rotation.x-dy*config.lookSensitivity*settings.verticalMultiplier,-1.45,1.45);},isPaused,()=>{if(!stance.crouched)jump.request();},()=>{if(jump.grounded){stance.toggle();const status=document.querySelector('#stance-status');if(status)status.textContent=stance.crouched?'CROUCHED':'STANDING';}},()=>inventoryUI.show(),()=>functionsUI.show(),()=>interaction.collect());
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 let last=performance.now();const forward=new THREE.Vector3(),right=new THREE.Vector3();
-function frame(now){const dt=Math.min((now-last)/1000,0.05);last=now;const m=input.read();const yaw=camera.rotation.y;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,m.y*config.speed*stance.speedMultiplier*dt).addScaledVector(right,m.x*config.speed*stance.speedMultiplier*dt);const limit=config.worldSize/2-1;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-limit,limit);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-limit,limit);camera.position.y=stance.step(isPaused()?0:dt)+jump.step(isPaused()?0:dt);renderer.render(scene,camera);requestAnimationFrame(frame);}
+function frame(now){const dt=Math.min((now-last)/1000,0.05);last=now;const m=input.read();const yaw=camera.rotation.y;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,m.y*config.speed*stance.speedMultiplier*dt).addScaledVector(right,m.x*config.speed*stance.speedMultiplier*dt);const limit=config.worldSize/2-1;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-limit,limit);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-limit,limit);camera.position.y=stance.step(isPaused()?0:dt)+jump.step(isPaused()?0:dt);interaction.update(isPaused());renderer.render(scene,camera);requestAnimationFrame(frame);}
 document.querySelector('#error').textContent='';requestAnimationFrame(frame);
