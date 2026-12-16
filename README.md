@@ -27,3 +27,6 @@ Crouch recognition uses 28 CSS pixels and a 1.25 vertical-to-horizontal ratio. A
 
 ## v0.0.7
 Stationary hold-to-look activates after 100 ms. Predominantly vertical motion exceeding the 12 px hold tolerance before that deadline reserves the gesture window (200 ms upward, 350 ms downward); existing swipe distances and direction ratios remain unchanged. Mobile tuning pending.
+
+## v0.0.8
+Independent horizontal (yaw) and vertical (pitch) sensitivity sliders, 25–250% in 5% increments. Each axis persists separately; missing axis values inherit the legacy sensitivity. Gesture timing, movement and physics unchanged. Mobile testing pending.
