@@ -21,3 +21,6 @@ Left touch starts in a pending state. Hold still for 200 ms (12 CSS pixel tolera
 
 ## v0.0.5
 Quick downward swipe toggles crouch using the same 200 ms / 48 CSS pixel gesture classifier as jump. Hold-to-look remains unchanged. Stance controller smoothly transitions eye height from 1.7 m to 1.05 m at 3 m/s; crouch walking speed is 50% of normal. C toggles on desktop. Jump is disabled while crouched; stance changes require grounded state. Options freeze stance transitions. Mobile testing pending.
+
+## v0.0.6
+Crouch recognition uses 28 CSS pixels and a 1.25 vertical-to-horizontal ratio. A downward gesture started before the 200 ms hold deadline has up to 350 ms to complete; stationary hold and upward jump retain their previous thresholds. HUD shows stance. Versioned entry and changed gameplay module imports avoid stale cached modules. Actual device failure cause not reproduced; mobile retest required.
