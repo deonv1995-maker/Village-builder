@@ -33,3 +33,6 @@ Independent horizontal (yaw) and vertical (pitch) sensitivity sliders, 25–250%
 
 ## v0.0.9
 Correct stale v0.0.7 entry module reference left in v0.0.8 HTML; refresh settings module URL, explicitly initialize menu closed, and define overlay stacking. Compact slider spacing for landscape. Actual device retest pending.
+
+## v0.0.10
+Both sensitivity sliders now support 25–500% in 5% increments. Defaults and saved values unchanged.
