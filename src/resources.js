@@ -1,17 +1,17 @@
 import {ITEMS} from './items.js?v=0.0.14';
-import {createTrees} from './trees.js?v=0.0.14';
+import {createTrees} from './trees.js?v=0.0.15';
 export function createResources(THREE,scene,worldSize){
  const root=new THREE.Group();scene.add(root);
- const geometries={stone:new THREE.DodecahedronGeometry(.24,0),stick:new THREE.BoxGeometry(.65,.09,.12),grass:new THREE.ConeGeometry(.20,.48,5)};
+ const geometries={stone:new THREE.DodecahedronGeometry(.24,0),stick:new THREE.BoxGeometry(.65,.09,.12),grass:new THREE.ConeGeometry(.20,.48,5),log:new THREE.CylinderGeometry(.18,.20,1.05,9)};
  const materials=Object.fromEntries(Object.values(ITEMS).filter(d=>geometries[d.id]).map(d=>[d.id,new THREE.MeshLambertMaterial({color:d.color})]));
  function spawn(id,x,z,angle=0){
- const mesh=new THREE.Mesh(geometries[id],materials[id]);mesh.position.set(x,id==='stone'?.14:id==='stick'?.055:.24,z);mesh.rotation.y=angle;if(id==='stone')mesh.scale.set(1,.65,.85);mesh.userData.itemId=id;root.add(mesh);
+ const mesh=new THREE.Mesh(geometries[id],materials[id]);mesh.position.set(x,id==='stone'?.14:id==='stick'?.055:id==='log'?.20:.24,z);mesh.rotation.y=angle;if(id==='log'){mesh.rotation.order='YXZ';mesh.rotation.z=Math.PI/2;}if(id==='stone')mesh.scale.set(1,.65,.85);mesh.userData.itemId=id;root.add(mesh);
  }
- const ids=Object.keys(geometries);
+ const ids=['stone','stick','grass'];
  // Starter resources are close to the initial camera; remaining resources are spread across the plane.
  ids.forEach((id,i)=>spawn(id,(i-1)*.85,-2.2,i));
  let seed=12345;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
  for(let i=0;i<150;i++){const radius=i<60?18:worldSize/2-3;const x=(random()*2-1)*radius,z=(random()*2-1)*radius;if(Math.hypot(x,z)<3)continue;spawn(ids[i%ids.length],x,z,random()*Math.PI*2);}
- createTrees(THREE,root,worldSize);
- return {root,remove(mesh){root.remove(mesh);}};
+ const trees=createTrees(THREE,root,worldSize,(x,z,angle)=>spawn('log',x,z,angle));
+ return {root,remove(mesh){root.remove(mesh);},fell:trees.fell,step:trees.step};
 }
