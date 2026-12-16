@@ -1,5 +1,6 @@
-export function createInput(element,onLook,isPaused=()=>false,onJump=()=>{}){
+export function createInput(element,onLook,isPaused=()=>false,onJump=()=>{},onCrouch=()=>{}){
  const HOLD_MS=200, SWIPE_DISTANCE=48, HOLD_SLOP=12;
+ function swipe(dx,dy,elapsed){if(elapsed>=HOLD_MS||Math.abs(dy)<SWIPE_DISTANCE||Math.abs(dy)<Math.abs(dx)*1.8)return false;if(dy<0)onJump();else onCrouch();return true;}
  const move={x:0,y:0}; const keys=new Set(); let walking=null,looking=null;
  const stick=document.querySelector('#stick'),knob=document.querySelector('#knob');
  element.addEventListener('pointerdown',e=>{
@@ -14,7 +15,7 @@ export function createInput(element,onLook,isPaused=()=>false,onJump=()=>{}){
  if(looking?.id===e.pointerId){
  const p=looking,dx=e.clientX-p.startX,dy=e.clientY-p.startY,elapsed=performance.now()-p.startTime;
  if(p.mode==='pending'){
- if(elapsed<HOLD_MS&&dy<=-SWIPE_DISTANCE&&-dy>=Math.abs(dx)*1.8){p.mode='jump';onJump();}
+ if(swipe(dx,dy,elapsed)){p.mode='consumed';}
  else if(elapsed>=HOLD_MS){p.mode=p.moved?'blocked':'look';if(p.mode==='look')onLook(e.clientX-p.x,e.clientY-p.y);}
  else if(Math.hypot(dx,dy)>HOLD_SLOP)p.moved=true;
  }else if(p.mode==='look')onLook(e.clientX-p.x,e.clientY-p.y);
@@ -22,9 +23,9 @@ export function createInput(element,onLook,isPaused=()=>false,onJump=()=>{}){
  }
  if(walking?.id===e.pointerId){let x=e.clientX-walking.x,y=e.clientY-walking.y;const scale=Math.max(50,Math.hypot(x,y));move.x=x/scale;move.y=-y/scale;knob.style.transform='translate(calc(-50% + '+move.x*50+'px),calc(-50% + '+(-move.y*50)+'px))';}
  });
- function release(e){if(looking?.id===e.pointerId){const p=looking;if(e.type==='pointerup'&&!isPaused()&&p.mode==='pending'){const dx=e.clientX-p.startX,dy=e.clientY-p.startY;if(performance.now()-p.startTime<HOLD_MS&&dy<=-SWIPE_DISTANCE&&-dy>=Math.abs(dx)*1.8)onJump();}looking=null;}if(walking?.id===e.pointerId){walking=null;move.x=move.y=0;stick.style.display='none';knob.style.transform='translate(-50%,-50%)';}}
+ function release(e){if(looking?.id===e.pointerId){const p=looking;if(e.type==='pointerup'&&!isPaused()&&p.mode==='pending'){const dx=e.clientX-p.startX,dy=e.clientY-p.startY;swipe(dx,dy,performance.now()-p.startTime);}looking=null;}if(walking?.id===e.pointerId){walking=null;move.x=move.y=0;stick.style.display='none';knob.style.transform='translate(-50%,-50%)';}}
  for(const event of ['pointerup','pointercancel','lostpointercapture'])element.addEventListener(event,release);
- addEventListener('keydown',e=>{if(!isPaused()){if(e.code==='Space'&&!e.repeat){e.preventDefault();onJump();}keys.add(e.code);}});addEventListener('keyup',e=>keys.delete(e.code));
+ addEventListener('keydown',e=>{if(!isPaused()){if(e.code==='Space'&&!e.repeat){e.preventDefault();onJump();}if(e.code==='KeyC'&&!e.repeat)onCrouch();keys.add(e.code);}});addEventListener('keyup',e=>keys.delete(e.code));
  function reset(){keys.clear();walking=looking=null;move.x=move.y=0;stick.style.display='none';knob.style.transform='translate(-50%,-50%)';}
  addEventListener('blur',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
  return {read(){if(isPaused()){reset();return {x:0,y:0};}if(looking?.mode==='pending'&&performance.now()-looking.startTime>=HOLD_MS)looking.mode=looking.moved?'blocked':'look';let x=move.x+Number(keys.has('KeyD'))-Number(keys.has('KeyA')),y=move.y+Number(keys.has('KeyW'))-Number(keys.has('KeyS'));const n=Math.max(1,Math.hypot(x,y));return {x:x/n,y:y/n};}};
