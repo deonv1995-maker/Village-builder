@@ -1,4 +1,4 @@
-const DEFAULT=100, MIN=25, MAX=250, STEP=5, KEY='village-builder.lookSensitivity';
+const DEFAULT=100, MIN=25, MAX=500, STEP=5, KEY='village-builder.lookSensitivity';
 function load(key,fallback){try{const saved=localStorage.getItem(key);if(saved!==null&&Number.isFinite(Number(saved)))return Math.max(MIN,Math.min(MAX,Math.round(Number(saved)/STEP)*STEP));}catch{}return fallback;}
 export function createSettings(){
  const legacy=load(KEY,DEFAULT);
