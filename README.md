@@ -42,3 +42,6 @@ Right swipe on left touch zone opens inventory (40 CSS px, 1.5 horizontal ratio,
 
 ## v0.0.12
 Left swipe opens functions wheel, sharing the right swipe's 40 px / 1.5 ratio / 250 ms reserved horizontal gesture timing. F opens/closes on desktop. Crafting, Building and Tools open separate placeholder panels with Back and Close. Character controls pause and options are disabled while open. No crafting, construction or equipment mechanics yet.
+
+## v0.0.13
+Collectible stones, sticks and grass use shared item definitions, deterministic resource placement, center ray targeting within 2.5 m, yellow outline and pickup prompt. Right tap (250 ms, <=10 CSS px movement) collects; drag walks; E collects on desktop. Inventory stacks up to 50 per slot, rejects pickup when full. Resources and inventory reset on reload; no respawn or persistence yet. Mobile testing pending.
