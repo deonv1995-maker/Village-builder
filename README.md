@@ -54,3 +54,6 @@ Independent first-person viewmodel render pass: low-poly arms, held stone axe, w
 
 ## v0.0.16
 Accepted chops trigger a damped 240 ms upper-trunk shake (2 degree maximum), final chop blends impact into fall. Tree trunk pivots above a 0.32 m fixed stump. After felling, stump retains a cut surface and growth rings; targeting ignores stumps, which remain non-harvestable. Three physical logs still spawn once per felled tree. No stump collision, removal, regrowth or persistence yet.
+
+## v0.0.17
+Correct first-person axe orientation: stone head offset and resting handle tilt face inward toward screen center. Grip origin and gameplay unchanged.
