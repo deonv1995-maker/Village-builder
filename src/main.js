@@ -1,6 +1,6 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {createInput} from './input.js?v=0.0.7';
-import {createSettings} from './settings.js?v=0.0.8';
+import {createSettings} from './settings.js?v=0.0.9';
 import {createJump} from './jump.js?v=0.0.6';
 import {createStance} from './stance.js?v=0.0.6';
 const settings=createSettings();
