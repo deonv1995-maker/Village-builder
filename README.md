@@ -48,3 +48,6 @@ Collectible stones, sticks and grass use shared item definitions, deterministic 
 
 ## v0.0.14
 Data-driven stone axe recipe (1 stone + 1 stick), atomic inventory exchanges, unique tool instances with durability, equipment selection via Tools, HUD equipped tool status. Trees have 100 health; axe deals 20 damage, wears 1 per accepted chop, 300 ms cooldown. Felling adds 3 logs atomically and removes tree; full inventory blocks final chop without wear. Axe breaks at zero and unequips. Trees are static low-poly models without collision or falling animation. No persistence yet.
+
+## v0.0.15
+Independent first-person viewmodel render pass: low-poly arms, held stone axe, walking bob and accepted-chop swing. Tree health bar; depleted trees become non-interactable and rotate away from player over 1.1 s, then spawn three individual collectible logs along the fall direction. Logs are not random starter resources or automatically awarded. Existing pickup range, tool durability and recipe unchanged. Falling animation pauses with menus; no physics collision or persistence yet.
