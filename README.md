@@ -39,3 +39,6 @@ Both sensitivity sliders now support 25–500% in 5% increments. Defaults and sa
 
 ## v0.0.11
 Right swipe on left touch zone opens inventory (40 CSS px, 1.5 horizontal ratio, starts within 100 ms and completes within 250 ms if reserved). I opens/closes on desktop; Escape or Close dismisses. Inventory model and UI separated, 24 empty slots, no item acquisition or persistence yet. Inventory and settings mutually exclusive; character input and vertical simulation paused while open. Mobile testing pending.
+
+## v0.0.12
+Left swipe opens functions wheel, sharing the right swipe's 40 px / 1.5 ratio / 250 ms reserved horizontal gesture timing. F opens/closes on desktop. Crafting, Building and Tools open separate placeholder panels with Back and Close. Character controls pause and options are disabled while open. No crafting, construction or equipment mechanics yet.
