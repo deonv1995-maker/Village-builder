@@ -6,10 +6,11 @@ import {createStance} from './stance.js?v=0.0.6';
 import {createInventory} from './inventory.js?v=0.0.14';
 import {createInventoryUI} from './inventory-ui.js?v=0.0.14';
 import {createFunctionsUI} from './functions-ui.js?v=0.0.14';
-import {createResources} from './resources.js?v=0.0.14';
-import {createInteraction} from './interaction.js?v=0.0.14';
+import {createResources} from './resources.js?v=0.0.15';
+import {createInteraction} from './interaction.js?v=0.0.15';
 import {createCrafting} from './crafting.js?v=0.0.14';
 import {createEquipment} from './equipment.js?v=0.0.14';
+import {createViewmodel} from './viewmodel.js?v=0.0.15';
 const settings=createSettings();
 const inventory=createInventory();
 const crafting=createCrafting(inventory),equipment=createEquipment(inventory);
@@ -28,9 +29,10 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(config.worldSize,config.worl
 const grid=new THREE.GridHelper(config.worldSize,100,0x637d4c,0x718b57);grid.position.y=0.005;scene.add(grid);
 scene.add(new THREE.HemisphereLight(0xffffff,0x68734b,2));const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(4,8,3);scene.add(sun);
 const resources=createResources(THREE,scene,config.worldSize);
-const interaction=createInteraction(THREE,scene,camera,resources,inventory,equipment);
+const viewmodel=createViewmodel(THREE,renderer,camera);
+const interaction=createInteraction(THREE,scene,camera,resources,inventory,equipment,{onChop:()=>viewmodel.chop()});
 const input=createInput(renderer.domElement,(dx,dy)=>{camera.rotation.y-=dx*config.lookSensitivity*settings.horizontalMultiplier;camera.rotation.x=THREE.MathUtils.clamp(camera.rotation.x-dy*config.lookSensitivity*settings.verticalMultiplier,-1.45,1.45);},isPaused,()=>{if(!stance.crouched)jump.request();},()=>{if(jump.grounded){stance.toggle();const status=document.querySelector('#stance-status');if(status)status.textContent=stance.crouched?'CROUCHED':'STANDING';}},()=>inventoryUI.show(),()=>functionsUI.show(),()=>interaction.collect());
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 let last=performance.now();const forward=new THREE.Vector3(),right=new THREE.Vector3();
-function frame(now){const dt=Math.min((now-last)/1000,0.05);last=now;const m=input.read();const yaw=camera.rotation.y;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,m.y*config.speed*stance.speedMultiplier*dt).addScaledVector(right,m.x*config.speed*stance.speedMultiplier*dt);const limit=config.worldSize/2-1;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-limit,limit);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-limit,limit);camera.position.y=stance.step(isPaused()?0:dt)+jump.step(isPaused()?0:dt);const tool=equipment.active;toolStatus.textContent=tool?tool.icon+' '+tool.name+' '+tool.durability+'/'+tool.maxDurability:'Bare hands';interaction.update(isPaused());renderer.render(scene,camera);requestAnimationFrame(frame);}
+function frame(now){const dt=Math.min((now-last)/1000,0.05);last=now;const m=input.read();const yaw=camera.rotation.y;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,m.y*config.speed*stance.speedMultiplier*dt).addScaledVector(right,m.x*config.speed*stance.speedMultiplier*dt);const limit=config.worldSize/2-1;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-limit,limit);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-limit,limit);camera.position.y=stance.step(isPaused()?0:dt)+jump.step(isPaused()?0:dt);const tool=equipment.active;toolStatus.textContent=tool?tool.icon+' '+tool.name+' '+tool.durability+'/'+tool.maxDurability:'Bare hands';resources.step(isPaused()?0:dt);interaction.update(isPaused());renderer.render(scene,camera);viewmodel.render(dt,Math.hypot(m.x,m.y),tool,isPaused());requestAnimationFrame(frame);}
 document.querySelector('#error').textContent='';requestAnimationFrame(frame);
