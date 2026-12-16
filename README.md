@@ -51,3 +51,6 @@ Data-driven stone axe recipe (1 stone + 1 stick), atomic inventory exchanges, un
 
 ## v0.0.15
 Independent first-person viewmodel render pass: low-poly arms, held stone axe, walking bob and accepted-chop swing. Tree health bar; depleted trees become non-interactable and rotate away from player over 1.1 s, then spawn three individual collectible logs along the fall direction. Logs are not random starter resources or automatically awarded. Existing pickup range, tool durability and recipe unchanged. Falling animation pauses with menus; no physics collision or persistence yet.
+
+## v0.0.16
+Accepted chops trigger a damped 240 ms upper-trunk shake (2 degree maximum), final chop blends impact into fall. Tree trunk pivots above a 0.32 m fixed stump. After felling, stump retains a cut surface and growth rings; targeting ignores stumps, which remain non-harvestable. Three physical logs still spawn once per felled tree. No stump collision, removal, regrowth or persistence yet.
