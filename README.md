@@ -12,3 +12,6 @@ Independent mobile-first browser game. v0.0.1: first-person movement foundation.
 
 ## v0.0.2
 Top-right options menu with live look sensitivity (25–250%, default 100% preserves original speed). Settings persist locally when storage is available. Movement and look input are suspended while options are open. Settings controller is isolated in src/settings.js. Mobile menu testing pending.
+
+## v0.0.3
+Jump via a left-side upward touch swipe of at least 48 CSS pixels within 180 ms, predominantly vertical. Candidate upward gestures briefly defer camera movement; recognized jumps consume that touch until release. Desktop Space also jumps. Vertical controller uses gravity 9.81 m/s² and 0.65 m jump height, no double jumps, freezes in options. Horizontal movement remains available airborne. Mobile gesture tuning pending.
