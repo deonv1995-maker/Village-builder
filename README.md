@@ -36,3 +36,6 @@ Correct stale v0.0.7 entry module reference left in v0.0.8 HTML; refresh setting
 
 ## v0.0.10
 Both sensitivity sliders now support 25–500% in 5% increments. Defaults and saved values unchanged.
+
+## v0.0.11
+Right swipe on left touch zone opens inventory (40 CSS px, 1.5 horizontal ratio, starts within 100 ms and completes within 250 ms if reserved). I opens/closes on desktop; Escape or Close dismisses. Inventory model and UI separated, 24 empty slots, no item acquisition or persistence yet. Inventory and settings mutually exclusive; character input and vertical simulation paused while open. Mobile testing pending.
