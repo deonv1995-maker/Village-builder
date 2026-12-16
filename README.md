@@ -18,3 +18,6 @@ Jump via a left-side upward touch swipe of at least 48 CSS pixels within 180 ms,
 
 ## v0.0.4
 Left touch starts in a pending state. Hold still for 200 ms (12 CSS pixel tolerance) to activate look until release. A predominantly upward 48 pixel swipe before 200 ms triggers jump and consumes the touch. Other early drags are blocked until release if they exceed hold tolerance. Pending or consumed gestures never rotate the camera. Mouse look remains immediate. Jump physics and right movement unchanged.
+
+## v0.0.5
+Quick downward swipe toggles crouch using the same 200 ms / 48 CSS pixel gesture classifier as jump. Hold-to-look remains unchanged. Stance controller smoothly transitions eye height from 1.7 m to 1.05 m at 3 m/s; crouch walking speed is 50% of normal. C toggles on desktop. Jump is disabled while crouched; stance changes require grounded state. Options freeze stance transitions. Mobile testing pending.
