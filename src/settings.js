@@ -4,8 +4,9 @@ export function createSettings(){
  const legacy=load(KEY,DEFAULT);
  const values={horizontal:load(KEY+'.horizontal',legacy),vertical:load(KEY+'.vertical',legacy)};
  const button=document.querySelector('#options'),panel=document.querySelector('#settings');
- function setOpen(open){panel.hidden=!open;button.setAttribute('aria-expanded',String(open));if(open)document.activeElement?.blur();}
+ function setOpen(open){panel.hidden=!open;button.setAttribute('aria-expanded',String(open));if(open)document.activeElement?.blur?.();}
  if(button&&panel){
+ setOpen(false);
  button.addEventListener('click',()=>setOpen(panel.hidden));
  document.querySelector('#resume')?.addEventListener('click',()=>setOpen(false));
  for(const axis of Object.keys(values)){
