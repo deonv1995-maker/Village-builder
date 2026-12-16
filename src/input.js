@@ -1,7 +1,7 @@
 export function createInput(element,onLook,isPaused=()=>false,onJump=()=>{},onCrouch=()=>{},onInventory=()=>{},onFunctions=()=>{}){
  const HOLD_MS=100, JUMP_MS=200, CROUCH_MS=350, MENU_SWIPE_MS=250, SWIPE_DISTANCE=48, HOLD_SLOP=12;
  function deadline(p){return p.horizontalStarted?MENU_SWIPE_MS:p.downStarted?CROUCH_MS:p.upStarted?JUMP_MS:HOLD_MS;}
- function swipe(dx,dy,elapsed,p){if(Math.abs(dx)>=40&&Math.abs(dx)>=Math.abs(dy)*1.5&&elapsed<(p.rightStarted?MENU_SWIPE_MS:HOLD_MS)){if(dx>0)onInventory();else onFunctions();return true;}if(dy<0){if(elapsed>=(p.upStarted?JUMP_MS:HOLD_MS)||-dy<SWIPE_DISTANCE||-dy<Math.abs(dx)*1.8)return false;onJump();}else{if(elapsed>=(p.downStarted?CROUCH_MS:HOLD_MS)||dy<28||dy<Math.abs(dx)*1.25)return false;onCrouch();}return true;}
+ function swipe(dx,dy,elapsed,p){if(Math.abs(dx)>=40&&Math.abs(dx)>=Math.abs(dy)*1.5&&elapsed<(p.horizontalStarted?MENU_SWIPE_MS:HOLD_MS)){if(dx>0)onInventory();else onFunctions();return true;}if(dy<0){if(elapsed>=(p.upStarted?JUMP_MS:HOLD_MS)||-dy<SWIPE_DISTANCE||-dy<Math.abs(dx)*1.8)return false;onJump();}else{if(elapsed>=(p.downStarted?CROUCH_MS:HOLD_MS)||dy<28||dy<Math.abs(dx)*1.25)return false;onCrouch();}return true;}
  const move={x:0,y:0}; const keys=new Set(); let walking=null,looking=null;
  const stick=document.querySelector('#stick'),knob=document.querySelector('#knob');
  element.addEventListener('pointerdown',e=>{
