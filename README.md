@@ -45,3 +45,6 @@ Left swipe opens functions wheel, sharing the right swipe's 40 px / 1.5 ratio / 
 
 ## v0.0.13
 Collectible stones, sticks and grass use shared item definitions, deterministic resource placement, center ray targeting within 2.5 m, yellow outline and pickup prompt. Right tap (250 ms, <=10 CSS px movement) collects; drag walks; E collects on desktop. Inventory stacks up to 50 per slot, rejects pickup when full. Resources and inventory reset on reload; no respawn or persistence yet. Mobile testing pending.
+
+## v0.0.14
+Data-driven stone axe recipe (1 stone + 1 stick), atomic inventory exchanges, unique tool instances with durability, equipment selection via Tools, HUD equipped tool status. Trees have 100 health; axe deals 20 damage, wears 1 per accepted chop, 300 ms cooldown. Felling adds 3 logs atomically and removes tree; full inventory blocks final chop without wear. Axe breaks at zero and unequips. Trees are static low-poly models without collision or falling animation. No persistence yet.
