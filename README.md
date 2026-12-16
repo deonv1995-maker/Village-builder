@@ -30,3 +30,6 @@ Stationary hold-to-look activates after 100 ms. Predominantly vertical motion ex
 
 ## v0.0.8
 Independent horizontal (yaw) and vertical (pitch) sensitivity sliders, 25–250% in 5% increments. Each axis persists separately; missing axis values inherit the legacy sensitivity. Gesture timing, movement and physics unchanged. Mobile testing pending.
+
+## v0.0.9
+Correct stale v0.0.7 entry module reference left in v0.0.8 HTML; refresh settings module URL, explicitly initialize menu closed, and define overlay stacking. Compact slider spacing for landscape. Actual device retest pending.
