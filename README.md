@@ -24,3 +24,6 @@ Quick downward swipe toggles crouch using the same 200 ms / 48 CSS pixel gesture
 
 ## v0.0.6
 Crouch recognition uses 28 CSS pixels and a 1.25 vertical-to-horizontal ratio. A downward gesture started before the 200 ms hold deadline has up to 350 ms to complete; stationary hold and upward jump retain their previous thresholds. HUD shows stance. Versioned entry and changed gameplay module imports avoid stale cached modules. Actual device failure cause not reproduced; mobile retest required.
+
+## v0.0.7
+Stationary hold-to-look activates after 100 ms. Predominantly vertical motion exceeding the 12 px hold tolerance before that deadline reserves the gesture window (200 ms upward, 350 ms downward); existing swipe distances and direction ratios remain unchanged. Mobile tuning pending.
