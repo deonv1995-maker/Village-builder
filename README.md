@@ -15,3 +15,6 @@ Top-right options menu with live look sensitivity (25–250%, default 100% prese
 
 ## v0.0.3
 Jump via a left-side upward touch swipe of at least 48 CSS pixels within 180 ms, predominantly vertical. Candidate upward gestures briefly defer camera movement; recognized jumps consume that touch until release. Desktop Space also jumps. Vertical controller uses gravity 9.81 m/s² and 0.65 m jump height, no double jumps, freezes in options. Horizontal movement remains available airborne. Mobile gesture tuning pending.
+
+## v0.0.4
+Left touch starts in a pending state. Hold still for 200 ms (12 CSS pixel tolerance) to activate look until release. A predominantly upward 48 pixel swipe before 200 ms triggers jump and consumes the touch. Other early drags are blocked until release if they exceed hold tolerance. Pending or consumed gestures never rotate the camera. Mouse look remains immediate. Jump physics and right movement unchanged.
