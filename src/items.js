@@ -8,6 +8,7 @@ export const ITEMS=Object.freeze({
  hammer:Object.freeze({id:'hammer',name:'Wooden hammer',icon:'🔨',maxStack:1,maxDurability:100,wear:1,toolType:'hammer'}),
  spear:Object.freeze({id:'spear',name:'Wooden spear',icon:'🗡',maxStack:1,maxDurability:100,wear:10,toolType:'spear'}),
  torch:Object.freeze({id:'torch',name:'Wooden torch',icon:'🔥',maxStack:1,maxDurability:100,toolType:'torch',hand:'left',burnSeconds:300}),
+ firewood:Object.freeze({id:'firewood',name:'Firewood',icon:'🪵',maxStack:50,color:0x79502d}),
  meat:Object.freeze({id:'meat',name:'Raw meat',icon:'🥩',maxStack:50,color:0xa84b42}),
  grass:Object.freeze({id:'grass',name:'Grass',icon:'🌿',maxStack:50,color:0x416c29})
 });
