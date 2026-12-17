@@ -1,14 +1,15 @@
+import {buildingMaterial} from './building-materials.js?v=visual8';
 export const TREE={health:100,logs:3,toolType:'axe',stumpHeight:.32,shakeDuration:.24,shakeAngle:.035,fallDuration:1.1};
 export function createTrees(THREE,root,worldSize,spawnLog){
  const falling=[],shaking=new Map();
  const h=TREE.stumpHeight;
- const trunkGeo=new THREE.CylinderGeometry(.19,.27,3-h,7),leafGeo=new THREE.ConeGeometry(1.2,2.7,7),trunkMat=new THREE.MeshLambertMaterial({color:0x79502d}),leafMat=new THREE.MeshLambertMaterial({color:0x365e30});
+ const trunkGeo=new THREE.CylinderGeometry(.19,.27,3-h,12),leafGeo=new THREE.IcosahedronGeometry(1,1),trunkMat=buildingMaterial(THREE,'bark'),leafMat=buildingMaterial(THREE,'leaf');
  const stumpGeo=new THREE.CylinderGeometry(.27,.28,h,9),cutMat=new THREE.MeshLambertMaterial({color:0xc5a06a}),ringMat=new THREE.MeshLambertMaterial({color:0x987345});
  const rings=[.09,.17,.23].map(radius=>new THREE.RingGeometry(radius-.008,radius,24));
  function spawn(x,z){
  const tree=new THREE.Group();tree.position.set(x,0,z);tree.userData={kind:'tree',health:TREE.health};
  const base=new THREE.Mesh(stumpGeo,trunkMat);base.position.y=h/2;
- const pivot=new THREE.Group();pivot.position.y=h;const trunk=new THREE.Mesh(trunkGeo,trunkMat);trunk.position.y=(3-h)/2;const crown=new THREE.Mesh(leafGeo,leafMat);crown.position.y=3.1-h;pivot.add(trunk,crown);tree.add(base,pivot);tree.userData.pivot=pivot;root.add(tree);
+ const pivot=new THREE.Group();pivot.position.y=h;const trunk=new THREE.Mesh(trunkGeo,trunkMat);trunk.position.y=(3-h)/2;pivot.add(trunk);for(let i=0;i<5;i++){const crown=new THREE.Mesh(leafGeo,leafMat);const a=i*2.4;crown.position.set(i===0?0:Math.cos(a)*.62,3.1-h+(i===0?.65:(i%3)*.24),i===0?0:Math.sin(a)*.62);crown.scale.set(.85,1.05,.82);crown.rotation.y=a;pivot.add(crown);}tree.add(base,pivot);tree.userData.pivot=pivot;root.add(tree);
  }
  spawn(2,-5);spawn(-4,-6);let seed=9876;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
  for(let i=0;i<55;i++){const radius=i<25?25:worldSize/2-4;const x=(random()*2-1)*radius,z=(random()*2-1)*radius;if(Math.hypot(x,z)>7)spawn(x,z);}
