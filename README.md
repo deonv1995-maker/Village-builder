@@ -60,3 +60,6 @@ Correct first-person axe orientation: stone head offset and resting handle tilt 
 
 ## v0.0.18
 Wooden shovel recipe: 1 stick + 1 log. Unique tool, 100 durability, 1 wear per successful dig. Shared excavation definitions: clay deposits provide one clay per dig for five digs; stumps take three digs and yield one log on removal. Rewards go directly to inventory; full inventory blocks reward-producing digs without consuming durability or progress. Clay deposits are deterministic reddish-brown patches; shovel has a separate held model and dig animation. Shared targeting and progress bar; existing axe mechanics unchanged. No regeneration or persistence yet.
+
+## v0.0.19
+Wooden hammer (1 stick + 1 log, 100 durability). Building menu selects small house; green/red placement preview follows view heading 5 m ahead, snaps to metre grid and cardinal rotations, rejects overlapping world resources/buildings and bounds. Right tap confirms; cancel button exits. Data-driven 4×5 m house sections: floor 8 stone, frame 6 logs, four walls each 2 logs + 3 sticks, two roof halves each 2 logs + 6 grass. Aim at a blueprint section and hammer to consume its full material cost atomically; floor then frame then walls then roof. Completed house spawns two beds, chest and unlit fireplace as visual props. No collision, furniture interactions or persistence yet.
