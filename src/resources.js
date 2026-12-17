@@ -1,6 +1,6 @@
 import {waterAt} from './water.js?v=0.0.38';
 import {heightAt} from './terrain.js?v=0.0.38';
-import {ITEMS} from './items.js?v=0.0.33';
+import {ITEMS} from './items.js?v=0.0.39';
 import {createTrees} from './trees.js?v=0.0.16';
 import {createClayDeposits} from './excavation.js?v=0.0.18';
 import {createShoots} from './shoots.js?v=0.0.24';
@@ -22,5 +22,5 @@ export function createResources(THREE,scene,worldSize){
  for(const obj of root.children)if(obj.userData.kind||obj.userData.quantity)obj.position.y+=heightAt(obj.position.x,obj.position.z);
  for(const obj of [...root.children])if(waterAt(obj.position.x,obj.position.z))root.remove(obj);
  function registerTool(item,g){g.userData={itemId:item.id,toolInstance:item,label:item.name+' '+item.durability+'/'+item.maxDurability};root.attach(g);}
- return {root,registerTool,dropTool(item,x,z){const g=new THREE.Group();const wood=new THREE.MeshLambertMaterial({color:0x79502d});const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,item.id==='spear'?1.4:.65,6),wood);g.add(shaft);if(item.id==='spear'){const tip=new THREE.Mesh(new THREE.ConeGeometry(.045,.22,6),wood);tip.position.y=.8;g.add(tip);}else{const head=new THREE.Mesh(new THREE.BoxGeometry(.25,.15,.12),new THREE.MeshLambertMaterial({color:item.id==='axe'?0x888b88:0x79502d}));head.position.y=.28;g.add(head);}g.rotation.z=Math.PI/2;g.position.set(x,heightAt(x,z)+.12,z);registerTool(item,g);},spawnMeat(x,z,quantity){spawn('meat',x,z);const m=root.children[root.children.length-1];m.userData.quantity=quantity;m.userData.label='Raw meat';m.position.y=heightAt(x,z)+.14;},remove(mesh){root.remove(mesh);},shake:trees.shake,fell:trees.fell,step:trees.step};
+ return {root,registerTool,dropTool(item,x,z){const g=new THREE.Group();const wood=new THREE.MeshLambertMaterial({color:0x79502d});const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,item.id==='spear'?1.4:.65,6),wood);g.add(shaft);if(item.id==='spear'){const tip=new THREE.Mesh(new THREE.ConeGeometry(.045,.22,6),wood);tip.position.y=.8;g.add(tip);}else if(item.id==='torch'){const head=new THREE.Mesh(new THREE.CylinderGeometry(.065,.045,.16,8),new THREE.MeshLambertMaterial({color:0x49392b}));head.position.y=.32;g.add(head);}else{const head=new THREE.Mesh(new THREE.BoxGeometry(.25,.15,.12),new THREE.MeshLambertMaterial({color:item.id==='axe'?0x888b88:0x79502d}));head.position.y=.28;g.add(head);}g.rotation.z=Math.PI/2;g.position.set(x,heightAt(x,z)+.12,z);registerTool(item,g);},spawnMeat(x,z,quantity){spawn('meat',x,z);const m=root.children[root.children.length-1];m.userData.quantity=quantity;m.userData.label='Raw meat';m.position.y=heightAt(x,z)+.14;},remove(mesh){root.remove(mesh);},shake:trees.shake,fell:trees.fell,step:trees.step};
 }
