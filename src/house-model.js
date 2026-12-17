@@ -1,5 +1,5 @@
 import {buildingMaterial,stoneBoxGeometry} from './building-materials.js?v=visual6';
-import {furnishHunter,addHunterSkull} from './hunter-model.js?v=0.0.45';
+import {furnishHunter,addHunterSkull} from './hunter-model.js?v=0.0.46';
 export function createHouseModel(THREE){
  const materials=Object.fromEntries(['stone','wood','wall','grass','cloth','fire'].map(id=>[id,buildingMaterial(THREE,id)]));
  const ghost=new THREE.MeshBasicMaterial({color:0x65c9ef,transparent:true,opacity:.28,depthWrite:false});
