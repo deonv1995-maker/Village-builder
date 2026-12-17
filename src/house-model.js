@@ -1,6 +1,7 @@
+import {buildingMaterial} from './building-materials.js?v=visual2';
 import {furnishHunter,addHunterSkull} from './hunter-model.js?v=0.0.45';
 export function createHouseModel(THREE){
- const materials=Object.fromEntries(Object.entries({stone:0x888b88,wood:0x79502d,wall:0xa98151,grass:0xb5a36b,cloth:0xc9bda1,fire:0x4b4038}).map(([id,color])=>[id,new THREE.MeshLambertMaterial({color})]));
+ const materials=Object.fromEntries(['stone','wood','wall','grass','cloth','fire'].map(id=>[id,buildingMaterial(THREE,id)]));
  const ghost=new THREE.MeshBasicMaterial({color:0x65c9ef,transparent:true,opacity:.28,depthWrite:false});
  const cube=new THREE.BoxGeometry(1,1,1);
  function box(group,x,y,z,w,h,d,mat,rotation=0){const m=new THREE.Mesh(cube,materials[mat]);m.position.set(x,y,z);m.scale.set(w,h,d);m.rotation.z=rotation;group.add(m);return m;}
