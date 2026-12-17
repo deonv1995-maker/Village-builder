@@ -1,10 +1,10 @@
 import {heightAt} from './terrain.js?v=0.0.38';
 import {waterAt} from './water.js?v=0.0.38';
-import {addNameplate} from './building-actions.js?v=0.0.43';
+import {addNameplate} from './building-actions.js?v=0.0.44';
 import {foundationPlan,addFoundation} from './foundation.js?v=0.0.38';
 import {BUILDINGS,currentStage,sectionVisible} from './building-definitions.js?v=0.0.43';
-import {createHouseModel} from './house-model.js?v=0.0.43';
-import {ITEMS} from './items.js?v=0.0.41';
+import {createHouseModel} from './house-model.js?v=0.0.44';
+import {ITEMS} from './items.js?v=0.0.44';
 export function createConstruction(THREE,scene,camera,resources,inventory,equipment,worldSize,onBuild,collision){
  const model=createHouseModel(THREE),root=new THREE.Group();scene.add(root);const houses=[],ray=new THREE.Raycaster(),center=new THREE.Vector2(),bounds=new THREE.Box3(),objectBounds=new THREE.Box3();let plan=null,ghost=null,valid=false,last=-Infinity,foundation=null,previewBase=null,previewKey='';
  const hud=document.querySelector('#placement'),label=document.querySelector('#placement-label');
