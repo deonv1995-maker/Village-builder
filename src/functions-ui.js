@@ -1,5 +1,5 @@
-import {ITEMS} from './items.js?v=0.0.40';
-import {BUILDINGS} from './building-definitions.js?v=0.0.20';
+import {ITEMS} from './items.js?v=0.0.41';
+import {BUILDINGS} from './building-definitions.js?v=0.0.41';
 const categories=[{id:'crafting',label:'Crafting',icon:'⚒'},{id:'building',label:'Building',icon:'⌂'},{id:'tools',label:'Tools',icon:'⚙'}];
 export function radialIndex(x,y,count,start=-Math.PI/2){if(!count)return -1;const turn=2*Math.PI;return Math.floor(((Math.atan2(y,x)-start+turn+Math.PI/count)%turn)/(turn/count));}
 export function groupTools(slots,active,offhand){const groups=new Map();for(const tool of slots){if(!tool?.toolType)continue;let group=groups.get(tool.id);if(!group){group={tool,count:0};groups.set(tool.id,group);}group.count++;if((tool.instanceId===active?.instanceId||tool.instanceId===offhand?.instanceId))group.tool=tool;}return [...groups.values()];}
