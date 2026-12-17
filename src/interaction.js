@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.41';
+import {ITEMS} from './items.js?v=0.0.44';
 import {TREE} from './trees.js?v=0.0.16';
 import {DIG_TARGETS,dig} from './excavation.js?v=0.0.18';
 export function createInteraction(THREE,scene,camera,resources,inventory,equipment,{range=2.5,onChop=()=>{},onDig=()=>{},construction,projectiles,fireplaces,buildingActions}={}){
