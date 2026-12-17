@@ -1,30 +1,22 @@
-// Independent rounded pebbles on earth, with periodic edge wrapping.
+// Seamless irregular flat flagstones: shared colour and relief from the same surface.
 function stoneSites(){
  let seed=7721;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
- const sites=[];
- for(let i=0;i<9000&&sites.length<260;i++){
-  const x=rand(),y=rand(),a=.009+rand()*.027,b=a*(.78+rand()*.20),angle=rand()*Math.PI*2;
-  if(sites.some(s=>{let dx=x-s.x,dy=y-s.y;dx-=Math.round(dx);dy-=Math.round(dy);return Math.hypot(dx,dy)<(a+s.a)*.76;}))continue;
-  sites.push({x,y,a,b,c:Math.cos(angle),s:Math.sin(angle),tone:rand(),warm:rand(),phase:rand()*6.28});
- }
- return sites;
+ const sites=[];for(let y=0;y<9;y++)for(let x=0;x<8;x++)sites.push({x:(x+.15+rand()*.7)/8,y:(y+.15+rand()*.7)/9,tone:rand(),warm:rand()});return sites;
 }
 function fieldstone(u,v,noise,sites){
- let rgb=[104+noise*25,87+noise*22,66+noise*20],best=0;
- for(const s of sites){
-  let dx=u-s.x,dy=v-s.y;dx-=Math.round(dx);dy-=Math.round(dy);
-  if(Math.abs(dx)>s.a*1.12||Math.abs(dy)>s.a*1.12)continue;
-  const x=(dx*s.c+dy*s.s)/s.a,y=(-dx*s.s+dy*s.c)/s.b;
-  const angle=Math.atan2(y,x),r=Math.hypot(x,y)/(1+.055*Math.sin(angle*3+s.phase)+.035*Math.cos(angle*5+s.phase));
-  if(r>1.13)continue;
-  if(r>=1){if(best===0){const shadow=.70+.30*(r-1)/.13;rgb=rgb.map(c=>c*shadow);}continue;}
-  const h=Math.sqrt(Math.max(0,1-r*r));if(h<best)continue;best=h;
-  const light=35*h-24*(x+y)*.5,base=125+s.tone*75+light+noise*19;
-  const alpha=Math.min(1,(1-r)*35);
-  const stone=[base+s.warm*14,base,base-7-s.warm*12];
-  rgb=stone.map((c,i)=>Math.max(0,Math.min(255,rgb[i]+(c-rgb[i])*alpha)));
- }
- return {rgb,height:best};
+ const tau=2*Math.PI;
+ const grain=Math.sin(tau*(u*23+v*17+.3*Math.sin(tau*v*11)))*.5+Math.sin(tau*(u*41-v*29))*.25;
+ const warpX=.003*Math.sin(tau*(v*19+u*7))+.002*Math.sin(tau*(u*31-v*13));
+ const warpY=.003*Math.sin(tau*(u*17-v*9))+.002*Math.sin(tau*(v*29+u*11));
+ let first=Infinity,second=Infinity,site=null,other=null;
+ for(const s of sites){let x=u+warpX-s.x,y=v+warpY-s.y;x-=Math.round(x);y-=Math.round(y);const d=x*x+y*y;if(d<first){second=first;other=site;first=d;site=s;}else if(d<second){second=d;other=s;}}
+ let dx=site.x-other.x,dy=site.y-other.y;dx-=Math.round(dx);dy-=Math.round(dy);
+ const edge=(second-first)/(2*Math.hypot(dx,dy));
+ const t=Math.max(0,Math.min(1,(edge-.0025)/.007));const bevel=t*t*(3-2*t);
+ const base=112+site.tone*65+grain*13+noise*20;
+ const mortar=77+grain*9+noise*15;
+ const stone=[base+site.warm*17,base+site.warm*5,base-9-site.warm*8];
+ return {rgb:stone.map((c,i)=>mortar-[0,5,11][i]+(c-mortar+[0,5,11][i])*bevel),height:bevel*(.65+site.tone*.13+grain*.035)};
 }
 // Shared texture maps; material instances remain independently mutable for previews.
 const cache=new WeakMap();
@@ -41,7 +33,7 @@ function maps(T){
    const noise=(seed>>>24)/255-.5,u=x/size,v=y/size;
    let shade;
    if(kind==='stone'){
-    const sample=fieldstone(u,v,noise,sites),rgb=sample.rgb;heights[y*size+x]=sample.height*.8+noise*.025;const i=(y*size+x)*4;data[i]=rgb[0];data[i+1]=rgb[1];data[i+2]=rgb[2];data[i+3]=255;continue;
+    const sample=fieldstone(u,v,noise,sites),rgb=sample.rgb;heights[y*size+x]=sample.height*.8+noise*.018;const i=(y*size+x)*4;data[i]=rgb[0];data[i+1]=rgb[1];data[i+2]=rgb[2];data[i+3]=255;continue;
    }else if(kind==='grass'){
     const strand=Math.sin(2*Math.PI*(u*37+.16*Math.sin(v*2*Math.PI*3)));
     shade=205+strand*24+noise*34-25*Math.pow(Math.cos(v*2*Math.PI*4),12);
@@ -61,7 +53,7 @@ function maps(T){
  }
  cache.set(T,result);return result;
 }
-const colors={stone:0xc0b8aa,wood:0x805d3e,wall:0xb18b5d,grass:0xc4a66a,cloth:0xc9bda1,fire:0x4b4038};
+const colors={stone:0xffffff,wood:0x805d3e,wall:0xb18b5d,grass:0xc4a66a,cloth:0xc9bda1,fire:0x4b4038};
 export function buildingMaterial(T,id){
  const tex=maps(T)[id];return new T.MeshStandardMaterial({color:colors[id],map:tex?.map??null,normalMap:tex?.normal??null,roughness:.92,metalness:0});
 }

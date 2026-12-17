@@ -165,3 +165,6 @@ Hunter rack has five independent hooks, 120 active gameplay seconds per raw meat
 
 ## v0.0.47
 Bow is equippable, 100 durability, one arrow and one wear per shot, .65s cooldown, 36m/s versus spear 18m/s. Shared swept projectile collisions and gravity, manual arrow recovery, HUD ammunition and first-person bow model. Existing tap controls and offhand torch preserved. No draw-strength mechanic yet.
+
+### v0.0.51 · Visual V7
+Original seamless flagstone colour and relief maps replace rounded pebbles. Irregular flat slabs, narrow recessed joints and weathered tones; shared material and metre UVs retained. No external texture dependencies or gameplay changes. Browser visual validation pending.
