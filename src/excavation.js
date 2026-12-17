@@ -5,7 +5,7 @@ export const DIG_TARGETS=Object.freeze({
  stump:Object.freeze({name:'Tree stump',steps:3,reward:'log',eachDig:false,toolType:'shovel'})
 });
 export function createClayDeposits(THREE,root,worldSize){
- const geometry=new THREE.CylinderGeometry(.72,.86,.13,9),material=buildingMaterial(THREE,'soil');
+ const geometry=new THREE.CylinderGeometry(.72,.86,.13,17,2),material=buildingMaterial(THREE,'soil');const p=geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=.88+.12*Math.sin(x*13+z*9);p.setXYZ(i,x*f,y+.018*Math.sin(x*21+z*17),z*f);}geometry.computeVertexNormals();material.color.setHex(0xa57558);
  function spawn(x,z){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,.065,z);mesh.userData={kind:'clay'};root.add(mesh);}
  spawn(4,-3);spawn(-5,-3);let seed=4157;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
  for(let i=0;i<35;i++){const radius=i<15?20:worldSize/2-3;const x=(random()*2-1)*radius,z=(random()*2-1)*radius;if(Math.hypot(x,z)>6)spawn(x,z);}
