@@ -1,7 +1,7 @@
-import {carveWater,waterAt,shoreAt} from './water.js?v=0.0.37';
+import {carveWater,waterAt,shoreAt} from './water.js?v=0.0.38';
 export function heightAt(x,z){
  const d=Math.hypot(x,z),t=Math.max(0,Math.min(1,(d-14)/20)),blend=t*t*(3-2*t);
- return carveWater(x,z,blend*(3.2*Math.sin(x*.047+z*.021)+2.4*Math.cos(z*.058-x*.018)+1.1*Math.sin(x*.12-z*.09)));
+ return carveWater(x,z,blend*(2.2*Math.sin(x*.047+z*.021)+1.6*Math.cos(z*.058-x*.018)+.55*Math.sin(x*.12-z*.09)));
 }
 export function footprint(x,z,w,d){let min=Infinity,max=-Infinity;for(let i=0;i<=Math.ceil(w);i++)for(let j=0;j<=Math.ceil(d);j++){const h=heightAt(x-w/2+w*i/Math.ceil(w),z-d/2+d*j/Math.ceil(d));min=Math.min(min,h);max=Math.max(max,h);}return {min,max,valid:max-min<=.15};}
 export function createTerrain(THREE,scene,size){
