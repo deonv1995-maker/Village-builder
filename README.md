@@ -96,3 +96,6 @@ Left touch immediately controls camera. A short stationary tap followed within 3
 
 ## v0.0.30
 Deterministic rolling terrain with shared heightAt, vertex colour variation and no grid. Central 14 m radius remains flat for starter construction. Player and resources follow elevation; dropped logs use shared height. Building footprints require at most 0.15 m sampled elevation variation and collision bounds are relative to house elevation. No terrain editing or vertical floor physics yet.
+
+## v0.0.31
+Level foundations follow the highest sampled footprint, with stone fill and procedural entrance stairs. Floor construction includes foundation and stairs at existing cost. Walkable surfaces and step-height checks allow stair access and prevent climbing tall foundation sides. Placement rejects unsupported entrance slopes, foundations over 3 m and occupied footprints including stairs. No terrain deformation or fall damage.
