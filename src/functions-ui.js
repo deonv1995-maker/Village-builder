@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.41';
+import {ITEMS} from './items.js?v=0.0.44';
 import {BUILDINGS} from './building-definitions.js?v=0.0.43';
 const categories=[{id:'crafting',label:'Crafting',icon:'⚒'},{id:'building',label:'Building',icon:'⌂'},{id:'tools',label:'Tools',icon:'⚙'}];
 export function radialIndex(x,y,count,start=-Math.PI/2){if(!count)return -1;const turn=2*Math.PI;return Math.floor(((Math.atan2(y,x)-start+turn+Math.PI/count)%turn)/(turn/count));}
