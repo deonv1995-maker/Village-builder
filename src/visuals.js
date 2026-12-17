@@ -6,7 +6,7 @@ export function configureAtmosphere(THREE,scene){
  scene.add(new THREE.HemisphereLight(0xe2efff,0x807052,1.15));
  const sun=new THREE.DirectionalLight(0xffe2b3,2.5);
  sun.position.set(-35,55,25);
- scene.add(sun);
+ sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:110});sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);return sun;
 }
 // Aperiodic world-scale color variation plus a fine stochastic surface map.
 export function groundNoise(x,z){
