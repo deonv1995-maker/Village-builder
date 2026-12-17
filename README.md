@@ -150,3 +150,6 @@ Shared procedural timber, plank, stone and thatch maps applied to existing build
 
 ## v0.0.47 — Natural terrain pass
 Replace periodic terrain color waves and striped detail with deterministic multi-scale spatial noise and fine stochastic texture. Increase directional-to-ambient light contrast. Terrain height and gameplay unchanged. Real shadows and irregular building geometry remain pending; mobile runtime verification pending.
+
+## v0.0.48 — Fieldstone
+Replace rectangular stone grid with warped irregular cells, variable stone colors and shaded mortar edges. Shared texture applies to floors, foundations and stairs; geometry/collision unchanged. Surface relief is baked color, not physical stones. Runtime appearance pending verification.

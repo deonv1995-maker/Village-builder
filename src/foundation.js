@@ -1,4 +1,4 @@
-import {buildingMaterial} from './building-materials.js?v=visual2';
+import {buildingMaterial} from './building-materials.js?v=visual4';
 import {waterAt} from './water.js?v=0.0.38';
 import {heightAt,footprint} from './terrain.js?v=0.0.38';
 export const FLOOR=.2, RISE=.24, TREAD=.34, WIDTH=1.2;
