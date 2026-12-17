@@ -138,3 +138,6 @@ Open-sided lean-to woodcutting lodge with rear wall, outdoor terrain-grounded st
 
 ## v0.0.44
 Lodge rear half covered, front half exposed stone floor. Covered log rack and decorative chest; outdoor firewood stump unchanged. Open-floor sawhorse processes one log into two manually collected planks with two axe strikes. Chest storage and plank construction recipes not implemented yet.
+
+## v0.0.45
+Hunter's hut: 4×5 m stone foundation, timber walls, open doorway and thatched roof. Dedicated hunter-model module provides deer skull with branched antlers above entrance, drying rack with empty hooks, crafting table and chest. Editable sign beside doorway uses shared naming system. Furniture is decorative pending processing and storage mechanics. Construction costs match small house.
