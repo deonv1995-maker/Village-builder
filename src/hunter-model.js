@@ -1,4 +1,4 @@
-import {HOOKS} from './hunting.js?v=0.0.46';
+import {HOOKS} from './hunting.js?v=0.0.47';
 // Hunter-specific geometry; shared building shell, materials and collision remain in construction.
 export function furnishHunter(T,g,box,materials){
  const rack=new T.Group();rack.name='Drying rack';rack.userData.dryingRack=true;g.add(rack);rack.position.set(-1.35,0,-.95);
