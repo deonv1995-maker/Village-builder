@@ -66,3 +66,6 @@ Wooden hammer (1 stick + 1 log, 100 durability). Building menu selects small hou
 
 ## v0.0.20
 Placed construction ghosts are visible only with a hammer equipped, and only for the earliest incomplete stage. Built sections remain visible; hidden sections are excluded from targeting but retain their reserved footprint. Stage order is defined in building definitions and shared by visibility and construction validation. Explicit pre-placement preview remains available from Building mode without a hammer. Progress survives equipment changes within the current session.
+
+## v0.0.21
+Continuous left-swipe radial menu: captured touch survives gameplay pause, inner category ring opens outer item ring, highlighted item commits on release. Center/outside release cancels. Crafting, building and individual tool instances use shared radial choices; unavailable recipes are dimmed. More pages when over six choices; releasing More opens next page for tap selection. Desktop F and click remain supported. No changes to gameplay systems.
