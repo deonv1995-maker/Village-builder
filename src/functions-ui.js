@@ -12,6 +12,7 @@ export function createFunctionsUI(inventory,crafting,equipment,onBuilding){
  }
 
  function draw(){nodes.forEach(b=>b.remove());const all=category?choices(category):categories;items=all.length>6?[...all.slice(page*5,page*5+5),{label:'More',icon:'›',detail:'Next page',next:true}]:all;selected=-1;center.textContent=category?'‹':'×';center.setAttribute('aria-label',category?'Back':'Cancel');nodes=items.map((item,i)=>{const b=document.createElement('button');b.type='button';b.className='radial-choice outer';b.style.setProperty('--angle',(-90+i*360/items.length)+'deg');b.textContent=item.icon+' '+item.label;b.setAttribute('aria-label',item.label);if(item.disabled)b.classList.add('unavailable');wheel.append(b);return b;});hint.textContent=items.length?'Swipe in the direction of your choice · release':'No options available · Back';}
+ function outsideWheel(x,y){const rect=wheel.getBoundingClientRect();return Math.hypot((x-rect.left-rect.width/2)/(rect.width/2),(y-rect.top-rect.height/2)/(rect.height/2))>1;}
  function close(){gesture=null;overlay.hidden=true;options.disabled=false;category=null;}
  function show(){category=null;page=0;gesture=null;overlay.hidden=false;options.disabled=true;draw();}
  function back(){if(category){category=null;page=0;draw();}else close();}
@@ -20,7 +21,7 @@ export function createFunctionsUI(inventory,crafting,equipment,onBuilding){
  overlay.addEventListener('pointerdown',e=>{if(gesture||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.target};overlay.setPointerCapture(e.pointerId);highlight(-1);});
  function move(e){if(gesture?.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;highlight(Math.hypot(dx,dy)>=24?radialIndex(dx,dy,items.length):-1);}
  overlay.addEventListener('pointermove',move);
- overlay.addEventListener('pointerup',e=>{if(gesture?.id!==e.pointerId)return;move(e);const g=gesture,i=selected;gesture=null;if(i>=0){highlight(-1);commit(i);}else if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<12){if(g.button===center)back();else{const index=nodes.indexOf(g.button);if(index>=0)commit(index);}}});
+ overlay.addEventListener('pointerup',e=>{if(gesture?.id!==e.pointerId)return;move(e);const g=gesture,i=selected;gesture=null;if(i>=0){highlight(-1);commit(i);}else if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<12){if(g.button===center)back();else{const index=nodes.indexOf(g.button);if(index>=0)commit(index);else if(outsideWheel(g.x,g.y)&&outsideWheel(e.clientX,e.clientY))close();}}});
  for(const event of ['pointercancel','lostpointercapture'])overlay.addEventListener(event,e=>{if(gesture?.id===e.pointerId){gesture=null;highlight(-1);}});
  overlay.addEventListener('click',e=>{if(e.detail!==0)return;if(e.target===center)back();else{const i=nodes.indexOf(e.target);if(i>=0)commit(i);}});
  addEventListener('keydown',e=>{if(!overlay.hidden&&!e.repeat&&(e.code==='Escape'||e.code==='KeyF')){e.preventDefault();e.stopImmediatePropagation();back();}},true);
