@@ -78,3 +78,6 @@ Tap outside either radial wheel to dismiss the entire menu. Outside taps are res
 
 ## v0.0.24
 Woody shoots spawn as deterministic clusters of five leafy stems, less common than loose sticks. Bare-hand collection grants five existing stick items atomically; insufficient inventory space leaves the shoot intact. Existing loose sticks remain unchanged. Shoots are removed on harvest and do not yet regrow.
+
+## v0.0.25
+Temporary developer starting inventory enabled in src/dev-inventory.js. New sessions receive 100 of each non-tool item from the item registry (currently stone, stick, log, clay, grass). Tools are excluded and must be crafted. Normal stack limits and consumption remain active. Disable DEV_STARTING_INVENTORY.enabled for normal survival starts.
