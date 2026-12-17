@@ -129,3 +129,6 @@ Independent left and right equipment slots. Torch selection toggles left-hand li
 
 ## v0.0.41
 Firewood crafted from one log (one unit), included in developer inventory. Completed house fireplace consumes one firewood per 300 active seconds, with flame and nearest-fire shared point light. Crosshair interaction respects building occlusion. Woodcutting lodge uses existing 4×5 m staged building model with open front, chopping block and log rack; no production or NPC jobs yet.
+
+## v0.0.42
+Completed buildings receive a front-facing editable wooden nameplate (32 characters, session only). Aim and tap to open a modal name editor; blank resets default. Lodge chopping block converts one log into four firewood with one axe durability per action, atomically using inventory exchange. Existing hand crafting remains one firewood per log. No NPC production yet.
