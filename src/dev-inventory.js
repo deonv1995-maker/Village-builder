@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.40';
+import {ITEMS} from './items.js?v=0.0.41';
 export const DEV_STARTING_INVENTORY=Object.freeze({enabled:true,quantity:100});
 export function seedDeveloperInventory(inventory,config=DEV_STARTING_INVENTORY){
  if(!config.enabled)return;
