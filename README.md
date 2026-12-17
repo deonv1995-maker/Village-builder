@@ -99,3 +99,6 @@ Deterministic rolling terrain with shared heightAt, vertex colour variation and 
 
 ## v0.0.31
 Level foundations follow the highest sampled footprint, with stone fill and procedural entrance stairs. Floor construction includes foundation and stairs at existing cost. Walkable surfaces and step-height checks allow stair access and prevent climbing tall foundation sides. Placement rejects unsupported entrance slopes, foundations over 3 m and occupied footprints including stairs. No terrain deformation or fall damage.
+
+## v0.0.32
+Wooden spear costs one log, equipped via Tools and thrown with right tap/E. Single-use projectile follows gravity (9.81 m/s²), launch speed 18 m/s; impacts terrain, built structures, trees or rabbits. 24 rabbits roam and flee nearby players, following terrain and collision. A hit drops two raw meat for manual pickup. No spear recovery, animal respawn or cooking yet. Developer inventory excludes meat to test hunting.
