@@ -1,5 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {createInput} from './input.js?v=0.0.27';
+import {createInput} from './input.js?v=0.0.28';
 import {createSettings} from './settings.js?v=0.0.10';
 import {createJump} from './jump.js?v=0.0.6';
 import {createStance} from './stance.js?v=0.0.6';
