@@ -84,3 +84,6 @@ Temporary developer starting inventory enabled in src/dev-inventory.js. New sess
 
 ## v0.0.26
 Shared horizontal collision solver caches world-space bounds of completed structural meshes and furniture. Player radius 0.28 m, movement substeps at most 0.08 m with axis sliding. Floor and unbuilt ghosts do not block movement; doorway remains open. Construction refuses sections or final furnishings overlapping the player before consuming resources. Horizontal obstacles remain solid while jumping; vertical floor elevation and general physics are not implemented.
+
+## v0.0.27
+Touch gestures reserve direction tracking after 5 CSS px movement within a 120 ms hold window; dominant-axis gestures trigger at 22 px within 320 ms. Stationary hold activates look, and expired gestures fall back to look instead of blocking the touch. Menus open on release. Radial selection highlights pressed buttons immediately and directional movement at 12 px. Existing controls and outside dismissal retained.
