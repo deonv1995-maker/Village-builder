@@ -126,3 +126,6 @@ Tools wheel groups identical item IDs with quantity, retaining active instance o
 
 ## v0.0.40
 Independent left and right equipment slots. Torch selection toggles left-hand light and fuel consumption; right-hand actions, wear and replacement remain independent. Separate drop options; exhausted torches auto-replace in the left hand. HUD shows both durability values.
+
+## v0.0.41
+Firewood crafted from one log (one unit), included in developer inventory. Completed house fireplace consumes one firewood per 300 active seconds, with flame and nearest-fire shared point light. Crosshair interaction respects building occlusion. Woodcutting lodge uses existing 4×5 m staged building model with open front, chopping block and log rack; no production or NPC jobs yet.
