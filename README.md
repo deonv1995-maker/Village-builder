@@ -87,3 +87,6 @@ Shared horizontal collision solver caches world-space bounds of completed struct
 
 ## v0.0.27
 Touch gestures reserve direction tracking after 5 CSS px movement within a 120 ms hold window; dominant-axis gestures trigger at 22 px within 320 ms. Stationary hold activates look, and expired gestures fall back to look instead of blocking the touch. Menus open on release. Radial selection highlights pressed buttons immediately and directional movement at 12 px. Existing controls and outside dismissal retained.
+
+## v0.0.28
+Camera-first touch tuning: slow or diagonal drags lock into look at 8 CSS px; only a straight fast flick (42 px, 110 ms maximum, 0.65 px/ms average, 1.8 axis ratio) triggers directional actions. Pending camera displacement is applied on look lock. Radial menu sensitivity unchanged.
