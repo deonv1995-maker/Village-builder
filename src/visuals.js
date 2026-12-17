@@ -1,3 +1,4 @@
+import {buildingMaterial} from './building-materials.js?v=visual8';
 // Rendering-only settings. No world geometry or simulation dependencies.
 export function configureAtmosphere(THREE,scene){
  const sky=0xb8d1df;
@@ -14,17 +15,9 @@ export function groundNoise(x,z){
  function noise(a,b){const i=Math.floor(a),j=Math.floor(b);let u=a-i,v=b-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const l=hash(i,j)*(1-u)+hash(i+1,j)*u,r=hash(i,j+1)*(1-u)+hash(i+1,j+1)*u;return l*(1-v)+r*v;}
  return .55*noise(x*.085,z*.085)+.30*noise(x*.31,z*.31)+.15*noise(x*1.1,z*1.1);
 }
-export function createGroundMaterial(THREE){
- const size=256,data=new Uint8Array(size*size*4);let seed=91823;
- for(let i=0;i<data.length;i+=4){
-  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-  const value=190+(seed>>>24)*.25;
-  data[i]=data[i+1]=data[i+2]=value;data[i+3]=255;
- }
- const map=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
- map.wrapS=map.wrapT=THREE.RepeatWrapping;
- map.repeat.set(40,40);
- map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;
- map.generateMipmaps=true;map.needsUpdate=true;
- return new THREE.MeshLambertMaterial({vertexColors:true,map});
+export function createGroundMaterial(T){
+ const m=buildingMaterial(T,'soil');m.color.setHex(0xffffff);m.vertexColors=true;
+ // Clone maps so ground repeat never changes other users of the shared textures.
+ for(const key of ['map','normalMap']){m[key]=m[key].clone();m[key].repeat.set(100,100);m[key].needsUpdate=true;}
+ return m;
 }
