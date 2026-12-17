@@ -1,5 +1,5 @@
-import {waterAt} from './water.js?v=0.0.37';
-import {heightAt} from './terrain.js?v=0.0.37';
+import {waterAt} from './water.js?v=0.0.38';
+import {heightAt} from './terrain.js?v=0.0.38';
 import {ITEMS} from './items.js?v=0.0.33';
 import {createTrees} from './trees.js?v=0.0.16';
 import {createClayDeposits} from './excavation.js?v=0.0.18';
