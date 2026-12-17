@@ -1,4 +1,4 @@
-import {foundationPlan,addFoundation} from './foundation.js?v=0.0.37';
+import {foundationPlan,addFoundation} from './foundation.js?v=0.0.38';
 import {BUILDINGS,currentStage,sectionVisible} from './building-definitions.js?v=0.0.20';
 import {createHouseModel} from './house-model.js?v=0.0.19';
 import {ITEMS} from './items.js?v=0.0.19';
