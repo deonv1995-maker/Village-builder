@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.14';
+import {ITEMS} from './items.js?v=0.0.18';
 const categories=[
  {id:'crafting',label:'Crafting',icon:'⚒',empty:'No crafting recipes available yet.'},
  {id:'building',label:'Building',icon:'⌂',empty:'No building plans available yet.'},
