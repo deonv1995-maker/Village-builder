@@ -12,8 +12,8 @@ function shoreDistance(b,x,z){return (shape(b,x,z)-1)*(b.kind==='channel'?b.widt
 export function shoreAt(x,z){let distance=Infinity;for(const b of WATER_BODIES)distance=Math.min(distance,shoreDistance(b,x,z));return distance;}
 export function carveWater(x,z,base){
  const wet=waterAt(x,z);if(wet){let depth=0;for(const b of WATER_BODIES)depth=Math.max(depth,b.depth*Math.max(0,1-shape(b,x,z)**2));return wet.level-depth;}
- let influence=0,weighted=0,weight=0;for(const b of WATER_BODIES){const d=shoreDistance(b,x,z);if(d>=b.bank)continue;const a=1-smooth(d/b.bank);const target=b.level+.18*Math.min(d,3);influence=Math.max(influence,a);weighted+=target*a;weight+=a;}
- if(!weight)return base;const target=weighted/weight;return target*influence+base*(1-influence);
+ let influence=0,nearest=Infinity;for(const b of WATER_BODIES){const d=shoreDistance(b,x,z);if(d>=b.bank)continue;const a=1-smooth(d/b.bank);influence=Math.max(influence,a);nearest=Math.min(nearest,d);}
+ if(!influence)return base;const target=WATER_BODIES[0].level+.18*Math.min(nearest,3);return target*influence+base*(1-influence);
 }
 export function createWater(T,scene,size){const group=new T.Group();scene.add(group);const materials=new Map();for(const b of WATER_BODIES){const vertices=[],indices=[];const n=200;for(let i=0;i<n;i++){const a=-size/2+i*size/n,c=a+size/n;if(b.kind==='channel'){const center=t=>b.center+b.amplitude*Math.sin(t*b.frequency);for(const [t,side] of [[a,-1],[a,1],[c,-1],[c,1]]){const across=center(t)+side*b.width;vertices.push(b.axis==='z'?across:t,b.level-.015,b.axis==='z'?t:across);}const k=vertices.length/3-4;indices.push(k,k+1,k+2,k+1,k+3,k+2);}else break;}
  if(b.kind==='basin'){vertices.push(b.x,b.level-.015,b.z);for(let i=0;i<=96;i++){const a=i*Math.PI*2/96,f=1+.08*Math.sin(a*5);vertices.push(b.x+Math.cos(a)*b.rx*f,b.level-.015,b.z+Math.sin(a)*b.rz*f);if(i>0)indices.push(0,i,i+1);}}
