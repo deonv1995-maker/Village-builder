@@ -117,3 +117,6 @@ Fix suspended water: channel and basin beds are set to their designed elevation 
 
 ## v0.0.37
 Broader 10–16 m shoreline transitions blend the original landscape into waterways using continuous distance weights instead of last-body overwrite. All water bodies share a level to avoid discontinuities at overlaps. Submerged depth blends at intersections using maximum depth. Terrain vertex colours transition gradually from wet soil to grass. Terrain mesh resolution unchanged.
+
+## v0.0.38
+Broader 18–24 m valleys, reduced hill amplitudes, smooth shallow bed profiles and variable channel widths and bends. Dry terrain remains above common water level. Surface geometry matches channel shape. Existing mesh density retained.
