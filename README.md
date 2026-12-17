@@ -135,3 +135,6 @@ Completed buildings receive a front-facing editable wooden nameplate (32 charact
 
 ## v0.0.43
 Open-sided lean-to woodcutting lodge with rear wall, outdoor terrain-grounded stump and reserved work area. Place one log, then two axe hits (one wear each); four separate firewood pickups fall under gravity. Hand crafting unchanged. Lodge costs reduced by removing side walls.
+
+## v0.0.44
+Lodge rear half covered, front half exposed stone floor. Covered log rack and decorative chest; outdoor firewood stump unchanged. Open-floor sawhorse processes one log into two manually collected planks with two axe strikes. Chest storage and plank construction recipes not implemented yet.
