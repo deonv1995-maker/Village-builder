@@ -1,5 +1,5 @@
-import {waterAt} from './water.js?v=0.0.36';
-import {heightAt,footprint} from './terrain.js?v=0.0.36';
+import {waterAt} from './water.js?v=0.0.37';
+import {heightAt,footprint} from './terrain.js?v=0.0.37';
 export const FLOOR=.2, RISE=.24, TREAD=.34, WIDTH=1.2;
 export function foundationPlan(x,z,yaw,w,d){
  const c=Math.round(Math.cos(yaw)),s=Math.round(Math.sin(yaw)),rotated=Math.abs(s)===1;
