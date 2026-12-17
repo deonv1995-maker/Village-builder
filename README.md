@@ -57,3 +57,6 @@ Accepted chops trigger a damped 240 ms upper-trunk shake (2 degree maximum), fin
 
 ## v0.0.17
 Correct first-person axe orientation: stone head offset and resting handle tilt face inward toward screen center. Grip origin and gameplay unchanged.
+
+## v0.0.18
+Wooden shovel recipe: 1 stick + 1 log. Unique tool, 100 durability, 1 wear per successful dig. Shared excavation definitions: clay deposits provide one clay per dig for five digs; stumps take three digs and yield one log on removal. Rewards go directly to inventory; full inventory blocks reward-producing digs without consuming durability or progress. Clay deposits are deterministic reddish-brown patches; shovel has a separate held model and dig animation. Shared targeting and progress bar; existing axe mechanics unchanged. No regeneration or persistence yet.
