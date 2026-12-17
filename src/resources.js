@@ -1,13 +1,16 @@
-import {waterAt} from './water.js?v=0.0.38';
-import {heightAt} from './terrain.js?v=0.0.38';
+import {buildingMaterial} from './building-materials.js?v=visual8';
+import {waterAt} from './water.js?v=visual8';
+import {heightAt} from './terrain.js?v=visual8';
 import {ITEMS} from './items.js?v=0.0.47';
-import {createTrees} from './trees.js?v=0.0.16';
-import {createClayDeposits} from './excavation.js?v=0.0.18';
-import {createShoots} from './shoots.js?v=0.0.24';
+import {createTrees} from './trees.js?v=visual8';
+import {createClayDeposits} from './excavation.js?v=visual8';
+import {createShoots} from './shoots.js?v=visual8';
 export function createResources(THREE,scene,worldSize){
  const root=new THREE.Group();scene.add(root);
- const geometries={plank:new THREE.BoxGeometry(.23,.065,1.25),firewood:new THREE.BoxGeometry(.16,.14,.46),meat:new THREE.DodecahedronGeometry(.17,0),stone:new THREE.DodecahedronGeometry(.24,0),stick:new THREE.BoxGeometry(.65,.09,.12),grass:new THREE.ConeGeometry(.20,.48,5),log:new THREE.CylinderGeometry(.18,.20,1.05,9)};
- const materials=Object.fromEntries(Object.values(ITEMS).filter(d=>geometries[d.id]).map(d=>[d.id,new THREE.MeshLambertMaterial({color:d.color})]));
+ const geometries={plank:new THREE.BoxGeometry(.23,.065,1.25),firewood:new THREE.BoxGeometry(.16,.14,.46),meat:new THREE.DodecahedronGeometry(.17,0),stone:new THREE.IcosahedronGeometry(.24,1),stick:new THREE.BoxGeometry(.65,.09,.12),grass:grassGeometry(THREE),log:new THREE.CylinderGeometry(.18,.20,1.05,9)};
+ const materials=Object.fromEntries(Object.values(ITEMS).filter(d=>geometries[d.id]).map(d=>[d.id,(['stone','stick','grass','log','plank','firewood'].includes(d.id)?buildingMaterial(THREE,({stone:'rock',stick:'bark',grass:'leaf',log:'bark',plank:'wood',firewood:'wood'})[d.id]):new THREE.MeshLambertMaterial({color:d.color}))]));
+ materials.grass.side=THREE.DoubleSide;
+ function grassGeometry(T){const p=[],uv=[];for(let i=0;i<11;i++){const a=i*2.39996,x=Math.cos(a),z=Math.sin(a),h=.23+(i%4)*.055,w=.022;const base=[x*.045,-.24,z*.045],tip=[x*.16,h-.24,z*.16];p.push(base[0]-z*w,base[1],base[2]+x*w,base[0]+z*w,base[1],base[2]-x*w,...tip);uv.push(0,0,1,0,.5,1);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;}
  function spawn(id,x,z,angle=0){
  const mesh=new THREE.Mesh(geometries[id],materials[id]);mesh.position.set(x,heightAt(x,z)+(id==='stone'?.14:id==='stick'?.055:id==='log'?.20:.24),z);mesh.rotation.y=angle;if(id==='log'){mesh.rotation.order='YXZ';mesh.rotation.z=Math.PI/2;}if(id==='stone')mesh.scale.set(1,.65,.85);mesh.userData.itemId=id;root.add(mesh);
  }

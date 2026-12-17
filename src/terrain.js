@@ -1,5 +1,5 @@
-import {createGroundMaterial,groundNoise} from './visuals.js?v=visual3';
-import {carveWater,waterAt,shoreAt} from './water.js?v=0.0.38';
+import {createGroundMaterial,groundNoise} from './visuals.js?v=visual8';
+import {carveWater,waterAt,shoreAt} from './water.js?v=visual8';
 export function heightAt(x,z){
  const d=Math.hypot(x,z),t=Math.max(0,Math.min(1,(d-14)/20)),blend=t*t*(3-2*t);
  return carveWater(x,z,blend*(2.2*Math.sin(x*.047+z*.021)+1.6*Math.cos(z*.058-x*.018)+.55*Math.sin(x*.12-z*.09)));

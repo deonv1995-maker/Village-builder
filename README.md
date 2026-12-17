@@ -168,3 +168,6 @@ Bow is equippable, 100 durability, one arrow and one wear per shot, .65s cooldow
 
 ### v0.0.51 · Visual V7
 Original seamless flagstone colour and relief maps replace rounded pebbles. Irregular flat slabs, narrow recessed joints and weathered tones; shared material and metre UVs retained. No external texture dependencies or gameplay changes. Browser visual validation pending.
+
+### v0.0.52 · Visual V8
+Shared procedural surface maps expanded to bark, foliage, rock, soil and fur; timber, plaster and thatch revised. Tree crowns and collectible grass geometry updated; water uses lit material. No intended gameplay changes. Browser verification pending.

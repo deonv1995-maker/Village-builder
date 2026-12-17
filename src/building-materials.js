@@ -23,8 +23,8 @@ const cache=new WeakMap();
 function maps(T){
  if(cache.has(T))return cache.get(T);
  const result={};
- for(const kind of ['wood','wall','stone','grass']){
-  const size=kind==='stone'?512:128;
+ for(const kind of ['wood','wall','stone','grass','bark','leaf','rock','soil','fur']){
+  const size=kind==='stone'?512:256;
   const data=new Uint8Array(size*size*4);let seed=18371;
   const sites=kind==='stone'?stoneSites():null;
   const heights=new Float32Array(size*size);
@@ -34,15 +34,20 @@ function maps(T){
    let shade;
    if(kind==='stone'){
     const sample=fieldstone(u,v,noise,sites),rgb=sample.rgb;heights[y*size+x]=sample.height*.8+noise*.018;const i=(y*size+x)*4;data[i]=rgb[0];data[i+1]=rgb[1];data[i+2]=rgb[2];data[i+3]=255;continue;
-   }else if(kind==='grass'){
-    const strand=Math.sin(2*Math.PI*(u*37+.16*Math.sin(v*2*Math.PI*3)));
-    shade=205+strand*24+noise*34-25*Math.pow(Math.cos(v*2*Math.PI*4),12);
    }else{
-    const grain=Math.sin(2*Math.PI*(v*19+.28*Math.sin(u*2*Math.PI*2)));
-    shade=215+grain*18+noise*24-32*Math.pow(Math.cos(v*2*Math.PI*3),18);
-    if(kind==='wood')shade=220+grain*20+noise*28;
+    const tau=2*Math.PI;
+    const a=Math.sin(tau*(u*7+v*3)),b=Math.sin(tau*(u*19-v*11)),fine=Math.sin(tau*(u*47+v*37));
+    const grain=Math.sin(tau*(u*24+.65*Math.sin(tau*v*2)+.28*b));
+    const ridge=Math.pow(Math.abs(grain),5);
+    if(kind==='wood')shade=195+grain*24+a*18+noise*22-35*ridge;
+    else if(kind==='bark')shade=155+grain*35+a*22+noise*30-55*ridge;
+    else if(kind==='grass')shade=195+Math.sin(tau*(u*53+.3*b))*28+a*15+noise*24-25*Math.pow(Math.abs(Math.sin(tau*v*5)),12);
+    else if(kind==='leaf')shade=190+a*22+b*18+fine*12+noise*28;
+    else if(kind==='rock')shade=190+a*25+b*18+fine*14+noise*35;
+    else if(kind==='fur')shade=195+grain*15+b*13+noise*28;
+    else shade=190+a*19+b*14+fine*12+noise*36;
    }
-   heights[y*size+x]=shade/255*.25;
+   heights[y*size+x]=shade/255*(kind==='bark'?.85:kind==='rock'?.65:.45);
    const i=(y*size+x)*4;data[i]=data[i+1]=data[i+2]=Math.max(0,Math.min(255,shade));data[i+3]=255;
   }
   const map=new T.DataTexture(data,size,size,T.RGBAFormat);
@@ -53,7 +58,7 @@ function maps(T){
  }
  cache.set(T,result);return result;
 }
-const colors={stone:0xffffff,wood:0x805d3e,wall:0xb18b5d,grass:0xc4a66a,cloth:0xc9bda1,fire:0x4b4038};
+const colors={stone:0xffffff,wood:0x805d3e,wall:0xb18b5d,grass:0xc4a66a,cloth:0xc9bda1,fire:0x4b4038,bark:0x79583b,leaf:0x52763b,rock:0xaaa49a,soil:0x997451,fur:0x88705b};
 export function buildingMaterial(T,id){
  const tex=maps(T)[id];return new T.MeshStandardMaterial({color:colors[id],map:tex?.map??null,normalMap:tex?.normal??null,roughness:.92,metalness:0});
 }

@@ -1,6 +1,6 @@
-import {buildingMaterial,stoneBoxGeometry} from './building-materials.js?v=visual7';
-import {waterAt} from './water.js?v=0.0.38';
-import {heightAt,footprint} from './terrain.js?v=0.0.38';
+import {buildingMaterial,stoneBoxGeometry} from './building-materials.js?v=visual8';
+import {waterAt} from './water.js?v=visual8';
+import {heightAt,footprint} from './terrain.js?v=visual8';
 export const FLOOR=.2, RISE=.24, TREAD=.34, WIDTH=1.2;
 export function foundationPlan(x,z,yaw,w,d){
  const c=Math.round(Math.cos(yaw)),s=Math.round(Math.sin(yaw)),rotated=Math.abs(s)===1;
