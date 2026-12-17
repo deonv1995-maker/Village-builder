@@ -81,3 +81,6 @@ Woody shoots spawn as deterministic clusters of five leafy stems, less common th
 
 ## v0.0.25
 Temporary developer starting inventory enabled in src/dev-inventory.js. New sessions receive 100 of each non-tool item from the item registry (currently stone, stick, log, clay, grass). Tools are excluded and must be crafted. Normal stack limits and consumption remain active. Disable DEV_STARTING_INVENTORY.enabled for normal survival starts.
+
+## v0.0.26
+Shared horizontal collision solver caches world-space bounds of completed structural meshes and furniture. Player radius 0.28 m, movement substeps at most 0.08 m with axis sliding. Floor and unbuilt ghosts do not block movement; doorway remains open. Construction refuses sections or final furnishings overlapping the player before consuming resources. Horizontal obstacles remain solid while jumping; vertical floor elevation and general physics are not implemented.
