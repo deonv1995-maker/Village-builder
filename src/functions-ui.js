@@ -1,14 +1,14 @@
-import {ITEMS} from './items.js?v=0.0.32';
+import {ITEMS} from './items.js?v=0.0.33';
 import {BUILDINGS} from './building-definitions.js?v=0.0.20';
 const categories=[{id:'crafting',label:'Crafting',icon:'⚒'},{id:'building',label:'Building',icon:'⌂'},{id:'tools',label:'Tools',icon:'⚙'}];
 export function radialIndex(x,y,count,start=-Math.PI/2){if(!count)return -1;const turn=2*Math.PI;return Math.floor(((Math.atan2(y,x)-start+turn+Math.PI/count)%turn)/(turn/count));}
-export function createFunctionsUI(inventory,crafting,equipment,onBuilding){
+export function createFunctionsUI(inventory,crafting,equipment,onBuilding,onDrop=()=>{}){
  const overlay=document.querySelector('#functions'),wheel=document.querySelector('#function-wheel'),options=document.querySelector('#options'),center=document.querySelector('#functions-close'),hint=document.querySelector('#wheel-hint');
  let category=null,items=[],selected=-1,gesture=null,nodes=[],page=0;
  function choices(id){
  if(id==='crafting')return crafting.recipes.map(recipe=>{const item=ITEMS[recipe.output];const costs=Object.entries(recipe.costs);return {label:item.name,icon:item.icon,detail:costs.map(([key,n])=>ITEMS[key].name+' '+inventory.count(key)+'/'+n).join(' · '),disabled:costs.some(([key,n])=>inventory.count(key)<n),run:()=>crafting.craft(recipe)?'Crafted '+item.name:'Not enough materials or inventory space'};});
  if(id==='building')return Object.values(BUILDINGS).map(def=>({label:def.name,icon:'⌂',detail:def.width+' × '+def.depth+' m',run:()=>{onBuilding(def.id);return '';}}));
- const tools=inventory.snapshot().filter(s=>s?.toolType);return [...tools.map(tool=>({label:tool.name,icon:tool.icon,detail:(tool.toolType==='spear'?'Single throw':tool.durability+'/'+tool.maxDurability)+(equipment.active?.instanceId===tool.instanceId?' · Equipped':''),run:()=>{equipment.equip(tool.instanceId);return 'Equipped '+tool.name;}})),...(equipment.active?[{label:'Unequip',icon:'✕',detail:'Bare hands',run:()=>{equipment.unequip();return 'Unequipped';}}]:[])];
+ const tools=inventory.snapshot().filter(s=>s?.toolType);return [...tools.map(tool=>({label:tool.name,icon:tool.icon,detail:(tool.durability+'/'+tool.maxDurability)+(equipment.active?.instanceId===tool.instanceId?' · Equipped':''),run:()=>{equipment.equip(tool.instanceId);return 'Equipped '+tool.name;}})),...(equipment.active?[{label:'Drop equipped',icon:'↓',detail:'Drop tool into world',run:()=>{onDrop();return 'Tool dropped';}},{label:'Unequip',icon:'✕',detail:'Bare hands',run:()=>{equipment.unequip();return 'Unequipped';}}]:[])];
  }
 
  function draw(){nodes.forEach(b=>b.remove());const all=category?choices(category):categories;items=all.length>6?[...all.slice(page*5,page*5+5),{label:'More',icon:'›',detail:'Next page',next:true}]:all;selected=-1;center.textContent=category?'‹':'×';center.setAttribute('aria-label',category?'Back':'Cancel');nodes=items.map((item,i)=>{const b=document.createElement('button');b.type='button';b.className='radial-choice outer';b.style.setProperty('--angle',(-90+i*360/items.length)+'deg');b.textContent=item.icon+' '+item.label;b.setAttribute('aria-label',item.label);if(item.disabled)b.classList.add('unavailable');wheel.append(b);return b;});hint.textContent=items.length?'Swipe in the direction of your choice · release':'No options available · Back';}
