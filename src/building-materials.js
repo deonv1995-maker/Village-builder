@@ -1,22 +1,30 @@
-// Periodic irregular fieldstone cells, with warped edges and rounded mortar relief.
+// Independent rounded pebbles on earth, with periodic edge wrapping.
 function stoneSites(){
  let seed=7721;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
- return Array.from({length:100},(_,i)=>({x:(i%10+.12+.76*rand())/10,y:(Math.floor(i/10)+.12+.76*rand())/10,tone:rand(),warm:rand()}));
+ const sites=[];
+ for(let i=0;i<2400&&sites.length<190;i++){
+  const x=rand(),y=rand(),a=.014+rand()*.028,b=a*(.55+rand()*.4),angle=rand()*Math.PI*2;
+  if(sites.some(s=>{let dx=x-s.x,dy=y-s.y;dx-=Math.round(dx);dy-=Math.round(dy);return Math.hypot(dx,dy)<(a+s.a)*.87;}))continue;
+  sites.push({x,y,a,b,c:Math.cos(angle),s:Math.sin(angle),tone:rand(),warm:rand(),phase:rand()*6.28});
+ }
+ return sites;
 }
 function fieldstone(u,v,noise,sites){
- const tau=Math.PI*2;
- const x=u+.012*Math.sin(tau*(v*7+u*3))+.008*Math.cos(tau*(v*13-u*5));
- const y=v+.014*Math.sin(tau*(u*6-v*4));
- let first=Infinity,second=Infinity,site=null,dx0=0,dy0=0;
- for(const s of sites){let dx=x-s.x,dy=y-s.y;dx-=Math.round(dx);dy-=Math.round(dy);const d=dx*dx+dy*dy;if(d<first){second=first;first=d;site=s;dx0=dx;dy0=dy;}else if(d<second)second=d;}
- const edge=(Math.sqrt(second)-Math.sqrt(first));
- const relief=Math.max(0,Math.min(1,(edge-.003)/.016));
- const grain=noise*22+7*Math.sin(tau*(u*31+v*17));
- const light=Math.max(-18,Math.min(18,(-dx0-dy0)*230))*(1-relief*.65);
- const base=154+site.tone*72+grain+light;
- const mortar=89+noise*15;
- const mix=(a,b)=>Math.max(0,Math.min(255,a+(b-a)*relief));
- return [mix(mortar,base+site.warm*13),mix(mortar-3,base),mix(mortar-7,base-8-site.warm*13)];
+ let rgb=[104+noise*25,87+noise*22,66+noise*20],best=0;
+ for(const s of sites){
+  let dx=u-s.x,dy=v-s.y;dx-=Math.round(dx);dy-=Math.round(dy);
+  if(Math.abs(dx)>s.a*1.12||Math.abs(dy)>s.a*1.12)continue;
+  const x=(dx*s.c+dy*s.s)/s.a,y=(-dx*s.s+dy*s.c)/s.b;
+  const angle=Math.atan2(y,x),r=Math.hypot(x,y)/(1+.055*Math.sin(angle*3+s.phase)+.035*Math.cos(angle*5+s.phase));
+  if(r>1.13)continue;
+  if(r>=1){if(best===0){const shadow=.70+.30*(r-1)/.13;rgb=rgb.map(c=>c*shadow);}continue;}
+  const h=Math.sqrt(Math.max(0,1-r*r));if(h<best)continue;best=h;
+  const light=35*h-24*(x+y)*.5,base=125+s.tone*75+light+noise*19;
+  const alpha=Math.min(1,(1-r)*35);
+  const stone=[base+s.warm*14,base,base-7-s.warm*12];
+  rgb=stone.map((c,i)=>Math.max(0,Math.min(255,rgb[i]+(c-rgb[i])*alpha)));
+ }
+ return rgb;
 }
 // Shared texture maps; material instances remain independently mutable for previews.
 const cache=new WeakMap();

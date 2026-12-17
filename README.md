@@ -153,3 +153,6 @@ Replace periodic terrain color waves and striped detail with deterministic multi
 
 ## v0.0.48 — Fieldstone
 Replace rectangular stone grid with warped irregular cells, variable stone colors and shaded mortar edges. Shared texture applies to floors, foundations and stairs; geometry/collision unchanged. Surface relief is baked color, not physical stones. Runtime appearance pending verification.
+
+## v0.0.49 — Pebble flooring
+Independent randomized rounded stone silhouettes with exposed earth, edge shading and varied orientations replace interlocking cells. Shared material only; collision unchanged. Runtime verification pending.
