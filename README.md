@@ -159,3 +159,6 @@ Independent randomized rounded stone silhouettes with exposed earth, edge shadin
 
 ## v0.0.50 — Visual depth
 Shared standard PBR building materials with generated normal maps, dense rounded pebble distribution, metre-scaled stone UVs, and 1024px player-centred directional shadows for completed buildings and initial resources. Geometry bounds and gameplay unchanged. Mobile runtime and frame rate verification pending.
+
+## v0.0.46
+Hunter rack has five independent hooks, 120 active gameplay seconds per raw meat, visible raw/dried meshes, manual collection with full inventory protection. Hunting table exclusively crafts wooden bow (3 sticks, 3 grass) and five stone arrows (1 stick, 1 stone). Bow and arrows are inventory items only; shooting/equipment integration is deferred. Existing visual6 atmosphere retained. No persistence or chest storage yet.
