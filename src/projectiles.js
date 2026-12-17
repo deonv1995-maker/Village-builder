@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.41';
+import {ITEMS} from './items.js?v=0.0.44';
 import {heightAt} from './terrain.js?v=0.0.38';
 export const SPEAR={speed:18,gravity:9.81,penetration:.10};
 export function terrainImpact(start,end,height=heightAt){
