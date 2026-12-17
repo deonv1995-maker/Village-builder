@@ -1,11 +1,11 @@
-import {configureAtmosphere} from './visuals.js?v=visual1';
+import {configureAtmosphere} from './visuals.js?v=visual3';
 import {createBuildingActions} from './building-actions.js?v=0.0.45';
 import {createFireplaces} from './fireplaces.js?v=0.0.41';
 import {ITEMS} from './items.js?v=0.0.44';
 import {createWater,waterAt} from './water.js?v=0.0.38';
 import {createAnimals} from './animals.js?v=0.0.38';
 import {createProjectiles} from './projectiles.js?v=0.0.44';
-import {createTerrain,heightAt} from './terrain.js?v=visual1';
+import {createTerrain,heightAt} from './terrain.js?v=visual3';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {createInput} from './input.js?v=0.0.29';
 import {createSettings} from './settings.js?v=0.0.10';
