@@ -141,3 +141,9 @@ Lodge rear half covered, front half exposed stone floor. Covered log rack and de
 
 ## v0.0.45
 Hunter's hut: 4×5 m stone foundation, timber walls, open doorway and thatched roof. Dedicated hunter-model module provides deer skull with branched antlers above entrance, drying rack with empty hooks, crafting table and chest. Editable sign beside doorway uses shared naming system. Furniture is decorative pending processing and storage mechanics. Construction costs match small house.
+
+## Visual Foundation V1 (development branch)
+Art direction: stylized realism, natural medieval materials, warm daylight and mobile-first rendering. Shared rendering-only module src/visuals.js adds deterministic mipmapped ground detail over existing terrain vertex colors and warmer atmospheric lighting. Terrain heights, water layout, construction and gameplay remain unchanged. No new external assets or dependencies. Building textures, vegetation geometry and dynamic shadows are future work. Browser startup, shoreline appearance, interactions and physical mobile frame rate must be verified before merging. Parallel gameplay changes must be reconciled before integration.
+
+## Visual V2
+Shared procedural timber, plank, stone and thatch maps applied to existing building shells, furnishings and foundations. Texture maps are cached per Three.js namespace; foundation materials remain independent for placement preview disposal. Geometry and gameplay unchanged. Clay plaster deferred because current walls are timber. Browser and device testing pending.
