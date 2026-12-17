@@ -180,3 +180,6 @@ First-person hands use shaped palms, fingers, thumbs and cuffs; held tools use s
 
 ### v0.0.55 · Visual V11
 Original SVG item icon sprite and shared renderer; inventory cards with quantity and durability, radial menu icons and equipment HUD; medieval charcoal/bronze theme. Existing controls retained. Browser validation pending.
+
+### v0.0.56 · Visual V12
+Building timber geometry, layered thatch, chest detailing, bark-covered logs and smoother hunter trophy. Construction definitions and workstation actions unchanged. Browser and collision verification pending.
