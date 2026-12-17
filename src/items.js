@@ -11,5 +11,8 @@ export const ITEMS=Object.freeze({
  plank:Object.freeze({id:'plank',name:'Plank',icon:'🪵',maxStack:50,color:0xc19a65}),
  firewood:Object.freeze({id:'firewood',name:'Firewood',icon:'🪵',maxStack:50,color:0x79502d}),
  meat:Object.freeze({id:'meat',name:'Raw meat',icon:'🥩',maxStack:50,color:0xa84b42}),
+ driedMeat:Object.freeze({id:'driedMeat',name:'Dried meat',icon:'🥩',maxStack:50,color:0x633a26}),
+ bow:Object.freeze({id:'bow',name:'Wooden bow',icon:'🏹',maxStack:1}),
+ arrow:Object.freeze({id:'arrow',name:'Stone arrow',icon:'➶',maxStack:50}),
  grass:Object.freeze({id:'grass',name:'Grass',icon:'🌿',maxStack:50,color:0x416c29})
 });
