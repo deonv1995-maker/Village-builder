@@ -132,3 +132,6 @@ Firewood crafted from one log (one unit), included in developer inventory. Compl
 
 ## v0.0.42
 Completed buildings receive a front-facing editable wooden nameplate (32 characters, session only). Aim and tap to open a modal name editor; blank resets default. Lodge chopping block converts one log into four firewood with one axe durability per action, atomically using inventory exchange. Existing hand crafting remains one firewood per log. No NPC production yet.
+
+## v0.0.43
+Open-sided lean-to woodcutting lodge with rear wall, outdoor terrain-grounded stump and reserved work area. Place one log, then two axe hits (one wear each); four separate firewood pickups fall under gravity. Hand crafting unchanged. Lodge costs reduced by removing side walls.
