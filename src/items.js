@@ -3,5 +3,7 @@ export const ITEMS=Object.freeze({
  stick:Object.freeze({id:'stick',name:'Stick',icon:'🪵',maxStack:50,color:0x79502d}),
  log:Object.freeze({id:'log',name:'Log',icon:'🪵',maxStack:50,color:0x79502d}),
  axe:Object.freeze({id:'axe',name:'Stone axe',icon:'🪓',maxStack:1,maxDurability:100,damage:20,wear:1,toolType:'axe'}),
+ clay:Object.freeze({id:'clay',name:'Clay',icon:'🟤',maxStack:50,color:0xa15c42}),
+ shovel:Object.freeze({id:'shovel',name:'Wooden shovel',icon:'🪏',maxStack:1,maxDurability:100,wear:1,toolType:'shovel'}),
  grass:Object.freeze({id:'grass',name:'Grass',icon:'🌿',maxStack:50,color:0x416c29})
 });
