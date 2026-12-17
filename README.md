@@ -120,3 +120,6 @@ Broader 10–16 m shoreline transitions blend the original landscape into waterw
 
 ## v0.0.38
 Broader 18–24 m valleys, reduced hill amplitudes, smooth shallow bed profiles and variable channel widths and bends. Dry terrain remains above common water level. Surface geometry matches channel shape. Existing mesh density retained.
+
+## v0.0.39
+Tools wheel groups identical item IDs with quantity, retaining active instance or selecting first in slot order. Inventory remains individual. Wooden torch costs 1 stick and 3 grass, lights automatically when equipped, burns for 300 active gameplay seconds, extinguishes when unequipped or dropped, and auto-replaces when exhausted. Local point light and first-person flame; no fire spread or day/night yet.
