@@ -183,3 +183,6 @@ Original SVG item icon sprite and shared renderer; inventory cards with quantity
 
 ### v0.0.56 · Visual V12
 Building timber geometry, layered thatch, chest detailing, bark-covered logs and smoother hunter trophy. Construction definitions and workstation actions unchanged. Browser and collision verification pending.
+
+### v0.0.57 · Visual V13
+Rendering-only gradient sky and sun glow, warmer lower-angle sunlight, ACES tone mapping, tighter shadow coverage and animated water normal map. No day/night or water layout changes. Browser shader and mobile performance validation pending.
