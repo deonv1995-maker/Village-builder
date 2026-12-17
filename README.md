@@ -147,3 +147,6 @@ Art direction: stylized realism, natural medieval materials, warm daylight and m
 
 ## Visual V2
 Shared procedural timber, plank, stone and thatch maps applied to existing building shells, furnishings and foundations. Texture maps are cached per Three.js namespace; foundation materials remain independent for placement preview disposal. Geometry and gameplay unchanged. Clay plaster deferred because current walls are timber. Browser and device testing pending.
+
+## v0.0.47 — Natural terrain pass
+Replace periodic terrain color waves and striped detail with deterministic multi-scale spatial noise and fine stochastic texture. Increase directional-to-ambient light contrast. Terrain height and gameplay unchanged. Real shadows and irregular building geometry remain pending; mobile runtime verification pending.
