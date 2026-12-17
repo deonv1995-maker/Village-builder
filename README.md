@@ -195,3 +195,6 @@ Reusable weathered timber, wall and thatch geometry variants, deterministic tone
 
 ### v0.0.60 · Visual V16
 Eight shared rock and curved twig geometry variants, denser grass, pointed shoot leaves and irregular clay deposits. Spawn positions, item IDs and harvest yields retained. Runtime validation pending.
+
+### v0.0.61 · Visual V17
+Tapered curved trunks, exposed roots, seven irregular branches, instanced folded leaf clusters and deterministic crown size variation. Tree locations, health, felling and log rewards retained. Mobile performance and appearance require runtime testing.
