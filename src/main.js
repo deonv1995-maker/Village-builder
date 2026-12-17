@@ -1,11 +1,11 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {createInput} from './input.js?v=0.0.22';
+import {createInput} from './input.js?v=0.0.27';
 import {createSettings} from './settings.js?v=0.0.10';
 import {createJump} from './jump.js?v=0.0.6';
 import {createStance} from './stance.js?v=0.0.6';
 import {createInventory} from './inventory.js?v=0.0.19';
 import {createInventoryUI} from './inventory-ui.js?v=0.0.14';
-import {createFunctionsUI} from './functions-ui.js?v=0.0.23';
+import {createFunctionsUI} from './functions-ui.js?v=0.0.27';
 import {createResources} from './resources.js?v=0.0.24';
 import {createInteraction} from './interaction.js?v=0.0.24';
 import {createCrafting} from './crafting.js?v=0.0.19';
