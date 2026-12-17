@@ -1,6 +1,7 @@
-import {ITEMS} from './items.js?v=0.0.14';
+import {ITEMS} from './items.js?v=0.0.18';
 import {TREE} from './trees.js?v=0.0.16';
-export function createInteraction(THREE,scene,camera,resources,inventory,equipment,{range=2.5,onChop=()=>{}}={}){
+import {DIG_TARGETS,dig} from './excavation.js?v=0.0.18';
+export function createInteraction(THREE,scene,camera,resources,inventory,equipment,{range=2.5,onChop=()=>{},onDig=()=>{}}={}){
  const ray=new THREE.Raycaster();ray.far=range;
  const center=new THREE.Vector2(0,0),cross=document.querySelector('#cross'),prompt=document.querySelector('#interaction-prompt'),notice=document.querySelector('#action-notice'),healthBar=document.querySelector('#tree-health'),healthFill=healthBar.firstElementChild;
  const outline=new THREE.BoxHelper(new THREE.Object3D(),0xffe36a);outline.visible=false;scene.add(outline);
@@ -8,9 +9,9 @@ export function createInteraction(THREE,scene,camera,resources,inventory,equipme
  function notify(message){notice.textContent=message;noticeUntil=performance.now()+1800;}
  function update(paused=false){
  target=null;if(performance.now()>noticeUntil)notice.textContent='';
- if(!paused){camera.updateMatrixWorld(true);resources.root.updateMatrixWorld(true);ray.setFromCamera(center,camera);target=ray.intersectObjects(resources.root.children,true)[0]?.object??null;while(target&&target.parent!==resources.root)target=target.parent;if(target&&(target.userData.falling||(!target.userData.itemId&&target.userData.kind!=='tree')))target=null;}
- healthBar.hidden=target?.userData.kind!=='tree';if(!healthBar.hidden)healthFill.style.width=(target.userData.health/TREE.health*100)+'%';outline.visible=!!target;cross.classList.toggle('targeted',!!target);
- if(target){outline.setFromObject(target);prompt.textContent=target.userData.kind==='tree'?'Tree '+target.userData.health+'/'+TREE.health+' · '+(equipment.active?.toolType===TREE.toolType?'Tap to chop':'Equip an axe'):ITEMS[target.userData.itemId].name+' · Tap to collect';}else prompt.textContent='';
+ if(!paused){camera.updateMatrixWorld(true);resources.root.updateMatrixWorld(true);ray.setFromCamera(center,camera);target=ray.intersectObjects(resources.root.children,true)[0]?.object??null;while(target&&target.parent!==resources.root)target=target.parent;if(target&&(target.userData.falling||(!target.userData.itemId&&target.userData.kind!=='tree'&&!DIG_TARGETS[target.userData.kind])))target=null;}
+ const excavation=DIG_TARGETS[target?.userData.kind];const tree=target?.userData.kind==='tree';healthBar.hidden=!tree&&!excavation;if(!healthBar.hidden)healthFill.style.width=(tree?target.userData.health/TREE.health:(target.userData.digsRemaining??excavation.steps)/excavation.steps)*100+'%';outline.visible=!!target;cross.classList.toggle('targeted',!!target);
+ if(target){outline.setFromObject(target);prompt.textContent=target.userData.kind==='tree'?'Tree '+target.userData.health+'/'+TREE.health+' · '+(equipment.active?.toolType===TREE.toolType?'Tap to chop':'Equip an axe'):excavation?excavation.name+' '+(target.userData.digsRemaining??excavation.steps)+'/'+excavation.steps+' · '+(equipment.active?.toolType===excavation.toolType?'Tap to dig':'Equip a shovel'):ITEMS[target.userData.itemId].name+' · Tap to collect';}else prompt.textContent='';
  }
  function collect(){update();if(!target)return;
  if(target.userData.kind==='tree'){
@@ -19,6 +20,7 @@ export function createInteraction(THREE,scene,camera,resources,inventory,equipme
  lastChop=performance.now();onChop();target.userData.health=health;if(!health){resources.fell(target,camera.position);notify('Tree falling');}else {resources.shake(target,camera.position);notify('Chopped tree');}
  if(equipment.wear(def.wear))notify(health?'Stone axe broke':'Tree felled · axe broke');update();return;
  }
+ const excavation=DIG_TARGETS[target.userData.kind];if(excavation){const tool=equipment.active;if(tool?.toolType!==excavation.toolType){notify('Equip a wooden shovel first');return;}if(performance.now()-lastChop<300)return;const result=dig(target,inventory);if(!result.ok){if(result.full)notify('Inventory full');return;}lastChop=performance.now();onDig();if(result.done)resources.remove(target);notify(result.reward?'Collected '+result.reward.name: 'Digging stump');if(equipment.wear(ITEMS[tool.id].wear))notify('Wooden shovel broke');update();return;}
  const item=ITEMS[target.userData.itemId];if(!inventory.add(item)){notify('Inventory full');return;}resources.remove(target);update();}
  return {update,collect};
 }
