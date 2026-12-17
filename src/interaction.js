@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.32';
+import {ITEMS} from './items.js?v=0.0.33';
 import {TREE} from './trees.js?v=0.0.16';
 import {DIG_TARGETS,dig} from './excavation.js?v=0.0.18';
 export function createInteraction(THREE,scene,camera,resources,inventory,equipment,{range=2.5,onChop=()=>{},onDig=()=>{},construction,projectiles}={}){
@@ -14,7 +14,7 @@ export function createInteraction(THREE,scene,camera,resources,inventory,equipme
  const excavation=DIG_TARGETS[target?.userData.kind];const tree=target?.userData.kind==='tree';healthBar.hidden=!tree&&!excavation;if(!healthBar.hidden)healthFill.style.width=(tree?target.userData.health/TREE.health:(target.userData.digsRemaining??excavation.steps)/excavation.steps)*100+'%';outline.visible=!!target;cross.classList.toggle('targeted',!!target);
  if(target){outline.setFromObject(target);prompt.textContent=target.userData.kind==='tree'?'Tree '+target.userData.health+'/'+TREE.health+' · '+(equipment.active?.toolType===TREE.toolType?'Tap to chop':'Equip an axe'):excavation?excavation.name+' '+(target.userData.digsRemaining??excavation.steps)+'/'+excavation.steps+' · '+(equipment.active?.toolType===excavation.toolType?'Tap to dig':'Equip a shovel'):(target.userData.label??ITEMS[target.userData.itemId].name)+(target.userData.quantity>1?' · '+target.userData.quantity+' '+ITEMS[target.userData.itemId].name.toLowerCase():'')+' · Tap to collect';}else prompt.textContent=equipment.active?.toolType==='spear'?'Tap to throw spear':'';
  }
- function collect(){if(construction?.placing){construction.place();return;}if(equipment.active?.toolType==='spear'){if(projectiles.throwSpear())notify('Spear thrown');return;}update();if(buildTarget){const message=construction.build(buildTarget);if(message)notify(message);update();return;}if(!target)return;
+ function collect(){if(construction?.placing){construction.place();return;}update();if(target?.userData.toolInstance){const item=target.userData.toolInstance;if(!inventory.restore(item)){notify('Inventory full');return;}resources.remove(target);notify('Recovered '+item.name);update();return;}if(equipment.active?.toolType==='spear'&&!target?.userData.itemId){if(projectiles.throwSpear())notify('Spear thrown');return;}if(buildTarget){const message=construction.build(buildTarget);if(message)notify(message);update();return;}if(!target)return;
  if(target.userData.kind==='tree'){
  const tool=equipment.active;if(tool?.toolType!==TREE.toolType){notify('Equip a stone axe first');return;}if(performance.now()-lastChop<300)return;
  const def=ITEMS[tool.id],health=Math.max(0,target.userData.health-def.damage);
