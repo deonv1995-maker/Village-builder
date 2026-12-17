@@ -90,3 +90,6 @@ Touch gestures reserve direction tracking after 5 CSS px movement within a 120 m
 
 ## v0.0.28
 Camera-first touch tuning: slow or diagonal drags lock into look at 8 CSS px; only a straight fast flick (42 px, 110 ms maximum, 0.65 px/ms average, 1.8 axis ratio) triggers directional actions. Pending camera displacement is applied on look lock. Radial menu sensitivity unchanged.
+
+## v0.0.29
+Left touch immediately controls camera. A short stationary tap followed within 320 ms and 48 CSS px by a second touch arms directional selection for that touch only. Hold the second touch, drag at least 22 px and release: left functions, right inventory, up jump, down crouch. No swipe speed requirement. Cancellation, pause and blur clear activation; right joystick and radial menus unchanged.
