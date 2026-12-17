@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.46';
+import {ITEMS} from './items.js?v=0.0.47';
 export const WOOD_PROCESS=Object.freeze({firewood:{costs:{log:1},quantity:4,hits:2},plank:{costs:{log:1},quantity:2,hits:2}});
 export function advanceWood(state,inventory,equipment,onChop=()=>{}){const recipe=WOOD_PROCESS[state.plankStation?'plank':'firewood'];if(!state.hits){if(!inventory.consume(recipe.costs))return 'Need 1 log';state.hits=recipe.hits;return 'Log placed';}if(equipment.active?.toolType!=='axe')return 'Equip a stone axe';state.hits--;onChop();const broke=equipment.wear(ITEMS.axe.wear);return (state.hits?'One chop remaining':(state.plankStation?'Planks split':'Firewood split'))+(broke?' · Axe broke':'');}
 export function cleanName(value,fallback){return String(value).trim().slice(0,32)||fallback;}
