@@ -69,3 +69,6 @@ Placed construction ghosts are visible only with a hammer equipped, and only for
 
 ## v0.0.21
 Continuous left-swipe radial menu: captured touch survives gameplay pause, inner category ring opens outer item ring, highlighted item commits on release. Center/outside release cancels. Crafting, building and individual tool instances use shared radial choices; unavailable recipes are dimmed. More pages when over six choices; releasing More opens next page for tap selection. Desktop F and click remain supported. No changes to gameplay systems.
+
+## v0.0.22
+Replaces concentric continuous selection with separate gestures: left swipe release opens main wheel; directional swipe release selects category; fresh directional swipe release selects item. Direction measured from each touch origin, 24 CSS px dead zone. Overlay owns pointer capture, cancels interrupted gestures, supports taps and center back/cancel. Gameplay remains paused between gestures.
