@@ -108,3 +108,6 @@ Spears have 100 durability and lose 10 per throw; surviving instances land as re
 
 ## v0.0.34
 Spear projectile origin is its tip; swept impacts select the earliest terrain or object intersection and preserve the instantaneous flight angle with 10 cm penetration. Surviving projectile meshes become recoverable world tools without changing durability or identity. Embedded spears remain at world-space impact poses (not attached to moving/falling targets); rabbits still disappear on kill. Boundary exits use ground-drop fallback. Manual drops remain flat.
+
+## v0.0.35
+Shared deterministic water layout: meandering river, stream, pond and reservoir basin. Terrain is carved with banks, water surfaces rendered separately. Starter clearing retained. Water slows walking to 55%, dry building footprints and stair landings required, initial resources and rabbits avoid water. No swimming, drinking, fishing, flow simulation or constructed dam wall yet.
