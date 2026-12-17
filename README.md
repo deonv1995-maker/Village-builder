@@ -72,3 +72,6 @@ Continuous left-swipe radial menu: captured touch survives gameplay pause, inner
 
 ## v0.0.22
 Replaces concentric continuous selection with separate gestures: left swipe release opens main wheel; directional swipe release selects category; fresh directional swipe release selects item. Direction measured from each touch origin, 24 CSS px dead zone. Overlay owns pointer capture, cancels interrupted gestures, supports taps and center back/cancel. Gameplay remains paused between gestures.
+
+## v0.0.23
+Tap outside either radial wheel to dismiss the entire menu. Outside taps are resolved on release, after directional swipe and button selection checks, so swipes starting outside and edge buttons still work. No gameplay action is dispatched by dismissal.
