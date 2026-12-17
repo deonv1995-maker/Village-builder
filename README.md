@@ -123,3 +123,6 @@ Broader 18–24 m valleys, reduced hill amplitudes, smooth shallow bed profiles 
 
 ## v0.0.39
 Tools wheel groups identical item IDs with quantity, retaining active instance or selecting first in slot order. Inventory remains individual. Wooden torch costs 1 stick and 3 grass, lights automatically when equipped, burns for 300 active gameplay seconds, extinguishes when unequipped or dropped, and auto-replaces when exhausted. Local point light and first-person flame; no fire spread or day/night yet.
+
+## v0.0.40
+Independent left and right equipment slots. Torch selection toggles left-hand light and fuel consumption; right-hand actions, wear and replacement remain independent. Separate drop options; exhausted torches auto-replace in the left hand. HUD shows both durability values.
