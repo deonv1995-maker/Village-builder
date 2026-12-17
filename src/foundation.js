@@ -1,4 +1,4 @@
-import {buildingMaterial} from './building-materials.js?v=visual5';
+import {buildingMaterial,stoneBoxGeometry} from './building-materials.js?v=visual6';
 import {waterAt} from './water.js?v=0.0.38';
 import {heightAt,footprint} from './terrain.js?v=0.0.38';
 export const FLOOR=.2, RISE=.24, TREAD=.34, WIDTH=1.2;
@@ -13,8 +13,8 @@ export function foundationPlan(x,z,yaw,w,d){
  return {base,bottom:ground.min-.12,top,stairs,valid:dryFootprint&&stairs!==null&&base-ground.min<=3};
 }
 export function addFoundation(THREE,group,plan,w,d){
- const geo=new THREE.BoxGeometry(1,1,1),mat=buildingMaterial(THREE,'stone');
- function box(x,y,z,a,b,c){const mesh=new THREE.Mesh(geo,mat);mesh.position.set(x,y,z);mesh.scale.set(a,b,c);group.add(mesh);}
+ const mat=buildingMaterial(THREE,'stone');
+ function box(x,y,z,a,b,c){const mesh=new THREE.Mesh(stoneBoxGeometry(THREE,a,b,c),mat);mesh.position.set(x,y,z);group.add(mesh);}
  const bottom=plan.bottom-plan.base;box(0,bottom/2,0,w,-bottom,d);
  for(const step of plan.stairs??[]){const top=step.top-plan.base;const low=Math.min(bottom,top-.3);box(0,(top+low)/2,step.z,WIDTH,top-low,TREAD);}
 }
