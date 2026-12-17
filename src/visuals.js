@@ -1,4 +1,3 @@
-import {buildingMaterial} from './building-materials.js?v=visual8';
 // Rendering-only settings. No world geometry or simulation dependencies.
 export function configureAtmosphere(THREE,scene){
  const sky=0xb8d1df;
@@ -16,8 +15,12 @@ export function groundNoise(x,z){
  return .55*noise(x*.085,z*.085)+.30*noise(x*.31,z*.31)+.15*noise(x*1.1,z*1.1);
 }
 export function createGroundMaterial(T){
- const m=buildingMaterial(T,'soil');m.color.setHex(0xffffff);m.vertexColors=true;
- // Clone maps so ground repeat never changes other users of the shared textures.
- for(const key of ['map','normalMap']){m[key]=m[key].clone();m[key].repeat.set(100,100);m[key].needsUpdate=true;}
- return m;
+ const size=256,data=new Uint8Array(size*size*4),normal=new Uint8Array(data.length),h=new Float32Array(size*size);
+ function hash(x,y,n){let k=Math.imul((x+n)%n,374761393)+Math.imul((y+n)%n,668265263)|0;k=Math.imul(k^(k>>>13),1274126177);return ((k^(k>>>16))>>>0)/4294967295;}
+ function noise(x,y,n){const i=Math.floor(x),j=Math.floor(y);let a=x-i,b=y-j;a=a*a*(3-2*a);b=b*b*(3-2*b);return (hash(i,j,n)*(1-a)+hash(i+1,j,n)*a)*(1-b)+(hash(i,j+1,n)*(1-a)+hash(i+1,j+1,n)*a)*b;}
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){const u=x/size,v=y/size,k=y*size+x,i=k*4;const a=noise(u*16,v*16,16),b=noise(u*64,v*64,64),f=hash(x,y,size);h[k]=a*.45+b*.35+f*.2;const s=155+65*h[k];data[i]=s;data[i+1]=s;data[i+2]=s*.95;data[i+3]=255;}
+ const at=(x,y)=>h[((y+size)%size)*size+(x+size)%size];
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){const dx=(at(x-1,y)-at(x+1,y))*.8,dy=(at(x,y-1)-at(x,y+1))*.8,l=Math.hypot(dx,dy,1),i=(y*size+x)*4;normal[i]=128+127*dx/l;normal[i+1]=128+127*dy/l;normal[i+2]=128+127/l;normal[i+3]=255;}
+ function tex(bytes){const t=new T.DataTexture(bytes,size,size,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(45,45);t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;}
+ const map=tex(data);map.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({vertexColors:true,map,normalMap:tex(normal),roughness:1});
 }
