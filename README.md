@@ -174,3 +174,6 @@ Shared procedural surface maps expanded to bark, foliage, rock, soil and fur; ti
 
 ### v0.0.53 · Visual V9
 Replaced periodic ground texture with seeded multiscale noise and soil/grass vertex blending. Trees use branching geometry and varied instanced foliage; harvesting unchanged. Browser validation pending.
+
+### v0.0.54 · Visual V10
+First-person hands use shaped palms, fingers, thumbs and cuffs; held tools use shared wood and stone materials, smoother handles, shaped shovel blade and axe/bow bindings. Existing equipment visibility and action animations retained. Runtime validation pending.
