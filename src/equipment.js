@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.41';
+import {ITEMS} from './items.js?v=0.0.44';
 export function createEquipment(inventory){
  const selected={right:null,left:null};
  const handOf=item=>ITEMS[item.id]?.hand??'right';
