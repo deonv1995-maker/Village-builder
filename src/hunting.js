@@ -1,4 +1,4 @@
-import {ITEMS} from './items.js?v=0.0.46';
+import {ITEMS} from './items.js?v=0.0.47';
 export const DRY_SECONDS=120;
 export const HOOKS=Object.freeze([-.6,-.3,0,.3,.6]);
 export const HUNT_RECIPES=Object.freeze([{id:'bow',costs:{stick:3,grass:3},quantity:1},{id:'arrow',costs:{stick:1,stone:1},quantity:5}]);
