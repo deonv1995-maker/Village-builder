@@ -177,3 +177,6 @@ Replaced periodic ground texture with seeded multiscale noise and soil/grass ver
 
 ### v0.0.54 · Visual V10
 First-person hands use shaped palms, fingers, thumbs and cuffs; held tools use shared wood and stone materials, smoother handles, shaped shovel blade and axe/bow bindings. Existing equipment visibility and action animations retained. Runtime validation pending.
+
+### v0.0.55 · Visual V11
+Original SVG item icon sprite and shared renderer; inventory cards with quantity and durability, radial menu icons and equipment HUD; medieval charcoal/bronze theme. Existing controls retained. Browser validation pending.
