@@ -1,5 +1,5 @@
-import {waterAt} from './water.js?v=0.0.36';
-import {heightAt} from './terrain.js?v=0.0.36';
+import {waterAt} from './water.js?v=0.0.37';
+import {heightAt} from './terrain.js?v=0.0.37';
 export const RABBIT={health:1,meat:2,speed:1.2,fleeSpeed:3.5};
 export function createAnimals(T,scene,size,resources,collision){
  const root=new T.Group();scene.add(root);const animals=[];let seed=712;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
