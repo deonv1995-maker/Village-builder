@@ -75,3 +75,6 @@ Replaces concentric continuous selection with separate gestures: left swipe rele
 
 ## v0.0.23
 Tap outside either radial wheel to dismiss the entire menu. Outside taps are resolved on release, after directional swipe and button selection checks, so swipes starting outside and edge buttons still work. No gameplay action is dispatched by dismissal.
+
+## v0.0.24
+Woody shoots spawn as deterministic clusters of five leafy stems, less common than loose sticks. Bare-hand collection grants five existing stick items atomically; insufficient inventory space leaves the shoot intact. Existing loose sticks remain unchanged. Shoots are removed on harvest and do not yet regrow.
