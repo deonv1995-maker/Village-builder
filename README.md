@@ -102,3 +102,6 @@ Level foundations follow the highest sampled footprint, with stone fill and proc
 
 ## v0.0.32
 Wooden spear costs one log, equipped via Tools and thrown with right tap/E. Single-use projectile follows gravity (9.81 m/s²), launch speed 18 m/s; impacts terrain, built structures, trees or rabbits. 24 rabbits roam and flee nearby players, following terrain and collision. A hit drops two raw meat for manual pickup. No spear recovery, animal respawn or cooking yet. Developer inventory excludes meat to test hunting.
+
+## v0.0.33
+Spears have 100 durability and lose 10 per throw; surviving instances land as recoverable tools with retained durability. Equipment automatically replaces removed or broken tools with the next identical item in slot order. Tools wheel supports Drop equipped; deliberate unequip does not replace. Ground tool pickup preserves instance identity and fails safely if inventory is full. Collectible targets take priority over throwing.
