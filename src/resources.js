@@ -1,5 +1,6 @@
-import {ITEMS} from './items.js?v=0.0.14';
+import {ITEMS} from './items.js?v=0.0.18';
 import {createTrees} from './trees.js?v=0.0.16';
+import {createClayDeposits} from './excavation.js?v=0.0.18';
 export function createResources(THREE,scene,worldSize){
  const root=new THREE.Group();scene.add(root);
  const geometries={stone:new THREE.DodecahedronGeometry(.24,0),stick:new THREE.BoxGeometry(.65,.09,.12),grass:new THREE.ConeGeometry(.20,.48,5),log:new THREE.CylinderGeometry(.18,.20,1.05,9)};
@@ -13,5 +14,6 @@ export function createResources(THREE,scene,worldSize){
  let seed=12345;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
  for(let i=0;i<150;i++){const radius=i<60?18:worldSize/2-3;const x=(random()*2-1)*radius,z=(random()*2-1)*radius;if(Math.hypot(x,z)<3)continue;spawn(ids[i%ids.length],x,z,random()*Math.PI*2);}
  const trees=createTrees(THREE,root,worldSize,(x,z,angle)=>spawn('log',x,z,angle));
+ createClayDeposits(THREE,root,worldSize);
  return {root,remove(mesh){root.remove(mesh);},shake:trees.shake,fell:trees.fell,step:trees.step};
 }
