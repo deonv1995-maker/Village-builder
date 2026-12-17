@@ -1,5 +1,5 @@
 import {createAnimals} from './animals.js?v=0.0.32';
-import {createProjectiles} from './projectiles.js?v=0.0.33';
+import {createProjectiles} from './projectiles.js?v=0.0.34';
 import {createTerrain,heightAt} from './terrain.js?v=0.0.30';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {createInput} from './input.js?v=0.0.29';
@@ -9,7 +9,7 @@ import {createStance} from './stance.js?v=0.0.6';
 import {createInventory} from './inventory.js?v=0.0.33';
 import {createInventoryUI} from './inventory-ui.js?v=0.0.14';
 import {createFunctionsUI} from './functions-ui.js?v=0.0.33';
-import {createResources} from './resources.js?v=0.0.33';
+import {createResources} from './resources.js?v=0.0.34';
 import {createInteraction} from './interaction.js?v=0.0.33';
 import {createCrafting} from './crafting.js?v=0.0.33';
 import {createEquipment} from './equipment.js?v=0.0.33';
