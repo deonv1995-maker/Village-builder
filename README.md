@@ -111,3 +111,6 @@ Spear projectile origin is its tip; swept impacts select the earliest terrain or
 
 ## v0.0.35
 Shared deterministic water layout: meandering river, stream, pond and reservoir basin. Terrain is carved with banks, water surfaces rendered separately. Starter clearing retained. Water slows walking to 55%, dry building footprints and stair landings required, initial resources and rabbits avoid water. No swimming, drinking, fishing, flow simulation or constructed dam wall yet.
+
+## v0.0.36
+Fix suspended water: channel and basin beds are set to their designed elevation instead of only lowering existing terrain. Banks rise above water and blend into surrounding terrain; wet intersections prioritize the shared water level. Terrain grid uses 0.5 m spacing, water surface is slightly inset and writes depth. All terrain consumers use the same revision.
