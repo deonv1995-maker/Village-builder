@@ -8,5 +8,5 @@ export function footprint(x,z,w,d){let min=Infinity,max=-Infinity;for(let i=0;i<
 export function createTerrain(THREE,scene,size){
  const geometry=new THREE.PlaneGeometry(size,size,size*2,size*2);geometry.rotateX(-Math.PI/2);const p=geometry.attributes.position,colors=[],color=new THREE.Color();
  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,heightAt(x,z));const v=groundNoise(x,z);const shore=shoreAt(x,z),t=Math.max(0,Math.min(1,(shore+.35)/3.5)),blend=t*t*(3-2*t);color.setHSL(.105+(.18+v*.085-.105)*blend,.24+(.30+v*.12-.24)*blend,.29+(.25+v*.19-.29)*blend);colors.push(color.r,color.g,color.b);}
- geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();scene.add(new THREE.Mesh(geometry,createGroundMaterial(THREE)));
+ geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();const mesh=new THREE.Mesh(geometry,createGroundMaterial(THREE));mesh.receiveShadow=true;scene.add(mesh);
 }

@@ -156,3 +156,6 @@ Replace rectangular stone grid with warped irregular cells, variable stone color
 
 ## v0.0.49 — Pebble flooring
 Independent randomized rounded stone silhouettes with exposed earth, edge shading and varied orientations replace interlocking cells. Shared material only; collision unchanged. Runtime verification pending.
+
+## v0.0.50 — Visual depth
+Shared standard PBR building materials with generated normal maps, dense rounded pebble distribution, metre-scaled stone UVs, and 1024px player-centred directional shadows for completed buildings and initial resources. Geometry bounds and gameplay unchanged. Mobile runtime and frame rate verification pending.

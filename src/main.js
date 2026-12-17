@@ -1,11 +1,11 @@
-import {configureAtmosphere} from './visuals.js?v=visual3';
+import {configureAtmosphere} from './visuals.js?v=visual6';
 import {createBuildingActions} from './building-actions.js?v=0.0.45';
 import {createFireplaces} from './fireplaces.js?v=0.0.41';
 import {ITEMS} from './items.js?v=0.0.44';
 import {createWater,waterAt} from './water.js?v=0.0.38';
 import {createAnimals} from './animals.js?v=0.0.38';
 import {createProjectiles} from './projectiles.js?v=0.0.44';
-import {createTerrain,heightAt} from './terrain.js?v=visual3';
+import {createTerrain,heightAt} from './terrain.js?v=visual6';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {createInput} from './input.js?v=0.0.29';
 import {createSettings} from './settings.js?v=0.0.10';
@@ -19,7 +19,7 @@ import {createInteraction} from './interaction.js?v=0.0.44';
 import {createCrafting} from './crafting.js?v=0.0.44';
 import {createEquipment} from './equipment.js?v=0.0.44';
 import {createViewmodel} from './viewmodel.js?v=0.0.40';
-import {createConstruction} from './construction.js?v=visual5';
+import {createConstruction} from './construction.js?v=visual6';
 import {seedDeveloperInventory} from './dev-inventory.js?v=0.0.44';
 import {createCollision} from './collision.js?v=0.0.31';
 const collision=createCollision(THREE);
@@ -34,14 +34,15 @@ const isPaused=()=>settings.open||inventoryUI.open||functionsUI.open||buildingAc
 const jump=createJump();
 const config={worldSize:200,eyeHeight:1.7,speed:4,lookSensitivity:0.003};
 const stance=createStance({standingHeight:config.eyeHeight});
-const scene=new THREE.Scene();configureAtmosphere(THREE,scene);
+const scene=new THREE.Scene();const sun=configureAtmosphere(THREE,scene);
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,180);
 camera.rotation.order='YXZ';camera.position.set(0,config.eyeHeight,0);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
 createTerrain(THREE,scene,config.worldSize);const water=createWater(THREE,scene,config.worldSize);
 
 const torchLight=new THREE.PointLight(0xffa34d,0,9,2);camera.add(torchLight);torchLight.position.set(-.35,-.05,-.45);scene.add(camera);
 const resources=createResources(THREE,scene,config.worldSize);
+resources.root.traverse(m=>{if(m.isMesh&&!m.material.transparent){m.castShadow=true;m.receiveShadow=true;}});
 const viewmodel=createViewmodel(THREE,renderer,camera);
 const construction=createConstruction(THREE,scene,camera,resources,inventory,equipment,config.worldSize,()=>viewmodel.build(),collision);
 const buildingActions=createBuildingActions(THREE,construction.root,camera,inventory,equipment,()=>viewmodel.chop(),resources);
@@ -52,5 +53,5 @@ const interaction=createInteraction(THREE,scene,camera,resources,inventory,equip
 const input=createInput(renderer.domElement,(dx,dy)=>{camera.rotation.y-=dx*config.lookSensitivity*settings.horizontalMultiplier;camera.rotation.x=THREE.MathUtils.clamp(camera.rotation.x-dy*config.lookSensitivity*settings.verticalMultiplier,-1.45,1.45);},isPaused,()=>{if(!stance.crouched)jump.request();},()=>{if(jump.grounded){stance.toggle();const status=document.querySelector('#stance-status');if(status)status.textContent=stance.crouched?'CROUCHED':'STANDING';}},()=>inventoryUI.show(),()=>functionsUI.show(),()=>interaction.collect());
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 let last=performance.now();const forward=new THREE.Vector3(),right=new THREE.Vector3();
-function frame(now){const dt=Math.min((now-last)/1000,0.05);last=now;const m=input.read();const yaw=camera.rotation.y;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));const distance=config.speed*stance.speedMultiplier*dt*(waterAt(camera.position.x,camera.position.z)?.55:1);collision.move(camera.position,(forward.x*m.y+right.x*m.x)*distance,(forward.z*m.y+right.z*m.x)*distance,.28,heightAt);const limit=config.worldSize/2-1;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-limit,limit);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-limit,limit);camera.position.y=collision.surface(camera.position.x,camera.position.z,heightAt)+stance.step(isPaused()?0:dt)+jump.step(isPaused()?0:dt);const tool=equipment.active;let offhand=equipment.offhand;if(offhand?.toolType==='torch'&&!isPaused()){equipment.wear(dt*offhand.maxDurability/ITEMS.torch.burnSeconds,'left');offhand=equipment.offhand;}torchLight.intensity=offhand?.toolType==='torch'?18+2*Math.sin(now*.018):0;toolStatus.textContent=(tool?tool.icon+' '+tool.name+' '+Math.ceil(tool.durability)+'/'+tool.maxDurability:'Bare hands')+(offhand?' · 🔥 '+Math.ceil(offhand.durability)+'/'+offhand.maxDurability:'');water.step(isPaused()?0:dt);resources.step(isPaused()?0:dt,(x,z)=>collision.surface(x,z,heightAt));animals.step(isPaused()?0:dt,camera.position);projectiles.step(isPaused()?0:dt);construction.update(isPaused());fireplaces.step(isPaused()?0:dt,now);interaction.update(isPaused());renderer.render(scene,camera);viewmodel.render(dt,Math.hypot(m.x,m.y),tool,isPaused(),offhand);requestAnimationFrame(frame);}
+function frame(now){const dt=Math.min((now-last)/1000,0.05);last=now;const m=input.read();const yaw=camera.rotation.y;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));const distance=config.speed*stance.speedMultiplier*dt*(waterAt(camera.position.x,camera.position.z)?.55:1);collision.move(camera.position,(forward.x*m.y+right.x*m.x)*distance,(forward.z*m.y+right.z*m.x)*distance,.28,heightAt);const limit=config.worldSize/2-1;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-limit,limit);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-limit,limit);camera.position.y=collision.surface(camera.position.x,camera.position.z,heightAt)+stance.step(isPaused()?0:dt)+jump.step(isPaused()?0:dt);const tool=equipment.active;let offhand=equipment.offhand;if(offhand?.toolType==='torch'&&!isPaused()){equipment.wear(dt*offhand.maxDurability/ITEMS.torch.burnSeconds,'left');offhand=equipment.offhand;}torchLight.intensity=offhand?.toolType==='torch'?18+2*Math.sin(now*.018):0;toolStatus.textContent=(tool?tool.icon+' '+tool.name+' '+Math.ceil(tool.durability)+'/'+tool.maxDurability:'Bare hands')+(offhand?' · 🔥 '+Math.ceil(offhand.durability)+'/'+offhand.maxDurability:'');water.step(isPaused()?0:dt);resources.step(isPaused()?0:dt,(x,z)=>collision.surface(x,z,heightAt));animals.step(isPaused()?0:dt,camera.position);projectiles.step(isPaused()?0:dt);construction.update(isPaused());fireplaces.step(isPaused()?0:dt,now);interaction.update(isPaused());sun.target.position.set(camera.position.x,0,camera.position.z);sun.position.set(camera.position.x-35,55,camera.position.z+25);renderer.render(scene,camera);viewmodel.render(dt,Math.hypot(m.x,m.y),tool,isPaused(),offhand);requestAnimationFrame(frame);}
 document.querySelector('#error').textContent='';requestAnimationFrame(frame);
