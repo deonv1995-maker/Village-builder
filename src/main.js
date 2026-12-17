@@ -1,10 +1,11 @@
+import {configureAtmosphere} from './visuals.js?v=visual1';
 import {createBuildingActions} from './building-actions.js?v=0.0.45';
 import {createFireplaces} from './fireplaces.js?v=0.0.41';
 import {ITEMS} from './items.js?v=0.0.44';
 import {createWater,waterAt} from './water.js?v=0.0.38';
 import {createAnimals} from './animals.js?v=0.0.38';
 import {createProjectiles} from './projectiles.js?v=0.0.44';
-import {createTerrain,heightAt} from './terrain.js?v=0.0.38';
+import {createTerrain,heightAt} from './terrain.js?v=visual1';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {createInput} from './input.js?v=0.0.29';
 import {createSettings} from './settings.js?v=0.0.10';
@@ -33,12 +34,12 @@ const isPaused=()=>settings.open||inventoryUI.open||functionsUI.open||buildingAc
 const jump=createJump();
 const config={worldSize:200,eyeHeight:1.7,speed:4,lookSensitivity:0.003};
 const stance=createStance({standingHeight:config.eyeHeight});
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9cde3);scene.fog=new THREE.Fog(0xa9cde3,65,140);
+const scene=new THREE.Scene();configureAtmosphere(THREE,scene);
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,180);
 camera.rotation.order='YXZ';camera.position.set(0,config.eyeHeight,0);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
 createTerrain(THREE,scene,config.worldSize);const water=createWater(THREE,scene,config.worldSize);
-scene.add(new THREE.HemisphereLight(0xffffff,0x68734b,2));const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(4,8,3);scene.add(sun);
+
 const torchLight=new THREE.PointLight(0xffa34d,0,9,2);camera.add(torchLight);torchLight.position.set(-.35,-.05,-.45);scene.add(camera);
 const resources=createResources(THREE,scene,config.worldSize);
 const viewmodel=createViewmodel(THREE,renderer,camera);
