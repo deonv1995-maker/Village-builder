@@ -171,3 +171,6 @@ Original seamless flagstone colour and relief maps replace rounded pebbles. Irre
 
 ### v0.0.52 · Visual V8
 Shared procedural surface maps expanded to bark, foliage, rock, soil and fur; timber, plaster and thatch revised. Tree crowns and collectible grass geometry updated; water uses lit material. No intended gameplay changes. Browser verification pending.
+
+### v0.0.53 · Visual V9
+Replaced periodic ground texture with seeded multiscale noise and soil/grass vertex blending. Trees use branching geometry and varied instanced foliage; harvesting unchanged. Browser validation pending.
