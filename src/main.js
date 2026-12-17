@@ -11,7 +11,7 @@ import {createInteraction} from './interaction.js?v=0.0.19';
 import {createCrafting} from './crafting.js?v=0.0.19';
 import {createEquipment} from './equipment.js?v=0.0.14';
 import {createViewmodel} from './viewmodel.js?v=0.0.19';
-import {createConstruction} from './construction.js?v=0.0.19';
+import {createConstruction} from './construction.js?v=0.0.20';
 const settings=createSettings();
 const inventory=createInventory();
 const crafting=createCrafting(inventory),equipment=createEquipment(inventory);
