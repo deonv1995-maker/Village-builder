@@ -1,4 +1,4 @@
-import {buildingMaterial,stoneBoxGeometry} from './building-materials.js?v=visual7';
+import {buildingMaterial,stoneBoxGeometry} from './building-materials.js?v=visual8';
 import {furnishHunter,addHunterSkull} from './hunter-model.js?v=0.0.46';
 export function createHouseModel(THREE){
  const materials=Object.fromEntries(['stone','wood','wall','grass','cloth','fire'].map(id=>[id,buildingMaterial(THREE,id)]));
