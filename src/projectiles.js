@@ -1,5 +1,5 @@
 import {ITEMS} from './items.js?v=0.0.33';
-import {heightAt} from './terrain.js?v=0.0.36';
+import {heightAt} from './terrain.js?v=0.0.37';
 export const SPEAR={speed:18,gravity:9.81,penetration:.10};
 export function terrainImpact(start,end,height=heightAt){
  const gap=t=>start.y+(end.y-start.y)*t-height(start.x+(end.x-start.x)*t,start.z+(end.z-start.z)*t);
