@@ -186,3 +186,6 @@ Building timber geometry, layered thatch, chest detailing, bark-covered logs and
 
 ### v0.0.57 · Visual V13
 Rendering-only gradient sky and sun glow, warmer lower-angle sunlight, ACES tone mapping, tighter shadow coverage and animated water normal map. No day/night or water layout changes. Browser shader and mobile performance validation pending.
+
+### v0.0.58 · Visual V14
+Seeded warped multiscale water normal texture, per-body directional flow, shallow edge tint and deeper centre colour. Water layout, movement and terrain carving unchanged. Runtime validation pending.
