@@ -93,3 +93,6 @@ Camera-first touch tuning: slow or diagonal drags lock into look at 8 CSS px; on
 
 ## v0.0.29
 Left touch immediately controls camera. A short stationary tap followed within 320 ms and 48 CSS px by a second touch arms directional selection for that touch only. Hold the second touch, drag at least 22 px and release: left functions, right inventory, up jump, down crouch. No swipe speed requirement. Cancellation, pause and blur clear activation; right joystick and radial menus unchanged.
+
+## v0.0.30
+Deterministic rolling terrain with shared heightAt, vertex colour variation and no grid. Central 14 m radius remains flat for starter construction. Player and resources follow elevation; dropped logs use shared height. Building footprints require at most 0.15 m sampled elevation variation and collision bounds are relative to house elevation. No terrain editing or vertical floor physics yet.
