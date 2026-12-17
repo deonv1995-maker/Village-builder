@@ -114,3 +114,6 @@ Shared deterministic water layout: meandering river, stream, pond and reservoir 
 
 ## v0.0.36
 Fix suspended water: channel and basin beds are set to their designed elevation instead of only lowering existing terrain. Banks rise above water and blend into surrounding terrain; wet intersections prioritize the shared water level. Terrain grid uses 0.5 m spacing, water surface is slightly inset and writes depth. All terrain consumers use the same revision.
+
+## v0.0.37
+Broader 10–16 m shoreline transitions blend the original landscape into waterways using continuous distance weights instead of last-body overwrite. All water bodies share a level to avoid discontinuities at overlaps. Submerged depth blends at intersections using maximum depth. Terrain vertex colours transition gradually from wet soil to grass. Terrain mesh resolution unchanged.
