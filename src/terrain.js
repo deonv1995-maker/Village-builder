@@ -1,10 +1,11 @@
+import {carveWater,waterAt} from './water.js?v=0.0.35';
 export function heightAt(x,z){
  const d=Math.hypot(x,z),t=Math.max(0,Math.min(1,(d-14)/20)),blend=t*t*(3-2*t);
- return blend*(3.2*Math.sin(x*.047+z*.021)+2.4*Math.cos(z*.058-x*.018)+1.1*Math.sin(x*.12-z*.09));
+ return carveWater(x,z,blend*(3.2*Math.sin(x*.047+z*.021)+2.4*Math.cos(z*.058-x*.018)+1.1*Math.sin(x*.12-z*.09)));
 }
 export function footprint(x,z,w,d){let min=Infinity,max=-Infinity;for(let i=0;i<=Math.ceil(w);i++)for(let j=0;j<=Math.ceil(d);j++){const h=heightAt(x-w/2+w*i/Math.ceil(w),z-d/2+d*j/Math.ceil(d));min=Math.min(min,h);max=Math.max(max,h);}return {min,max,valid:max-min<=.15};}
 export function createTerrain(THREE,scene,size){
  const geometry=new THREE.PlaneGeometry(size,size,size,size);geometry.rotateX(-Math.PI/2);const p=geometry.attributes.position,colors=[],color=new THREE.Color();
- for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,heightAt(x,z));const v=.5+.25*Math.sin(x*.23+z*.14)+.25*Math.cos(z*.31-x*.17);color.setHSL(.23+v*.035,.30+v*.12,.30+v*.12);colors.push(color.r,color.g,color.b);}
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,heightAt(x,z));const v=.5+.25*Math.sin(x*.23+z*.14)+.25*Math.cos(z*.31-x*.17);if(waterAt(x,z))color.setHSL(.11,.25,.29);else color.setHSL(.23+v*.035,.30+v*.12,.30+v*.12);colors.push(color.r,color.g,color.b);}
  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();scene.add(new THREE.Mesh(geometry,new THREE.MeshLambertMaterial({vertexColors:true})));
 }
