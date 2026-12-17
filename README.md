@@ -189,3 +189,6 @@ Rendering-only gradient sky and sun glow, warmer lower-angle sunlight, ACES tone
 
 ### v0.0.58 · Visual V14
 Seeded warped multiscale water normal texture, per-body directional flow, shallow edge tint and deeper centre colour. Water layout, movement and terrain carving unchanged. Runtime validation pending.
+
+### v0.0.59 · Visual V15
+Reusable weathered timber, wall and thatch geometry variants, deterministic tone variation, staggered roof patches, diagonal braces and wooden pegs. Construction definitions and workstations retained; collision and mobile performance require runtime validation.
