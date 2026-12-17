@@ -192,3 +192,6 @@ Seeded warped multiscale water normal texture, per-body directional flow, shallo
 
 ### v0.0.59 · Visual V15
 Reusable weathered timber, wall and thatch geometry variants, deterministic tone variation, staggered roof patches, diagonal braces and wooden pegs. Construction definitions and workstations retained; collision and mobile performance require runtime validation.
+
+### v0.0.60 · Visual V16
+Eight shared rock and curved twig geometry variants, denser grass, pointed shoot leaves and irregular clay deposits. Spawn positions, item IDs and harvest yields retained. Runtime validation pending.
