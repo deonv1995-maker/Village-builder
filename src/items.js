@@ -12,7 +12,7 @@ export const ITEMS=Object.freeze({
  firewood:Object.freeze({id:'firewood',name:'Firewood',icon:'🪵',maxStack:50,color:0x79502d}),
  meat:Object.freeze({id:'meat',name:'Raw meat',icon:'🥩',maxStack:50,color:0xa84b42}),
  driedMeat:Object.freeze({id:'driedMeat',name:'Dried meat',icon:'🥩',maxStack:50,color:0x633a26}),
- bow:Object.freeze({id:'bow',name:'Wooden bow',icon:'🏹',maxStack:1}),
+ bow:Object.freeze({id:'bow',name:'Wooden bow',icon:'🏹',maxStack:1,maxDurability:100,wear:1,toolType:'bow'}),
  arrow:Object.freeze({id:'arrow',name:'Stone arrow',icon:'➶',maxStack:50}),
  grass:Object.freeze({id:'grass',name:'Grass',icon:'🌿',maxStack:50,color:0x416c29})
 });
