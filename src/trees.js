@@ -16,7 +16,7 @@ export function createTrees(THREE,root,worldSize,spawnLog){
  const segments=16,collarRings=[[0,.40],[.07,.385],[.17,.345],[h,.285]];
  for(let j=0;j<collarRings.length;j++){
   const [y,r]=collarRings[j];
-  for(let i=0;i<segments;i++){
+  for(let i=0;i<=segments;i++){
    const a=i*Math.PI*2/segments;
    // Small broad undulations create a natural silhouette without pointed root spikes.
    const radius=r*(1+.035*Math.cos(3*a)+.025*Math.sin(5*a));
@@ -26,7 +26,7 @@ export function createTrees(THREE,root,worldSize,spawnLog){
   }
  }
  for(let j=0;j<collarRings.length-1;j++)for(let i=0;i<segments;i++){
-  const a=j*segments+i,b=j*segments+(i+1)%segments,c=(j+1)*segments+i,d=(j+1)*segments+(i+1)%segments;
+  const a=j*(segments+1)+i,b=a+1,c=(j+1)*(segments+1)+i,d=c+1;
   collarIndices.push(a,c,b,b,c,d);
  }
  stumpGeo.setAttribute('position',new THREE.Float32BufferAttribute(collarVertices,3));
