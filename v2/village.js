@@ -1,4 +1,4 @@
-import {height,villageSites} from './world.js';
+import {height,villageSites,paths,pathDistance,hash} from './world.js';
 // Alpha 3: rustic storybook medieval architecture; layered golden thatch, cream plaster, irregular timber. Keep world rendering unchanged.
 export function createVillage(T,scene){
  const root=new T.Group();
@@ -96,5 +96,12 @@ export function createVillage(T,scene){
  root.updateMatrixWorld(true);const batches=new Map(),remove=[];
  root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const geo=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();geo.applyMatrix4(o.matrixWorld);let b=batches.get(o.material);if(!b){b={p:[],n:[]};batches.set(o.material,b);}for(const v of geo.attributes.position.array)b.p.push(v);for(const v of geo.attributes.normal.array)b.n.push(v);geo.dispose();remove.push(o);});
  for(const o of remove){o.removeFromParent();}for(const [material,b] of batches){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(b.p,3));geo.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));root.add(new T.Mesh(geo,material));}
+ // Terrain-following paths and deterministic, instanced garden foliage.
+ const pp=[],pi=[];for(const path of paths)for(let j=1;j<path.length;j++){const [a,b]=path[j-1],[c,d]=path[j],dx=c-a,dz=d-b,len=Math.hypot(dx,dz),n=Math.ceil(len/.35),base=pp.length/3;for(let i=0;i<=n;i++){const t=i/n,x=a+dx*t,z=b+dz*t,w=.95+.13*Math.sin(x*2+z);for(const side of [-1,1]){const xx=x-side*dz/len*w,zz=z+side*dx/len*w;pp.push(xx,height(xx,zz)+.045,zz);}}for(let i=0;i<n;i++){const k=base+i*2;pi.push(k,k+1,k+2,k+1,k+3,k+2);}}
+ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(pp,3));pg.setIndex(pi);pg.computeVertexNormals();root.add(new T.Mesh(pg,new T.MeshLambertMaterial({color:0xc6a16d,side:T.DoubleSide})));
+ const groups=[[],[],[],[],[],[]], colors=[0x58883c,0x7eaa48,0xc73748,0xf4c94f,0xd18ad9,0xfff1d4],dummy=new T.Object3D();
+ function plant(k,x,y,z,sx,sy,sz){dummy.position.set(x,y,z);dummy.rotation.set(0,hash(Math.floor(x*100),Math.floor(z*100))*6.28,0);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();groups[k].push(dummy.matrix.clone());}
+ for(let i=0;i<650;i++){const x=3+hash(i,91)*33,z=-27+hash(i,92)*23;if(pathDistance(x,z)<1.35||villageSites.some(s=>Math.abs(x-s.x)<s.w/2+1.8&&Math.abs(z-s.z)<s.d/2+2.1))continue;const y=height(x,z);if(i%9===0){for(let j=0;j<5;j++){const a=j*2.4;plant(j%2,x+Math.cos(a)*.22,y+.29,z+Math.sin(a)*.22,.34,.38,.34);plant(2,x+Math.cos(a)*.36,y+.42,z+Math.sin(a)*.36,.065,.065,.065);}}else{plant(i%2,x,y+.10,z,.12,.19,.12);if(i%3===0){plant(0,x,y+.19,z,.025,.18,.025);plant(3+Math.floor(hash(i,93)*3),x,y+.36,z,.09,.045,.09);}}}
+ for(let i=0;i<groups.length;i++){const mesh=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),mat(colors[i]),groups[i].length);groups[i].forEach((v,j)=>mesh.setMatrixAt(j,v));root.add(mesh);}
  scene.add(root);return {root,sites:villageSites};
 }
