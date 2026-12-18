@@ -11,20 +11,15 @@ export function createTrees(THREE,root,worldSize,spawnLog){
  // Shared 20-face geometry keeps silhouettes readable without alpha transparency.
  const foliageGeo=new THREE.IcosahedronGeometry(1,0);
  const mediumGeo=foliageGeo,farGeo=foliageGeo;
- // Root flare is integrated into the stump mesh, not a set of detached cylinders.
- // The collar triangles must face outward: inward winding was back-face culled,
- // making the trunk appear suspended and leaving only disconnected-looking fragments.
- // Continuous low-poly root collar: the upper ring matches the live trunk radius,
- // while four gently rounded radial lobes grow out of the ground-level ring.
+ // V46.2: compact, gently irregular tapered root collar. Avoid sharp radial lobes.
  const stumpGeo=new THREE.BufferGeometry(),collarVertices=[],collarIndices=[];
- const segments=24,collarRings=[[0,.46],[.07,.41],[.17,.32],[h,.27]];
+ const segments=16,collarRings=[[0,.40],[.07,.385],[.17,.345],[h,.285]];
  for(let j=0;j<collarRings.length;j++){
   const [y,r]=collarRings[j];
   for(let i=0;i<segments;i++){
    const a=i*Math.PI*2/segments;
-   const lobes=Math.pow(Math.max(0,Math.cos(4*a)),6);
-   const flare=(1-y/h)*(.22*lobes);
-   const radius=r+flare;
+   // Small broad undulations create a natural silhouette without pointed root spikes.
+   const radius=r*(1+.035*Math.cos(3*a)+.025*Math.sin(5*a));
    collarVertices.push(Math.cos(a)*radius,y,Math.sin(a)*radius);
   }
  }
