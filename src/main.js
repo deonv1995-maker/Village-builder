@@ -5,7 +5,7 @@ import {createBuildingActions} from './building-actions.js?v=0.0.46';
 import {createFireplaces} from './fireplaces.js?v=0.0.48';
 import {ITEMS} from './items.js?v=0.0.49';
 import {createWater,waterAt} from './water.js?v=visual14';
-import {createAnimals} from './animals.js?v=0.0.49';
+import {createAnimals} from './animals.js?v=visual22';
 import {createProjectiles} from './projectiles.js?v=0.0.49';
 import {createTerrain,heightAt} from './terrain.js?v=visual9';
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
