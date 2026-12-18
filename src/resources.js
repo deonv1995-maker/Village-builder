@@ -1,4 +1,4 @@
-import {createUnderstory} from './understory.js?v=forest28';
+import {createUnderstory} from './understory.js?v=forest29';
 import {biomeAt} from './biomes.js?v=visual23';
 import {createToolModel} from './tool-model.js?v=0.0.49';
 import {woodBounds,stepWood} from './wood-physics.js?v=0.0.48';
@@ -7,7 +7,7 @@ import {buildingMaterial} from './building-materials.js?v=visual8';
 import {waterAt} from './water.js?v=visual8';
 import {heightAt} from './terrain.js?v=visual9';
 import {ITEMS} from './items.js?v=0.0.50';
-import {createTrees} from './trees.js?v=forest28';
+import {createTrees} from './trees.js?v=forest29';
 import {createClayDeposits} from './excavation.js?v=visual16';
 import {createShoots} from './shoots.js?v=visual23';
 export function createResources(THREE,scene,worldSize){
