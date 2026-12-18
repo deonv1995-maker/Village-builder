@@ -234,3 +234,6 @@ Tree foliage uses three distance-dependent draw ranges (24/12/6 leaves per clust
 
 ## v0.0.50
 Biome-aware understory: clustered berry bushes, ferns, shrubs, saplings, chamomile, yarrow and wild lavender. Shared deterministic layout avoids water, steep slopes and existing resources; decorative plants use instanced geometry outside interaction root. Harvestable plants use existing manual collection and inventory capacity checks; berries yield 4, herbs 2. Plants disappear on harvest, no regrowth or potion recipes yet. Decorative plants do not obstruct construction and may visually overlap buildings. Rabbit habitat includes berry bushes. Visual25 retained. New resources excluded from developer starting stock.
+
+## v0.0.70 / Visual V26
+Curved leaf silhouettes, connected fern fronds, fuller branched shrubs, clustered smaller berries. Harvesting swaps berry bush geometry to identical fruit-free foliage and removes its collectible metadata; no repeat harvest or regrowth yet. Forest tree budget raised from 125 to 235, concentrated in high-cover biomes with closer spacing and broader deciduous crowns. Existing distance-based crown LOD retained. Mobile performance and canopy appearance require live testing.
