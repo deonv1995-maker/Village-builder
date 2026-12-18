@@ -1,6 +1,5 @@
-import {height} from './world.js';
+import {height,villageSites} from './world.js';
 // Alpha 3: rustic storybook medieval architecture; layered golden thatch, cream plaster, irregular timber. Keep world rendering unchanged.
-export const villageSites=Object.freeze([{type:'house',x:12,z:-12,w:5,d:4.5,h:3.2,rot:.12}]);
 export function createVillage(T,scene){
  const root=new T.Group();
  const mat=(c)=>new T.MeshLambertMaterial({color:c,flatShading:true});
@@ -8,17 +7,18 @@ export function createVillage(T,scene){
  const box=(g,w,h,d,x,y,z,material,rz=0)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.rotation.z=rz;g.add(o);return o;};
  const beam=(g,a,b,r,material)=>{const d=new T.Vector3().subVectors(b,a),o=new T.Mesh(new T.CylinderGeometry(r*.83,r,d.length(),6),material);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(o);return o;};
  const seed=(i)=>{const n=Math.sin(i*127.1+21.7)*43758.5453;return n-Math.floor(n);};
- const g=new T.Group(),site=villageSites[0];g.position.set(site.x,height(site.x,site.z),site.z);g.rotation.y=site.rot;root.add(g);
- const w=5,d=4.5,eave=2.65,ridge=5.15;
+ for(const site of villageSites){const g=new T.Group();g.position.set(site.x,height(site.x,site.z),site.z);g.rotation.y=site.rot;root.add(g);
+ const w=5,d=4.5,eave=2.65,ridge=5.15; const open=site.type==='woodcutting'||site.type==='workshop'; g.scale.set(site.w/w,site.type==='storage'?.85:1,site.d/d);
  // Individually varied stones form a visible uneven footing.
  box(g,w+.35,.3,d+.35,0,.08,0,m.stone);
  for(let side of [-1,1])for(let i=0;i<13;i++){const x=-w/2+(i+.5)*w/13,h=.27+.13*seed(i+side*30);box(g,w/13-.025,h,.22,x,.26,side*(d/2+.1),i%3?m.stone:m.mortar);}
  for(let side of [-1,1])for(let i=0;i<11;i++){const z=-d/2+(i+.5)*d/11;box(g,.22,.28+.11*seed(i+50),d/11-.03,side*(w/2+.1),.28,z,i%4?m.stone:m.mortar);}
  // Walls are inset behind substantial posts, with framed timber sections.
- box(g,w-.2,eave-.45,d-.2,0,(eave-.45)/2+.35,0,m.plaster);
+ if(open){box(g,w-.2,eave-.45,.18,0,(eave-.45)/2+.35,d/2-.1,m.plaster);box(g,.18,eave-.45,d-.2,-w/2+.1,(eave-.45)/2+.35,0,m.plaster);box(g,w,.18,d,0,.35,0,m.trim);}else box(g,w-.2,eave-.45,d-.2,0,(eave-.45)/2+.35,0,m.plaster);
  for(const x of [-w/2,w/2])for(const z of [-d/2,d/2])beam(g,new T.Vector3(x,.35,z),new T.Vector3(x+.045,eave,z+.025),.17,m.wood);
  for(const z of [-d/2,d/2]){beam(g,new T.Vector3(-w/2,eave,z),new T.Vector3(w/2,eave,z),.15,m.wood);beam(g,new T.Vector3(-w/2,1.45,z),new T.Vector3(w/2,1.45,z),.09,m.trim);}
  for(const x of [-w/2,w/2])beam(g,new T.Vector3(x,eave,-d/2),new T.Vector3(x,eave,d/2),.15,m.wood);
+ if(!open){
  // Deep door surround and inset dark doorway on front wall.
  box(g,1.18,2.02,.15,0,1.34,-d/2-.12,m.shadow);
  box(g,.94,1.83,.07,0,1.3,-d/2-.22,m.door);
@@ -37,6 +37,7 @@ export function createVillage(T,scene){
  box(g,1.25,.13,.36,x,1.33,-d/2-.29,m.stone);
  box(g,.3,.93,.12,x- .66,1.9,-d/2-.22,m.wood);
  box(g,.3,.93,.12,x+ .66,1.9,-d/2-.22,m.wood);
+ }
  }
  // Pitched roof has thickness, end caps, layered shingles and timber rafters.
  const roofHalf=w/2+.65,roofFront=d/2+.62;
@@ -59,7 +60,7 @@ export function createVillage(T,scene){
  for(const z of [-1.15,1.15]){beam(g,new T.Vector3(x,.45,z-.95),new T.Vector3(x,eave-.12,z+.75),.095,m.wood);beam(g,new T.Vector3(x,.4,z),new T.Vector3(x,eave,z),.10,m.wood);}
  box(g,.15,.16,d, x,1.25,0,m.trim);
  }
- for(const z of [-d/2-.12,d/2+.12])for(const side of [-1,1])beam(g,new T.Vector3(side*2.35,.45,z),new T.Vector3(side*.7,1.25,z),.09,m.wood);
+ for(const z of (open?[d/2+.12]:[-d/2-.12,d/2+.12]))for(const side of [-1,1])beam(g,new T.Vector3(side*2.35,.45,z),new T.Vector3(side*.7,1.25,z),.09,m.wood);
  // Asymmetric sheltered entry with golden lean-to and exposed supports.
  for(const x of [-.95,.95])beam(g,new T.Vector3(x,.2,-3.35),new T.Vector3(x,2.25,-3.35),.105,m.wood);
  const porch=box(g,2.35,.22,1.65,0,2.48,-2.95,m.thatch);porch.rotation.x=-.30;
@@ -75,12 +76,25 @@ export function createVillage(T,scene){
  beam(g,new T.Vector3(w/2,eave,z-.02),new T.Vector3(0,ridge-.12,z-.02),.09,m.wood);
  }
  // Off-centre masonry chimney and a small timber entrance step.
- box(g,.68,1.75,.66,1.35,4.15,.55,m.stone);
- box(g,.85,.18,.83,1.35,5.03,.55,m.mortar);
+ if(site.type==='house'||site.type==='workshop'){box(g,.68,1.75,.66,1.35,4.15,.55,m.stone);
+ box(g,.85,.18,.83,1.35,5.03,.55,m.mortar);}
  box(g,1.75,.22,.85,0,.23,-d/2-.68,m.stone);
  // Irregular faceted stone skirt and a small woodpile lend the house a lived-in silhouette.
  const rockGeo=new T.DodecahedronGeometry(1,0);
  for(const side of [-1,1])for(let i=0;i<12;i++){const o=new T.Mesh(rockGeo,i%4===0?m.mortar:m.stone);o.position.set(side*2.55,.22,-2.1+i*.38);o.scale.set(.24,.23+seed(i)*.09,.25);o.rotation.y=i*2.4;g.add(o);}
  for(let i=0;i<7;i++){const x=1.75+(i%3)*.24,y=.19+Math.floor(i/3)*.24;beam(g,new T.Vector3(x,y,-2.65),new T.Vector3(x,y,-3.05),.12,m.wood);}
+ // Profession-specific props; static showcase, not interactive production.
+ const log=(x,y,z,len=.9,r=.15)=>beam(g,new T.Vector3(x,y,z-len/2),new T.Vector3(x,y,z+len/2),r,m.wood);
+ const chest=(x,z)=>{box(g,.85,.55,.55,x,.65,z,m.wood);box(g,.92,.13,.62,x,.98,z,m.trim);for(const dx of [-.28,.28])box(g,.07,.65,.58,x+dx,.7,z,m.iron);};
+ const table=(x,z)=>{box(g,1.4,.13,.75,x,1.05,z,m.trim);for(const dx of [-.55,.55])for(const dz of [-.25,.25])box(g,.12,.65,.12,x+dx,.67,z+dz,m.wood);};
+ if(site.type==='woodcutting'){for(let i=0;i<12;i++)log(1.3+(i%3)*.31,.55+Math.floor(i/3)*.28,1.1,1.6);chest(-1.4,1.4);const stump=new T.Mesh(new T.CylinderGeometry(.39,.48,.65,9),m.wood);stump.position.set(-1.6,.35,-3.65);g.add(stump);box(g,.7,.06,.7,-1.6,.69,-3.65,m.trim);for(const z of [-2.8,-3.7])for(const side of [-1,1])beam(g,new T.Vector3(.9+side*.4,.15,z),new T.Vector3(.9-side*.22,.85,z),.08,m.wood);log(.9,.94,-3.25,1.65,.2);}
+ if(site.type==='hunter'){table(1.65,-3.5);chest(-1.6,-3.5);for(const x of [-1.1,1.1])box(g,.12,1.8,.12,x,1,-4.3,m.wood);box(g,2.35,.12,.12,0,1.85,-4.3,m.wood);for(let i=0;i<4;i++)box(g,.22,.38,.08,-.75+i*.5,1.53,-4.3,mat(0xa35b48));const bone=mat(0xe7d7b4);box(g,.3,.4,.16,0,2.85,-2.32,bone);for(const side of [-1,1]){beam(g,new T.Vector3(side*.12,2.98,-2.4),new T.Vector3(side*.48,3.38,-2.4),.045,bone);beam(g,new T.Vector3(side*.32,3.2,-2.4),new T.Vector3(side*.58,3.25,-2.4),.035,bone);}}
+ if(site.type==='workshop'){table(0,-1.1);chest(-1.4,1.2);box(g,.55,.18,.3,0,1.22,-1.1,m.iron);box(g,.22,.25,.22,0,1.08,-1.1,m.iron);for(let i=0;i<5;i++)box(g,.13,.07,.55,-.55+i*.23,1.15,-.65,m.trim);}
+ if(site.type==='storage'){for(let i=0;i<4;i++){const o=new T.Mesh(new T.CylinderGeometry(.32,.38,.75,10),m.trim);o.position.set(-1.8+i*.48,.45,-3.5);g.add(o);for(const y of [.2,.65]){const ring=new T.Mesh(new T.CylinderGeometry(.39,.39,.07,10),m.iron);ring.position.set(o.position.x,y,-3.5);g.add(ring);}}chest(1.5,-3.5);}
+ }
+ // Batch all static architecture by material to avoid hundreds of draw calls per house.
+ root.updateMatrixWorld(true);const batches=new Map(),remove=[];
+ root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const geo=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();geo.applyMatrix4(o.matrixWorld);let b=batches.get(o.material);if(!b){b={p:[],n:[]};batches.set(o.material,b);}for(const v of geo.attributes.position.array)b.p.push(v);for(const v of geo.attributes.normal.array)b.n.push(v);geo.dispose();remove.push(o);});
+ for(const o of remove){o.removeFromParent();}for(const [material,b] of batches){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(b.p,3));geo.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));root.add(new T.Mesh(geo,material));}
  scene.add(root);return {root,sites:villageSites};
 }
