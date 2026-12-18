@@ -39,12 +39,12 @@ const stance=createStance({standingHeight:config.eyeHeight});
 const scene=new THREE.Scene();const atmosphere=configureAtmosphere(THREE,scene);
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,180);
 camera.rotation.order='YXZ';camera.position.set(0,config.eyeHeight,0);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
+const mobileRender=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);const renderer=new THREE.WebGLRenderer({antialias:!mobileRender});renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(devicePixelRatio,mobileRender?1:1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
 createTerrain(THREE,scene,config.worldSize);const water=createWater(THREE,scene,config.worldSize);
 
 const torchLight=new THREE.PointLight(0xffa34d,0,9,2);camera.add(torchLight);torchLight.position.set(-.35,-.05,-.45);scene.add(camera);
 const resources=createResources(THREE,scene,config.worldSize);
-resources.root.traverse(m=>{if(m.isMesh&&!m.material.transparent){m.castShadow=true;m.receiveShadow=true;}});
+resources.root.traverse(m=>{if(m.isMesh&&!m.material.transparent){const isVegetation=m.isInstancedMesh||m.parent?.userData?.kind==='tree'||m.parent?.parent?.userData?.kind==='tree';m.castShadow=!isVegetation;m.receiveShadow=!isVegetation;}});
 const viewmodel=createViewmodel(THREE,renderer,camera);
 const construction=createConstruction(THREE,scene,camera,resources,inventory,equipment,config.worldSize,()=>viewmodel.build(),collision);
 const hunting=createHunting(THREE,inventory);
