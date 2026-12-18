@@ -1,3 +1,4 @@
+import {biomeAt} from './biomes.js?v=visual23';
 import {createToolModel} from './tool-model.js?v=0.0.49';
 import {woodBounds,stepWood} from './wood-physics.js?v=0.0.48';
 import {meatVisuals} from './food-model.js?v=visual18';
@@ -5,9 +6,9 @@ import {buildingMaterial} from './building-materials.js?v=visual8';
 import {waterAt} from './water.js?v=visual8';
 import {heightAt} from './terrain.js?v=visual9';
 import {ITEMS} from './items.js?v=0.0.49';
-import {createTrees} from './trees.js?v=visual17';
+import {createTrees} from './trees.js?v=visual23';
 import {createClayDeposits} from './excavation.js?v=visual16';
-import {createShoots} from './shoots.js?v=visual16';
+import {createShoots} from './shoots.js?v=visual23';
 export function createResources(THREE,scene,worldSize){
  const root=new THREE.Group();scene.add(root);
  // Shared deterministic geometry variants; no changes to resource placement or yields.
@@ -27,7 +28,7 @@ export function createResources(THREE,scene,worldSize){
  // Starter resources are close to the initial camera; remaining resources are spread across the plane.
  ids.forEach((id,i)=>spawn(id,(i-1)*.85,-2.2,i));
  let seed=12345;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
- for(let i=0;i<150;i++){const radius=i<60?18:worldSize/2-3;const x=(random()*2-1)*radius,z=(random()*2-1)*radius;if(Math.hypot(x,z)<3)continue;spawn(ids[i%ids.length],x,z,random()*Math.PI*2);}
+ for(let i=0;i<150;i++){const radius=i<60?18:worldSize/2-3;const x=(random()*2-1)*radius,z=(random()*2-1)*radius;if(Math.hypot(x,z)<3)continue;const b=biomeAt(x,z),id=i<30?ids[i%3]:random()<.22+b.dry*.5?'stone':random()<.25+b.cover*.35?'stick':'grass';spawn(id,x,z,random()*Math.PI*2);}
  const trees=createTrees(THREE,root,worldSize,(x,z,angle)=>spawn('log',x,z,angle));
  createClayDeposits(THREE,root,worldSize);
  createShoots(THREE,root,worldSize);

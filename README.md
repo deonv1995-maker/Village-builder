@@ -222,3 +222,6 @@ Habitat-ranked rabbit spawns near woody shoots (up to nine), three deer herds of
 
 ### v0.0.66 · Visual V22
 Dedicated rabbit model with shared geometry, three deterministic coat tones, fine fur texture, revised proportions and blended hopping, grazing and ear poses. Existing rabbit habitats, deer herds, health and carcass harvesting retained. Runtime validation pending.
+
+### v0.0.67 · Visual V23
+Shared deterministic biome field drives terrain tint, clustered tree placement, oak/pine/birch/willow-inspired variants, size variation, woody shoots and collectible distribution. Tree count capped at 125; starter resources and terrain elevation retained. Runtime, wildlife habitat and mobile performance validation pending.
