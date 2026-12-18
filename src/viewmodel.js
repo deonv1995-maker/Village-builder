@@ -1,5 +1,5 @@
 import {createToolModel} from './tool-model.js?v=equipment34';
-import {createHand} from './hand-model.js?v=hands34';
+import {createHand} from './hand-model.js?v=hands35';
 import {buildingMaterial} from './building-materials.js?v=visual8';
 export function createViewmodel(THREE,renderer,camera){
  const scene=new THREE.Scene(),view=new THREE.PerspectiveCamera(camera.fov,camera.aspect,.01,10);
