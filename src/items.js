@@ -19,5 +19,9 @@ export const ITEMS=Object.freeze({
  driedMeat:Object.freeze({id:'driedMeat',name:'Dried meat',icon:'🥩',maxStack:50,color:0x633a26}),
  bow:Object.freeze({id:'bow',name:'Wooden bow',icon:'🏹',maxStack:1,maxDurability:100,wear:1,toolType:'bow'}),
  arrow:Object.freeze({id:'arrow',name:'Stone arrow',icon:'➶',maxStack:50}),
+ berry:Object.freeze({id:'berry',name:'Wild berries',icon:'🫐',maxStack:50}),
+ chamomile:Object.freeze({id:'chamomile',name:'Chamomile',icon:'🌼',maxStack:50}),
+ yarrow:Object.freeze({id:'yarrow',name:'Yarrow',icon:'🌿',maxStack:50}),
+ lavender:Object.freeze({id:'lavender',name:'Wild lavender',icon:'🪻',maxStack:50}),
  grass:Object.freeze({id:'grass',name:'Grass',icon:'🌿',maxStack:50,color:0x416c29})
 });
