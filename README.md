@@ -207,3 +207,9 @@ Shaded original SVG item artwork, compact inventory with occupancy count, refine
 
 ## v0.0.48
 Craft campfire from 6 stone and 4 sticks; preview placement on clear dry level ground, cancel retains crafted item, Tools wheel allows later placement. Shared hearth ignition (1 firewood, 300s), one raw meat per 30 active seconds, manual cooked meat collection; extinguished fire pauses cooking. Processed wood uses substepped axis-aligned box contacts, friction and stacking on terrain/foundation. Approximate contacts, not full angular rigid-body physics. Visual19 retained.
+
+### v0.0.64 · Visual V20
+Reusable articulated hand model with segmented fingers, thumb, nails, wrist and distinct grip poses. Existing tool anchors and gameplay retained. Runtime visual verification pending.
+
+### Planned V23 biome expansion
+Use a shared deterministic spatial biome field for forest clusters, open woodland, grassland, dry rocky areas and riverbanks. Coordinate terrain colour, tree species/size/age, vegetation and resource distribution from the same field. Preserve water layout and starter access; validate resource availability, navigation and mobile performance before release. V23 is planned, not implemented.
