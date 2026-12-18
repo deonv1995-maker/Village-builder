@@ -1,4 +1,4 @@
-import {itemIcon} from './ui-icons.js?v=visual19';
+import {itemIcon} from './ui-icons.js?v=0.0.49';
 export function createInventoryUI(inventory){
  const panel=document.querySelector('#inventory'),grid=document.querySelector('#inventory-grid'),options=document.querySelector('#options');
  function close(){panel.hidden=true;options.disabled=false;}
