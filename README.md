@@ -204,3 +204,6 @@ Articulated rabbit anatomy and movement-driven hopping, shared raw/dried meat me
 
 ### v0.0.63 · Visual V19
 Shaded original SVG item artwork, compact inventory with occupancy count, refined radial choices, unified HUD and dialogs, responsive landscape styling. Input gestures and inventory rules unchanged. Browser and mobile validation pending.
+
+## v0.0.48
+Craft campfire from 6 stone and 4 sticks; preview placement on clear dry level ground, cancel retains crafted item, Tools wheel allows later placement. Shared hearth ignition (1 firewood, 300s), one raw meat per 30 active seconds, manual cooked meat collection; extinguished fire pauses cooking. Processed wood uses substepped axis-aligned box contacts, friction and stacking on terrain/foundation. Approximate contacts, not full angular rigid-body physics. Visual19 retained.
