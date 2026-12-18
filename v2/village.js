@@ -15,7 +15,7 @@ export function createVillage(T,scene){
  // Individually varied stones form a visible uneven footing.
  box(g,w+.35,.3,d+.35,0,.08,0,m.stone);
  for(let side of [-1,1])for(let i=0;i<13;i++){const x=-w/2+(i+.5)*w/13,h=.27+.13*seed(i+side*30);box(g,w/13-.025,h,.22,x,.26,side*(d/2+.1),i%3?m.stone:m.mortar);}
- for(let side of [-1,1])for(let i=0;i<11;i++){const z=-d/2+(i+.5)*d/11;box(g,.22,.28+.11*seed(i+50),d/11-.03,side*(w/2+.1),.28,z,i%4?m.stone:m.mortar);}
+ for(let side of (style===0||style===1||style===3?[1]:[-1,1]))for(let i=0;i<11;i++){const z=-d/2+(i+.5)*d/11;box(g,.22,.28+.11*seed(i+50),d/11-.03,side*(w/2+.1),.28,z,i%4?m.stone:m.mortar);}
  // Walls are inset behind substantial posts, with framed timber sections.
  const walls=[], furniture=[]; const floor=.35, wallH=eave-floor;
  const solid=(ww,hh,dd,x,y,z,material=wallMat)=>{box(g,ww,hh,dd,x,y,z,material);walls.push({x,z,w:ww,d:dd});};
@@ -28,7 +28,7 @@ export function createVillage(T,scene){
  for(let i=0;i<18;i++){const x=-2.375+(i+.5)*4.75/18;for(let j=0;j<3;j++)box(g,4.75/18-.012,.035,1.4,x,.36,-1.4+j*1.4,plankMats[(i+j*3)%4]);}
  for(const z of [-1.65,0,1.65]){beam(g,new T.Vector3(-2.35,eave-.12,z),new T.Vector3(2.35,eave-.12,z),.115,m.wood);for(const side of [-1,1])beam(g,new T.Vector3(side*2.35,eave-.12,z),new T.Vector3(0,ridge-.25,z),.09,m.trim);}
  for(const side of (style===0||style===1||style===3?[1]:[-1,1])){box(g,.09,.18,4.1,side*2.28,.48,0,m.wood);for(const z of [-1.5,0,1.5])box(g,.13,eave-.45,.13,side*2.25,(eave+.35)/2,z,m.trim);}
- for(const x of [-1.58,1.58]){box(g,.84,.78,.07,x,1.9,-2.03,m.glass);box(g,.96,.1,.22,x,1.46,-1.99,m.trim);for(const dx of [-.45,.45])box(g,.1,.9,.1,x+dx,1.9,-2.01,m.wood);box(g,.07,.8,.1,x,1.9,-2,m.trim);}
+ for(const x of (style===4?[]:[-1.58,1.58])){box(g,.84,.78,.07,x,1.9,-2.03,m.glass);box(g,.96,.1,.22,x,1.46,-1.99,m.trim);for(const dx of [-.45,.45])box(g,.1,.9,.1,x+dx,1.9,-2.01,m.wood);box(g,.07,.8,.1,x,1.9,-2,m.trim);}
  if(style===1||style===2||style===4)for(const side of (style===1?[1]:[-1,1]))for(let j=0;j<12;j++)box(g,.045,.045,4.5,side*2.49,.45+j*(eave-.5)/12,0,m.trim);
  buildings.push({g,w,d,walls,furniture,floor});
  for(const x of [-w/2,w/2])for(const z of [-d/2,d/2])beam(g,new T.Vector3(x,.35,z),new T.Vector3(x+.045,eave,z+.025),.17,m.wood);
@@ -61,7 +61,7 @@ export function createVillage(T,scene){
  // Pitched roof has thickness, end caps, layered shingles and timber rafters.
  const roofHalf=w/2+overhang,roofFront=d/2+(style===2?1.05:.62);
  // Thick, staggered thatch courses follow a curved roof profile. Batch by material.
- const roofY=u=>style===4?ridge-(ridge-eave)*(u<.55?u*.48/.55:.48+(u-.55)*.52/.45):ridge-(ridge-eave)*(u+(style===0?.16:.08)*Math.sin(Math.PI*u));
+ const roofY=u=>style===4?ridge-(ridge-eave)*(u<.55?u*.30/.55:.30+(u-.55)*.70/.45):ridge-(ridge-eave)*(u+(style===0?.16:.08)*Math.sin(Math.PI*u));
  const roofBatches=[[],[],[]], roofMats=style===3?[mat(0x965b42),mat(0xb97950),mat(0x794832)]:style===2?[mat(0x82764a),mat(0xa49760),mat(0x70633e)]:[m.roof,m.thatch,mat(0xb58b39)];
  for(const side of [-1,1]){const p=[],idx=[];for(let i=0;i<=8;i++){const u=i/8;for(const z of [-roofFront,roofFront])p.push(side*roofHalf*u,roofY(u)-.07,z);}for(let i=0;i<8;i++){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setIndex(idx);geo.computeVertexNormals();g.add(new T.Mesh(geo,new T.MeshLambertMaterial({color:0x785b35,side:T.DoubleSide})));}
  for(const side of [-1,1]){
@@ -100,7 +100,7 @@ export function createVillage(T,scene){
  box(g,1.75,.22,.85,0,.23,-d/2-.68,m.stone);
  // Irregular faceted stone skirt and a small woodpile lend the house a lived-in silhouette.
  const rockGeo=new T.DodecahedronGeometry(1,0);
- for(const side of [-1,1])for(let i=0;i<12;i++){const o=new T.Mesh(rockGeo,i%4===0?m.mortar:m.stone);o.position.set(side*2.55,.22,-2.1+i*.38);o.scale.set(.24,.23+seed(i)*.09,.25);o.rotation.y=i*2.4;g.add(o);}
+ for(const side of (style===0||style===1||style===3?[1]:[-1,1]))for(let i=0;i<12;i++){const o=new T.Mesh(rockGeo,i%4===0?m.mortar:m.stone);o.position.set(side*2.55,.22,-2.1+i*.38);o.scale.set(.24,.23+seed(i)*.09,.25);o.rotation.y=i*2.4;g.add(o);}
  for(let i=0;i<7;i++){const x=1.75+(i%3)*.24,y=.19+Math.floor(i/3)*.24;beam(g,new T.Vector3(x,y,-2.65),new T.Vector3(x,y,-3.05),.12,m.wood);}
  // Cross-wing and open work bays are real geometry, not facade decoration.
  const annex=(x,z,ww,dd,hh,material)=>{box(g,ww,.3,dd,x,.15,z,m.stone);box(g,ww,.1,dd,x,.31,z,m.trim);buildings.push({g,w:ww,d:dd,cx:x,cz:z,walls:[],furniture:[],floor:.35});};
