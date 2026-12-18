@@ -231,3 +231,6 @@ Collectible stone silhouettes, forked twig meshes, irregular logs with contrasti
 
 ### v0.0.69 · Visual V25
 Tree foliage uses three distance-dependent draw ranges (24/12/6 leaves per cluster), hysteresis and quarter-second detail updates. Nearby crowns sway subtly; distant crown shadows are disabled. Interaction raycasts use a conservative horizontal proximity filter. Gameplay definitions unchanged. Browser/mobile regression testing pending.
+
+## v0.0.50
+Biome-aware understory: clustered berry bushes, ferns, shrubs, saplings, chamomile, yarrow and wild lavender. Shared deterministic layout avoids water, steep slopes and existing resources; decorative plants use instanced geometry outside interaction root. Harvestable plants use existing manual collection and inventory capacity checks; berries yield 4, herbs 2. Plants disappear on harvest, no regrowth or potion recipes yet. Decorative plants do not obstruct construction and may visually overlap buildings. Rabbit habitat includes berry bushes. Visual25 retained. New resources excluded from developer starting stock.
