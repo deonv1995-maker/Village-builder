@@ -219,3 +219,6 @@ Shared cached tool models for equipped and dropped tools: irregular tapered hand
 
 ## v0.0.49
 Habitat-ranked rabbit spawns near woody shoots (up to nine), three deer herds of 3–5 in dry open areas, male antlers and female models, intermittent grazing/foraging and herd alarm. Rabbit HP 25, deer HP 100, spear damage 50, arrow damage 40. Carcasses remain until skinned with crafted stone knife (1 stone + 1 stick, 100 durability). Atomic meat/fur/leather rewards; full inventory preserves carcass. No respawn or persistence yet. Visual21 retained.
+
+### v0.0.66 · Visual V22
+Dedicated rabbit model with shared geometry, three deterministic coat tones, fine fur texture, revised proportions and blended hopping, grazing and ear poses. Existing rabbit habitats, deer herds, health and carcass harvesting retained. Runtime validation pending.
