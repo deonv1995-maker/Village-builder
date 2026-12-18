@@ -1,3 +1,4 @@
+import {biomeAt} from './biomes.js?v=visual23';
 import {buildingMaterial} from './building-materials.js?v=visual8';
 export const SHOOT=Object.freeze({itemId:'stick',quantity:5,label:'Woody shoot'});
 export function createShoots(THREE,root,worldSize){
@@ -7,5 +8,5 @@ export function createShoots(THREE,root,worldSize){
  const occupied=(x,z)=>root.children.some(o=>Math.hypot(o.position.x-x,o.position.z-z)<(o.userData.kind==='tree'?1.5:1));
  let seed=7319;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
  for(const [x,z] of [[-2,-3],[3,-4]])if(!occupied(x,z))spawn(x,z);
- for(let i=0;i<32;i++){const radius=i<16?22:worldSize/2-3;const x=(random()*2-1)*radius,z=(random()*2-1)*radius;if(Math.hypot(x,z)>3&&!occupied(x,z))spawn(x,z);}
+ for(let i=0;i<100;i++){const radius=i<16?22:worldSize/2-3;const x=(random()*2-1)*radius,z=(random()*2-1)*radius;if(Math.hypot(x,z)>3&&!occupied(x,z)&&random()<.12+biomeAt(x,z).cover*.65)spawn(x,z);}
 }
