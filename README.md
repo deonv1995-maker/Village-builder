@@ -237,3 +237,8 @@ Biome-aware understory: clustered berry bushes, ferns, shrubs, saplings, chamomi
 
 ## v0.0.70 / Visual V26
 Curved leaf silhouettes, connected fern fronds, fuller branched shrubs, clustered smaller berries. Harvesting swaps berry bush geometry to identical fruit-free foliage and removes its collectible metadata; no repeat harvest or regrowth yet. Forest tree budget raised from 125 to 235, concentrated in high-cover biomes with closer spacing and broader deciduous crowns. Existing distance-based crown LOD retained. Mobile performance and canopy appearance require live testing.
+
+
+## World atmosphere test — December 2026
+
+The initial visibility pass uses the existing deterministic biome coverage to blend fog distances continuously as the player moves. Dense forest approaches a 40 m fog end distance, while open terrain approaches 145 m; fog start tracks 27% of the end distance. The existing world footprint, tree generation, resource systems, and gameplay remain unchanged. This is the first fog-only pass, not the planned full canopy/undergrowth refinement or world expansion. Validate mobile performance, forest visibility, and transitions before increasing foliage density. The fixed-map, future-NPC-settlement world design remains a separate expansion phase.
