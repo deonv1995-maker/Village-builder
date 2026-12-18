@@ -216,3 +216,6 @@ Use a shared deterministic spatial biome field for forest clusters, open woodlan
 
 ### v0.0.65 · Visual V21
 Shared cached tool models for equipped and dropped tools: irregular tapered handles, beveled heads, spiral bindings and bow cord. Existing tool stats, anchors and interactions retained. Runtime validation pending.
+
+## v0.0.49
+Habitat-ranked rabbit spawns near woody shoots (up to nine), three deer herds of 3–5 in dry open areas, male antlers and female models, intermittent grazing/foraging and herd alarm. Rabbit HP 25, deer HP 100, spear damage 50, arrow damage 40. Carcasses remain until skinned with crafted stone knife (1 stone + 1 stick, 100 durability). Atomic meat/fur/leather rewards; full inventory preserves carcass. No respawn or persistence yet. Visual21 retained.
