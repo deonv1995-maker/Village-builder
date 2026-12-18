@@ -12,7 +12,7 @@ export function createTrees(THREE,root,worldSize,spawnLog){
  const foliageGeo=new THREE.IcosahedronGeometry(1,0);
  const mediumGeo=foliageGeo,farGeo=foliageGeo;
  // V46.2: compact, gently irregular tapered root collar. Avoid sharp radial lobes.
- const stumpGeo=new THREE.BufferGeometry(),collarVertices=[],collarIndices=[];
+ const stumpGeo=new THREE.BufferGeometry(),collarVertices=[],collarUVs=[],collarIndices=[];
  const segments=16,collarRings=[[0,.40],[.07,.385],[.17,.345],[h,.285]];
  for(let j=0;j<collarRings.length;j++){
   const [y,r]=collarRings[j];
@@ -21,6 +21,8 @@ export function createTrees(THREE,root,worldSize,spawnLog){
    // Small broad undulations create a natural silhouette without pointed root spikes.
    const radius=r*(1+.035*Math.cos(3*a)+.025*Math.sin(5*a));
    collarVertices.push(Math.cos(a)*radius,y,Math.sin(a)*radius);
+   // Cylindrical UVs: use the exact same bark colour and normal textures as the trunk.
+   collarUVs.push(i/segments,y/h);
   }
  }
  for(let j=0;j<collarRings.length-1;j++)for(let i=0;i<segments;i++){
@@ -28,7 +30,9 @@ export function createTrees(THREE,root,worldSize,spawnLog){
   collarIndices.push(a,c,b,b,c,d);
  }
  stumpGeo.setAttribute('position',new THREE.Float32BufferAttribute(collarVertices,3));
+ stumpGeo.setAttribute('uv',new THREE.Float32BufferAttribute(collarUVs,2));
  stumpGeo.setIndex(collarIndices);stumpGeo.computeVertexNormals();
+ // Seam-aware tangent space for bark normal mapping; prevent flat dark untextured bases.
  const cutMat=new THREE.MeshLambertMaterial({color:0xc5a06a}),ringMat=new THREE.MeshLambertMaterial({color:0x987345});
  const rings=[.09,.17,.23].map(radius=>new THREE.RingGeometry(radius-.008,radius,24));
  function spawn(x,z){
