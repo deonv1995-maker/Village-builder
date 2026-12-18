@@ -1,6 +1,6 @@
 import {itemIcon} from './ui-icons.js?v=0.0.50';
 import {createHunting} from './hunting.js?v=visual18';
-import {configureAtmosphere} from './visuals.js?v=visual13';
+import {configureAtmosphere} from './visuals.js?v=visual27';
 import {createBuildingActions} from './building-actions.js?v=0.0.46';
 import {createFireplaces} from './fireplaces.js?v=0.0.48';
 import {ITEMS} from './items.js?v=0.0.50';
