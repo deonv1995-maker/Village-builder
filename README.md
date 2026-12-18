@@ -228,3 +228,6 @@ Shared deterministic biome field drives terrain tint, clustered tree placement, 
 
 ### v0.0.68 · Visual V24
 Collectible stone silhouettes, forked twig meshes, irregular logs with contrasting cut ends, curved grass blades and biome-dependent dry grass. Existing item IDs, quantities, wood physics and starter resources retained. Runtime validation pending.
+
+### v0.0.69 · Visual V25
+Tree foliage uses three distance-dependent draw ranges (24/12/6 leaves per cluster), hysteresis and quarter-second detail updates. Nearby crowns sway subtly; distant crown shadows are disabled. Interaction raycasts use a conservative horizontal proximity filter. Gameplay definitions unchanged. Browser/mobile regression testing pending.
