@@ -12,6 +12,8 @@ export function createTrees(THREE,root,worldSize,spawnLog){
  const foliageGeo=new THREE.IcosahedronGeometry(1,0);
  const mediumGeo=foliageGeo,farGeo=foliageGeo;
  // Root flare is integrated into the stump mesh, not a set of detached cylinders.
+ // The collar triangles must face outward: inward winding was back-face culled,
+ // making the trunk appear suspended and leaving only disconnected-looking fragments.
  // Continuous low-poly root collar: the upper ring matches the live trunk radius,
  // while four gently rounded radial lobes grow out of the ground-level ring.
  const stumpGeo=new THREE.BufferGeometry(),collarVertices=[],collarIndices=[];
@@ -28,7 +30,7 @@ export function createTrees(THREE,root,worldSize,spawnLog){
  }
  for(let j=0;j<collarRings.length-1;j++)for(let i=0;i<segments;i++){
   const a=j*segments+i,b=j*segments+(i+1)%segments,c=(j+1)*segments+i,d=(j+1)*segments+(i+1)%segments;
-  collarIndices.push(a,b,c,b,d,c);
+  collarIndices.push(a,c,b,b,c,d);
  }
  stumpGeo.setAttribute('position',new THREE.Float32BufferAttribute(collarVertices,3));
  stumpGeo.setIndex(collarIndices);stumpGeo.computeVertexNormals();
