@@ -1,4 +1,4 @@
-import {itemIcon} from './ui-icons.js?v=0.0.49';
+import {itemIcon} from './ui-icons.js?v=0.0.50';
 import {ITEMS} from './items.js?v=0.0.49';
 import {BUILDINGS} from './building-definitions.js?v=0.0.45';
 const categories=[{id:'crafting',label:'Crafting',icon:'⚒'},{id:'building',label:'Building',icon:'⌂'},{id:'tools',label:'Tools',icon:'⚙'}];
