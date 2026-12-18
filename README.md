@@ -213,3 +213,6 @@ Reusable articulated hand model with segmented fingers, thumb, nails, wrist and 
 
 ### Planned V23 biome expansion
 Use a shared deterministic spatial biome field for forest clusters, open woodland, grassland, dry rocky areas and riverbanks. Coordinate terrain colour, tree species/size/age, vegetation and resource distribution from the same field. Preserve water layout and starter access; validate resource availability, navigation and mobile performance before release. V23 is planned, not implemented.
+
+### v0.0.65 · Visual V21
+Shared cached tool models for equipped and dropped tools: irregular tapered handles, beveled heads, spiral bindings and bow cord. Existing tool stats, anchors and interactions retained. Runtime validation pending.
