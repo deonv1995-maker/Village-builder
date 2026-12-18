@@ -11,7 +11,7 @@ export function createVillage(T,scene){
  for(const x of [-w*.29,w*.29])block(g,.7,.7,.08,x,1.8,-d/2-.08,mats.dark);
  }else{for(const x of [-w/2,w/2])for(const z of [-d/2,d/2])block(g,.3,h,.3,x,h/2,z,mats.wood);for(let i=0;i<5;i++)block(g,.2,.2,d-.4,-w/2+i*w/4,.6,0,mats.wood);}
  const roofY=h+.25,rise=type==='woodshed'?.9:1.4;
- for(const side of [-1,1]){const a=new T.Vector3(0,roofY+rise,0),b=new T.Vector3(side*(w/2+.5),roofY,-(d/2+.5)),c=new T.Vector3(side*(w/2+.5),roofY,d/2+.5);const vertices=new Float32Array([...a.toArray(),...b.toArray(),...c.toArray()]);const geom=new T.BufferGeometry();geom.setAttribute('position',new T.BufferAttribute(vertices,3));geom.setIndex([0,1,2]);geom.computeVertexNormals();g.add(new T.Mesh(geom,mats.roof));}
+ for(const side of [-1,1]){const a=new T.Vector3(0,roofY+rise,0),b=new T.Vector3(side*(w/2+.5),roofY,-(d/2+.5)),c=new T.Vector3(side*(w/2+.5),roofY,d/2+.5);const a2=new T.Vector3(0,roofY+rise,-d/2-.5),a3=new T.Vector3(0,roofY+rise,d/2+.5);const vertices=new Float32Array([...a2.toArray(),...b.toArray(),...c.toArray(),...a3.toArray()]);const geom=new T.BufferGeometry();geom.setAttribute('position',new T.BufferAttribute(vertices,3));geom.setIndex([0,1,2,0,2,3]);geom.computeVertexNormals();g.add(new T.Mesh(geom,mats.roof));}
  for(const z of [-d/2-.45,d/2+.45])block(g,w+1,.13,.16,0,roofY,z,mats.wood);
  }
  scene.add(root);return {root,sites:SITES};
