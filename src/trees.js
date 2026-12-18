@@ -11,20 +11,40 @@ export function createTrees(THREE,root,worldSize,spawnLog){
  // Shared 20-face geometry keeps silhouettes readable without alpha transparency.
  const foliageGeo=new THREE.IcosahedronGeometry(1,0);
  const mediumGeo=foliageGeo,farGeo=foliageGeo;
- const rootGeo=new THREE.CylinderGeometry(.035,.12,.55,7);
- const stumpGeo=new THREE.CylinderGeometry(.27,.28,h,9),cutMat=new THREE.MeshLambertMaterial({color:0xc5a06a}),ringMat=new THREE.MeshLambertMaterial({color:0x987345});
+ // Root flare is integrated into the stump mesh, not a set of detached cylinders.
+ // Continuous low-poly root collar: the upper ring matches the live trunk radius,
+ // while four gently rounded radial lobes grow out of the ground-level ring.
+ const stumpGeo=new THREE.BufferGeometry(),collarVertices=[],collarIndices=[];
+ const segments=24,collarRings=[[0,.46],[.07,.41],[.17,.32],[h,.27]];
+ for(let j=0;j<collarRings.length;j++){
+  const [y,r]=collarRings[j];
+  for(let i=0;i<segments;i++){
+   const a=i*Math.PI*2/segments;
+   const lobes=Math.pow(Math.max(0,Math.cos(4*a)),6);
+   const flare=(1-y/h)*(.22*lobes);
+   const radius=r+flare;
+   collarVertices.push(Math.cos(a)*radius,y,Math.sin(a)*radius);
+  }
+ }
+ for(let j=0;j<collarRings.length-1;j++)for(let i=0;i<segments;i++){
+  const a=j*segments+i,b=j*segments+(i+1)%segments,c=(j+1)*segments+i,d=(j+1)*segments+(i+1)%segments;
+  collarIndices.push(a,b,c,b,d,c);
+ }
+ stumpGeo.setAttribute('position',new THREE.Float32BufferAttribute(collarVertices,3));
+ stumpGeo.setIndex(collarIndices);stumpGeo.computeVertexNormals();
+ const cutMat=new THREE.MeshLambertMaterial({color:0xc5a06a}),ringMat=new THREE.MeshLambertMaterial({color:0x987345});
  const rings=[.09,.17,.23].map(radius=>new THREE.RingGeometry(radius-.008,radius,24));
  function spawn(x,z){
  const b=biomeAt(x,z),roll=Math.abs(Math.sin(x*19.7+z*37.1)*43758.5453)%1,species=b.river>.55?'willow':roll<.30?'pine':roll<.58?'birch':'oak',size=.68+roll*1.05;
  const tree=new THREE.Group();tree.position.set(x,0,z);tree.userData={kind:'tree',health:TREE.health,species};tree.scale.set(size*(species==='pine'?.72:1),size*(species==='pine'?1.35:1),size*(species==='pine'?.72:1));
- const bark=species==='birch'?birchMat:trunkMat;const base=new THREE.Mesh(stumpGeo,bark);base.position.y=h/2;
- const pivot=new THREE.Group();pivot.position.y=h;const trunk=new THREE.Mesh(trunkGeo,bark);trunk.position.y=(3-h)/2-.045; // slight overlap hides the live-tree stump seam
+ const bark=species==='birch'?birchMat:trunkMat;const base=new THREE.Mesh(stumpGeo,bark);
+ const pivot=new THREE.Group();pivot.position.y=h;const trunk=new THREE.Mesh(trunkGeo,bark);trunk.position.y=(3-h)/2-.12; // extend trunk into matching collar, with no exposed join
  pivot.add(trunk);const phase=Math.sin(x*13.7+z*7.1)*6.28;
  const spread=1.12+.38*Math.abs(Math.sin(phase*1.7)),low=species==='pine'?.15:.38*Math.abs(Math.cos(phase));
- const leaves=new THREE.InstancedMesh(foliageGeo,leafMat,21),branches=new THREE.InstancedMesh(branchGeo,bark,7),roots=new THREE.InstancedMesh(rootGeo,bark,4),dummy=new THREE.Object3D(),color=new THREE.Color();
+ const leaves=new THREE.InstancedMesh(foliageGeo,leafMat,21),branches=new THREE.InstancedMesh(branchGeo,bark,7),dummy=new THREE.Object3D(),color=new THREE.Color();
  for(let i=0;i<7;i++){const a=phase+i*2.39996,dx=Math.cos(a),dz=Math.sin(a),start=new THREE.Vector3(0,1.65+i*.12,0),end=new THREE.Vector3(dx*(.65+.35*Math.abs(Math.sin(phase+i)))*(species==='pine'?1.35-i*.15:species==='willow'?1.45:1),2.35+i*.14,dz*(.65+.35*Math.abs(Math.sin(phase+i)))*(species==='pine'?1.35-i*.15:species==='willow'?1.45:1));const dir=end.clone().sub(start);dummy.position.copy(start).add(end).multiplyScalar(.5);dummy.scale.set(1,dir.length(),1);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());dummy.updateMatrix();branches.setMatrixAt(i,dummy.matrix);dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
  for(let j=0;j<3;j++){const angle=a+j*2.4,k=i*3+j,r=.18+.42*Math.abs(Math.sin(phase+k*2.1));dummy.position.set(end.x+Math.cos(angle)*r*spread,end.y+.12+(j%5)*.17-low*Math.sin(j*2.4+phase),end.z+Math.sin(angle)*r*spread);dummy.scale.set((.70+(j%3)*.14)*(species==='pine'?1.0:1.55),.60+(j%2)*.20,(species==='pine'?.85:1.28));dummy.rotation.set(j*.3,angle,i*.2);dummy.updateMatrix();leaves.setMatrixAt(k,dummy.matrix);color.setHSL((species==='pine'?.29:species==='birch'?.20:species==='willow'?.25:.23)+(k%5)*.009,.35+(k%3)*.06,.24+(k%4)*.035);leaves.setColorAt(k,color);}}
- leaves.instanceMatrix.needsUpdate=true;leaves.instanceColor.needsUpdate=true;branches.instanceMatrix.needsUpdate=true;pivot.add(leaves,branches);tree.add(base,pivot);for(let i=0;i<4;i++){const a=phase+i*1.57,dir=new THREE.Vector3(Math.cos(a),-.42,Math.sin(a)).normalize();dummy.position.set(Math.cos(a)*.24,.10,Math.sin(a)*.24);dummy.scale.set(1,1,1);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);dummy.updateMatrix();roots.setMatrixAt(i,dummy.matrix);}roots.instanceMatrix.needsUpdate=true;tree.add(roots);pivot.scale.set(.88+.24*Math.abs(Math.sin(phase)),.85+.32*Math.abs(Math.cos(phase)),.88+.24*Math.abs(Math.sin(phase)));base.scale.x=pivot.scale.x;base.scale.z=pivot.scale.z; // match trunk base footprint without changing stump height
+ leaves.instanceMatrix.needsUpdate=true;leaves.instanceColor.needsUpdate=true;branches.instanceMatrix.needsUpdate=true;pivot.add(leaves,branches);tree.add(base,pivot);pivot.scale.set(.88+.24*Math.abs(Math.sin(phase)),.85+.32*Math.abs(Math.cos(phase)),.88+.24*Math.abs(Math.sin(phase)));base.scale.x=pivot.scale.x;base.scale.z=pivot.scale.z; // match trunk base footprint without changing stump height
  tree.userData.pivot=pivot;crowns.push({tree,leaves,phase,level:0});root.add(tree);
  }
  spawn(2,-5);spawn(-4,-6);let seed=9876;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
