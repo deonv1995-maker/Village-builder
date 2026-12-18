@@ -225,3 +225,6 @@ Dedicated rabbit model with shared geometry, three deterministic coat tones, fin
 
 ### v0.0.67 · Visual V23
 Shared deterministic biome field drives terrain tint, clustered tree placement, oak/pine/birch/willow-inspired variants, size variation, woody shoots and collectible distribution. Tree count capped at 125; starter resources and terrain elevation retained. Runtime, wildlife habitat and mobile performance validation pending.
+
+### v0.0.68 · Visual V24
+Collectible stone silhouettes, forked twig meshes, irregular logs with contrasting cut ends, curved grass blades and biome-dependent dry grass. Existing item IDs, quantities, wood physics and starter resources retained. Runtime validation pending.
