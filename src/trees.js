@@ -40,7 +40,31 @@ export function createTrees(THREE,root,worldSize,spawnLog){
  function axisFor(direction){return new THREE.Vector3(direction.z,0,-direction.x);}
  function shake(tree,player){if(tree.userData.falling)return;shaking.set(tree,{axis:axisFor(directionFrom(tree,player)),time:0});}
  function fell(tree,player){if(tree.userData.falling)return;shaking.delete(tree);tree.userData.falling=true;const direction=directionFrom(tree,player);falling.push({tree,direction,axis:axisFor(direction),time:0,initial:tree.userData.pivot.quaternion.clone()});}
- function updateVisuals(dt,player){if(!player)return;windTime+=dt;detailTimer-=dt;const refresh=detailTimer<=0;if(refresh)detailTimer=.25;for(const c of crowns){if(c.tree.parent!==root||c.tree.userData.kind!=='tree')continue;const d=Math.hypot(c.tree.position.x-player.x,c.tree.position.z-player.z);if(refresh){const level=c.level===0?(d>27?1:0):c.level===1?(d<23?0:d>58?2:1):(d<52?1:2);if(level!==c.level){c.level=level;c.leaves.geometry=[foliageGeo,mediumGeo,farGeo][level];}c.leaves.castShadow=d<24;}if(d<30&&!c.tree.userData.falling)c.leaves.rotation.z=.012*Math.sin(windTime*1.4+c.phase);}}
+ // V42: spatially partition static trees so distance tests skip entire remote cells.
+ const chunkSize=24, chunks=new Map();
+ for(const c of crowns){const x=Math.floor(c.tree.position.x/chunkSize),z=Math.floor(c.tree.position.z/chunkSize),key=x+','+z;let chunk=chunks.get(key);if(!chunk){chunk={x,z,trees:[]};chunks.set(key,chunk);}chunk.trees.push(c);}
+ function updateVisuals(dt,player){
+  if(!player)return;windTime+=dt;detailTimer-=dt;
+  if(detailTimer>0)return;detailTimer=.25;
+  const maxDistance=92, maxDistanceSq=maxDistance*maxDistance;
+  for(const chunk of chunks.values()){
+   const minX=chunk.x*chunkSize,maxX=minX+chunkSize,minZ=chunk.z*chunkSize,maxZ=minZ+chunkSize;
+   const dx=Math.max(minX-player.x,0,player.x-maxX),dz=Math.max(minZ-player.z,0,player.z-maxZ);
+   const chunkNear=dx*dx+dz*dz<maxDistanceSq;
+   for(const c of chunk.trees){
+    if(c.tree.parent!==root||c.tree.userData.kind!=='tree')continue;
+    const d2=chunkNear?(c.tree.position.x-player.x)**2+(c.tree.position.z-player.z)**2:Infinity;
+    // Keep falling trees active and visible until the existing harvesting animation completes.
+    const visible=d2<maxDistanceSq||!!c.tree.userData.falling;
+    if(c.tree.visible!==visible)c.tree.visible=visible;
+    if(!visible)continue;
+    const d=Math.sqrt(d2),level=d<25?0:d<52?1:2;
+    if(level!==c.level){c.level=level;c.leaves.geometry=[foliageGeo,mediumGeo,farGeo][level];}
+    c.leaves.castShadow=d<24;
+    if(d<30&&!c.tree.userData.falling)c.leaves.rotation.z=.012*Math.sin(windTime*1.4+c.phase);
+   }
+  }
+ }
  function step(dt){
  for(const [tree,s] of shaking){s.time+=dt;const t=Math.min(1,s.time/TREE.shakeDuration);tree.userData.pivot.quaternion.setFromAxisAngle(s.axis,TREE.shakeAngle*Math.sin(t*Math.PI*4)*(1-t));if(t===1)shaking.delete(tree);}
  for(let i=falling.length-1;i>=0;i--){const f=falling[i];f.time+=dt;const t=Math.min(1,f.time/TREE.fallDuration);const pivot=f.tree.userData.pivot;pivot.quaternion.setFromAxisAngle(f.axis,Math.PI/2*t*t+TREE.shakeAngle*Math.sin(t*12*Math.PI)*Math.max(0,1-t*5));if(t<1)continue;
