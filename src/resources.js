@@ -1,4 +1,4 @@
-import {createUnderstory} from './understory.js?v=0.0.50';
+import {createUnderstory} from './understory.js?v=visual26';
 import {biomeAt} from './biomes.js?v=visual23';
 import {createToolModel} from './tool-model.js?v=0.0.49';
 import {woodBounds,stepWood} from './wood-physics.js?v=0.0.48';
@@ -7,7 +7,7 @@ import {buildingMaterial} from './building-materials.js?v=visual8';
 import {waterAt} from './water.js?v=visual8';
 import {heightAt} from './terrain.js?v=visual9';
 import {ITEMS} from './items.js?v=0.0.50';
-import {createTrees} from './trees.js?v=visual25';
+import {createTrees} from './trees.js?v=visual26';
 import {createClayDeposits} from './excavation.js?v=visual16';
 import {createShoots} from './shoots.js?v=visual23';
 export function createResources(THREE,scene,worldSize){
@@ -38,5 +38,5 @@ export function createResources(THREE,scene,worldSize){
  for(const obj of [...root.children])if(waterAt(obj.position.x,obj.position.z))root.remove(obj);
  createUnderstory(THREE,scene,root,worldSize);
  function registerTool(item,g){g.userData={itemId:item.id,toolInstance:item,label:item.name+' '+item.durability+'/'+item.maxDurability};root.attach(g);}
- const falling=[];function spawnProcessed(id,p,count){for(let i=0;i<count;i++){const a=i*Math.PI*2/count+.4;spawn(id,p.x,p.z,a);const m=root.children[root.children.length-1];m.position.copy(p);m.position.x+=Math.cos(a)*.12;m.position.z+=Math.sin(a)*.12;m.position.y+=i*.12;m.castShadow=true;m.receiveShadow=true;falling.push({m,e:woodBounds(m),vx:Math.cos(a)*1.1,vz:Math.sin(a)*1.1,vy:.8});}}function step(dt,surface=heightAt,player){trees.step(dt);trees.updateVisuals(dt,player);for(let i=falling.length-1;i>=0;i--)if(falling[i].m.parent!==root)falling.splice(i,1);stepWood(falling,dt,surface);}return {root,registerTool,registerArrow(g){g.userData={itemId:'arrow'};root.attach(g);},spawnProcessed,dropTool(item,x,z){const g=new THREE.Group(),model=createToolModel(THREE,item.id);g.add(model);model.rotation.x=Math.PI/2;g.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(g);model.position.sub(bounds.getCenter(new THREE.Vector3()));model.position.y+=(bounds.max.y-bounds.min.y)/2;g.position.set(x,heightAt(x,z)+.025,z);registerTool(item,g);},spawnMeat(x,z,quantity){spawn('meat',x,z);const m=root.children[root.children.length-1];m.userData.quantity=quantity;m.userData.label='Raw meat';m.position.y=heightAt(x,z)+.085;},remove(mesh){root.remove(mesh);},shake:trees.shake,fell:trees.fell,step};
+ const falling=[];function spawnProcessed(id,p,count){for(let i=0;i<count;i++){const a=i*Math.PI*2/count+.4;spawn(id,p.x,p.z,a);const m=root.children[root.children.length-1];m.position.copy(p);m.position.x+=Math.cos(a)*.12;m.position.z+=Math.sin(a)*.12;m.position.y+=i*.12;m.castShadow=true;m.receiveShadow=true;falling.push({m,e:woodBounds(m),vx:Math.cos(a)*1.1,vz:Math.sin(a)*1.1,vy:.8});}}function step(dt,surface=heightAt,player){trees.step(dt);trees.updateVisuals(dt,player);for(let i=falling.length-1;i>=0;i--)if(falling[i].m.parent!==root)falling.splice(i,1);stepWood(falling,dt,surface);}return {root,registerTool,registerArrow(g){g.userData={itemId:'arrow'};root.attach(g);},spawnProcessed,dropTool(item,x,z){const g=new THREE.Group(),model=createToolModel(THREE,item.id);g.add(model);model.rotation.x=Math.PI/2;g.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(g);model.position.sub(bounds.getCenter(new THREE.Vector3()));model.position.y+=(bounds.max.y-bounds.min.y)/2;g.position.set(x,heightAt(x,z)+.025,z);registerTool(item,g);},spawnMeat(x,z,quantity){spawn('meat',x,z);const m=root.children[root.children.length-1];m.userData.quantity=quantity;m.userData.label='Raw meat';m.position.y=heightAt(x,z)+.085;},remove(mesh){if(mesh.userData.harvestedGeometry){mesh.geometry=mesh.userData.harvestedGeometry;delete mesh.userData.itemId;delete mesh.userData.quantity;delete mesh.userData.harvestedGeometry;mesh.userData.harvested=true;return;}root.remove(mesh);},shake:trees.shake,fell:trees.fell,step};
 }
