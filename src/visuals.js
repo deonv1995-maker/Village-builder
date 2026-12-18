@@ -1,8 +1,12 @@
 // Rendering-only atmosphere; shared sun direction for lighting and sky.
+import {biomeAt} from './biomes.js?v=visual23';
 export const SUN_OFFSET=Object.freeze([-35,32,25]);
+const THREE_CLAMP=(v,min,max)=>Math.max(min,Math.min(max,v));
 export function configureAtmosphere(T,scene){
  const sky=0xc4d5df;
- scene.background=new T.Color(sky);scene.fog=new T.Fog(sky,45,135);
+ scene.background=new T.Color(sky);scene.fog=new T.Fog(sky,30,110);
+ // Local biome determines sightlines; smooth transitions avoid abrupt fog changes.
+ let fogNear=30,fogFar=110;
  scene.add(new T.HemisphereLight(0xd8e9ff,0x88745a,1.65));
  const sun=new T.DirectionalLight(0xffdfae,3.1);
  sun.position.set(...SUN_OFFSET);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
@@ -14,7 +18,12 @@ export function configureAtmosphere(T,scene){
  vertexShader:'varying vec3 vDir; void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
  fragmentShader:'varying vec3 vDir; uniform vec3 sunDir; uniform vec3 horizon; uniform vec3 zenith; void main(){vec3 d=normalize(vDir);float h=pow(max(d.y,0.0),0.65);vec3 c=mix(horizon,zenith,h);float s=max(dot(d,sunDir),0.0);c+=vec3(0.23,0.14,0.06)*pow(s,12.0);c=mix(c,vec3(1.0,0.89,0.66),smoothstep(0.9993,0.9998,s));gl_FragColor=vec4(c,1.0);\n#include <colorspace_fragment>\n}'
  }));dome.frustumCulled=false;dome.renderOrder=-100;scene.add(dome);
- return {sun,update(position){dome.position.copy(position);const x=Math.round(position.x*16)/16,z=Math.round(position.z*16)/16;sun.target.position.set(x,0,z);sun.position.set(x+SUN_OFFSET[0],SUN_OFFSET[1],z+SUN_OFFSET[2]);}};
+ return {sun,update(position){const biome=biomeAt(position.x,position.z);const cover=biome.cover;
+ const targetFar=THREE_CLAMP(145-105*cover,40,145);
+ const targetNear=THREE_CLAMP(targetFar*.27,12,38);
+ fogFar+=(targetFar-fogFar)*.025;fogNear+=(targetNear-fogNear)*.025;
+ scene.fog.near=fogNear;scene.fog.far=fogFar;
+ dome.position.copy(position);const x=Math.round(position.x*16)/16,z=Math.round(position.z*16)/16;sun.target.position.set(x,0,z);sun.position.set(x+SUN_OFFSET[0],SUN_OFFSET[1],z+SUN_OFFSET[2]);}};
 }
 // Aperiodic world-scale color variation plus a fine stochastic surface map.
 export function groundNoise(x,z){
