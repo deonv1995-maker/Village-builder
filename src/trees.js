@@ -24,7 +24,17 @@ export function createTrees(THREE,root,worldSize,spawnLog){
  leaves.instanceMatrix.needsUpdate=true;leaves.instanceColor.needsUpdate=true;pivot.add(leaves);tree.add(base,pivot);for(let i=0;i<4;i++){const a=phase+i*1.57,dir=new THREE.Vector3(Math.cos(a),-.42,Math.sin(a)).normalize(),r=new THREE.Mesh(rootGeo,bark);r.position.set(Math.cos(a)*.24,.10,Math.sin(a)*.24);r.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);tree.add(r);}pivot.scale.set(.88+.24*Math.abs(Math.sin(phase)),.85+.32*Math.abs(Math.cos(phase)),.88+.24*Math.abs(Math.sin(phase)));tree.userData.pivot=pivot;crowns.push({tree,leaves,phase,level:0});root.add(tree);
  }
  spawn(2,-5);spawn(-4,-6);let seed=9876;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
- for(let i=0;i<2200&&root.children.filter(o=>o.userData.kind==='tree').length<235;i++){const radius=i<100?30:worldSize/2-4,x=(random()*2-1)*radius,z=(random()*2-1)*radius,b=biomeAt(x,z);if(Math.hypot(x,z)>7&&!waterAt(x,z)&&random()<.008+b.cover*b.cover*b.cover*.95&&!root.children.some(o=>o.userData.kind==='tree'&&Math.hypot(o.position.x-x,o.position.z-z)<(b.cover>.66?2.25:3.5)))spawn(x,z);}
+ // Fixed-seed forest pockets: clustered canopy without filling clearings or changing the map.
+ const treePositions=[...root.children].filter(o=>o.userData.kind==='tree').map(o=>({x:o.position.x,z:o.position.z}));
+ function tryTree(x,z){const b=biomeAt(x,z),dense=b.cover>.62;const spacing=dense?2.05:3.7;
+ if(Math.abs(x)>worldSize/2-4||Math.abs(z)>worldSize/2-4||Math.hypot(x,z)<7||waterAt(x,z)||b.cover<.37||treePositions.some(p=>Math.hypot(p.x-x,p.z-z)<spacing))return false;
+ spawn(x,z);treePositions.push({x,z});return true;}
+ // First grow irregular groves from biome-selected centres, then scatter a few edge trees.
+ for(let grove=0;grove<100&&treePositions.length<255;grove++){const cx=(random()*2-1)*(worldSize/2-10),cz=(random()*2-1)*(worldSize/2-10),b=biomeAt(cx,cz);
+ if(b.cover<.56||waterAt(cx,cz))continue;
+ const count=3+Math.floor(random()*9),radius=4+random()*9;
+ for(let j=0;j<count&&treePositions.length<255;j++){const angle=random()*Math.PI*2,r=radius*Math.sqrt(random());tryTree(cx+Math.cos(angle)*r,cz+Math.sin(angle)*r);}}
+ for(let i=0;i<900&&treePositions.length<255;i++){const x=(random()*2-1)*(worldSize/2-4),z=(random()*2-1)*(worldSize/2-4);if(random()<biomeAt(x,z).cover*.34)tryTree(x,z);}
  function directionFrom(tree,player){const direction=new THREE.Vector3(tree.position.x-player.x,0,tree.position.z-player.z);if(direction.lengthSq()<.0001)direction.set(0,0,-1);return direction.normalize();}
  function axisFor(direction){return new THREE.Vector3(direction.z,0,-direction.x);}
  function shake(tree,player){if(tree.userData.falling)return;shaking.set(tree,{axis:axisFor(directionFrom(tree,player)),time:0});}
