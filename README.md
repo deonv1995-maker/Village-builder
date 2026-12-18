@@ -1,4 +1,16 @@
-# Village Builder
+# The Village Builder · Founders
+
+A mobile-first, single-player founding campaign on the fixed starter valley. The charter takes a player from their first cottage to a stocked village that has survived winter. The valley is 200 m across in this build.
+
+- Drag the left half to look and the right half to move. Tap the right half to interact. On keyboard, use WASD and E. Use Make & Build to craft and equip a hammer before building.
+- Journal links housing, jobs, provisions, three garden plots, trade, resting and the founding charter. Outdoor residents visually follow their workdays. Production and household consumption settle at dawn, while hunting, cooking, and manual construction still happen in the world.
+- The versioned browser-local save restores inventory, hands, player pose, construction, settlement, altered resource nodes, dropped items, fires and drying racks. Wildlife restarts when the page opens. Browser profiles and URL origins keep separate saves. Sandbox mode uses a separate slot and is available with `?sandbox=1`.
+- Serve this directory over HTTP. The stable GitHub Pages entry point is separate from the Founders release under `founders/`.
+
+--- 
+
+## Development history
+
 Independent mobile-first browser game. v0.0.1: first-person movement foundation.
 
 - Left screen half: drag to look; right half: floating movement joystick. Simultaneous touch supported.

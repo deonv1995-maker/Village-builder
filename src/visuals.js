@@ -7,7 +7,7 @@ export function configureAtmosphere(T,scene){
  scene.background=new T.Color(sky);scene.fog=new T.Fog(sky,30,110);
  // Local biome determines sightlines; smooth transitions avoid abrupt fog changes.
  let fogNear=30,fogFar=110;
- scene.add(new T.HemisphereLight(0xd8e9ff,0x88745a,1.65));
+ const ambient=new T.HemisphereLight(0xd8e9ff,0x88745a,1.65);scene.add(ambient);
  const sun=new T.DirectionalLight(0xffdfae,3.1);
  sun.position.set(...SUN_OFFSET);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  Object.assign(sun.shadow.camera,{left:-19,right:19,top:19,bottom:-19,near:1,far:100});
@@ -18,7 +18,16 @@ export function configureAtmosphere(T,scene){
  vertexShader:'varying vec3 vDir; void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
  fragmentShader:'varying vec3 vDir; uniform vec3 sunDir; uniform vec3 horizon; uniform vec3 zenith; void main(){vec3 d=normalize(vDir);float h=pow(max(d.y,0.0),0.65);vec3 c=mix(horizon,zenith,h);float s=max(dot(d,sunDir),0.0);c+=vec3(0.23,0.14,0.06)*pow(s,12.0);c=mix(c,vec3(1.0,0.89,0.66),smoothstep(0.9993,0.9998,s));gl_FragColor=vec4(c,1.0);\n#include <colorspace_fragment>\n}'
  }));dome.frustumCulled=false;dome.renderOrder=-100;scene.add(dome);
- return {sun,update(position){const biome=biomeAt(position.x,position.z);const cover=biome.cover;
+ const daytime=new T.Color(sky),night=new T.Color(0x526785);
+ const zenithDay=new T.Color(0x648eb6),zenithNight=new T.Color(0x263956);
+ return {sun,update(position,hour=12){
+ const light=THREE_CLAMP((Math.sin((hour-6)/24*Math.PI*2)+.15)*2.4,0,1);
+ sun.intensity=.18+2.92*light;
+ ambient.intensity=.62+1.03*light;
+ scene.fog.color.copy(night).lerp(daytime,light);
+ dome.material.uniforms.horizon.value.copy(scene.fog.color);
+ dome.material.uniforms.zenith.value.copy(zenithNight).lerp(zenithDay,light);
+ const biome=biomeAt(position.x,position.z);const cover=biome.cover;
  const targetFar=THREE_CLAMP(145-105*cover,40,145);
  const targetNear=THREE_CLAMP(targetFar*.27,12,38);
  fogFar+=(targetFar-fogFar)*.025;fogNear+=(targetNear-fogNear)*.025;

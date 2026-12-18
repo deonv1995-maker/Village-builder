@@ -17,7 +17,13 @@ export function createFireplaces(T,root,inventory,camera,scene,resources,collisi
  function cancel(){if(ghost){scene.remove(ghost);ghost.geometry.dispose();ghost.material.dispose();}ghost=null;hud.hidden=true;}
  function begin(){cancel();if(!inventory.count('campfire'))return;ghost=new T.Mesh(new T.CylinderGeometry(.55,.55,.08,16),new T.MeshBasicMaterial({color:0x66dd88,transparent:true,opacity:.45}));scene.add(ghost);hud.hidden=false;}
  function update(paused){if(!ghost)return;ghost.visible=!paused;hud.hidden=paused;if(paused)return;const x=camera.position.x-Math.sin(camera.rotation.y)*2.5,z=camera.position.z-Math.cos(camera.rotation.y)*2.5,y=heightAt(x,z);ghost.position.set(x,y+.04,z);valid=Math.abs(x)<99&&Math.abs(z)<99;for(const dx of [-.5,0,.5])for(const dz of [-.5,0,.5])if(waterAt(x+dx,z+dz)||Math.abs(heightAt(x+dx,z+dz)-y)>.15)valid=false;const b=new T.Box3(new T.Vector3(x-.55,y-.2,z-.55),new T.Vector3(x+.55,y+2,z+.55));for(const o of [...root.children,...resources.root.children])if(b.intersectsBox(new T.Box3().setFromObject(o)))valid=false;ghost.material.color.setHex(valid?0x66dd88:0xff6666);hud.firstElementChild.textContent=valid?'Tap to place campfire':'Clear, dry, level ground required';}
- function place(){update(false);if(!valid||!inventory.consume({campfire:1}))return;const g=model();g.position.copy(ghost.position);g.position.y-=.04;root.add(g);collision.add(g);cancel();}
+ function addCampfire(position){const g=model();g.userData.campfire=true;g.position.fromArray(position);root.add(g);collision.add(g);return g;}
+ function place(){update(false);if(!valid||!inventory.consume({campfire:1}))return;const {x,y,z}=ghost.position;addCampfire([x,y-.04,z]);cancel();}
+ function indoor(){const result=[];root.traverse(o=>{if(o.userData.fireplace&&!o.userData.campfire)result.push(o);});return result;}
+ function savedState(o){const s=fires.get(o);return s?{remaining:s.remaining,cook:s.cook}:null;}
+ function apply(o,s){if(o&&s)Object.assign(stateFor(o),s);}
+ function snapshot(){return {indoor:indoor().map(savedState),outdoor:root.children.filter(o=>o.userData.campfire).map(o=>({position:o.position.toArray(),state:savedState(o)}))};}
+ function restore(saved){if(!saved)return;indoor().forEach((o,i)=>apply(o,saved.indoor[i]));for(const row of saved.outdoor)apply(addCampfire(row.position),row.state);}
  document.querySelector('#campfire-cancel').addEventListener('click',cancel);
- return {target,use,describe,step,begin,cancel,update,place,get placing(){return !!ghost;}};
+ return {target,use,describe,step,begin,cancel,update,place,snapshot,restore,get placing(){return !!ghost;}};
 }

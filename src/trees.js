@@ -89,13 +89,26 @@ export function createTrees(THREE,root,worldSize,spawnLog){
    }
   }
  }
+ function makeStump(tree){
+  tree.remove(tree.userData.pivot);
+  tree.userData={kind:'stump'};
+  const cap=new THREE.Mesh(new THREE.CircleGeometry(.27,24),cutMat);
+  cap.rotation.x=-Math.PI/2;
+  cap.position.y=h+.002;
+  tree.add(cap);
+  for(const geometry of rings){
+   const ring=new THREE.Mesh(geometry,ringMat);
+   ring.rotation.x=-Math.PI/2;
+   ring.position.y=h+.004;
+   tree.add(ring);
+  }
+ }
+ function finishFalls(){if(falling.length)step(TREE.fallDuration);}
  function step(dt){
  for(const [tree,s] of shaking){s.time+=dt;const t=Math.min(1,s.time/TREE.shakeDuration);tree.userData.pivot.quaternion.setFromAxisAngle(s.axis,TREE.shakeAngle*Math.sin(t*Math.PI*4)*(1-t));if(t===1)shaking.delete(tree);}
  for(let i=falling.length-1;i>=0;i--){const f=falling[i];f.time+=dt;const t=Math.min(1,f.time/TREE.fallDuration);const pivot=f.tree.userData.pivot;pivot.quaternion.setFromAxisAngle(f.axis,Math.PI/2*t*t+TREE.shakeAngle*Math.sin(t*12*Math.PI)*Math.max(0,1-t*5));if(t<1)continue;
- const {x,z}=f.tree.position;f.tree.remove(pivot);f.tree.userData={kind:'stump'};
- const cap=new THREE.Mesh(new THREE.CircleGeometry(.27,24),cutMat);cap.rotation.x=-Math.PI/2;cap.position.y=h+.002;f.tree.add(cap);
- for(const geometry of rings){const ring=new THREE.Mesh(geometry,ringMat);ring.rotation.x=-Math.PI/2;ring.position.y=h+.004;f.tree.add(ring);}
+ const {x,z}=f.tree.position;makeStump(f.tree);
  const angle=Math.atan2(-f.direction.z,f.direction.x);for(let j=0;j<TREE.logs;j++){const distance=.65+j*1.1;const limit=worldSize/2-.8;spawnLog(Math.max(-limit,Math.min(limit,x+f.direction.x*distance)),Math.max(-limit,Math.min(limit,z+f.direction.z*distance)),angle);}falling.splice(i,1);}
  }
- return {shake,fell,step,updateVisuals};
+ return {shake,fell,step,updateVisuals,makeStump,finishFalls,get falling(){return falling.length>0;}};
 }

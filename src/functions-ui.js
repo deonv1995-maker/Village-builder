@@ -20,12 +20,12 @@ export function createFunctionsUI(inventory,crafting,equipment,onBuilding,onDrop
  function back(){if(category){category=null;page=0;draw();}else close();}
  function highlight(i){selected=i;nodes.forEach((b,j)=>b.classList.toggle('highlight',i===j));hint.textContent=i>=0?items[i].label+(items[i].detail?' · '+items[i].detail:''):'Swipe in the direction of your choice · release';}
  function commit(i){const item=items[i];if(!item)return;if(!category){category=item.id;page=0;draw();return;}if(item.disabled){hint.textContent='Not enough materials';return;}if(item.next){page=(page+1)%Math.ceil(choices(category).length/5);draw();return;}close();const message=item.run();if(message)document.querySelector('#action-notice').textContent=message;}
- overlay.addEventListener('pointerdown',e=>{if(gesture||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.target};overlay.setPointerCapture(e.pointerId);highlight(nodes.indexOf(e.target));});
+ overlay.addEventListener('pointerdown',e=>{if(gesture||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.target.closest("button")};overlay.setPointerCapture(e.pointerId);highlight(nodes.indexOf(e.target.closest(".radial-choice")));});
  function move(e){if(gesture?.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;highlight(Math.hypot(dx,dy)>=12?radialIndex(dx,dy,items.length):nodes.indexOf(gesture.button));}
  overlay.addEventListener('pointermove',move);
  overlay.addEventListener('pointerup',e=>{if(gesture?.id!==e.pointerId)return;move(e);const g=gesture,i=selected;gesture=null;if(i>=0){highlight(-1);commit(i);}else if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<12){if(g.button===center)back();else{const index=nodes.indexOf(g.button);if(index>=0)commit(index);else if(outsideWheel(g.x,g.y)&&outsideWheel(e.clientX,e.clientY))close();}}});
  for(const event of ['pointercancel','lostpointercapture'])overlay.addEventListener(event,e=>{if(gesture?.id===e.pointerId){gesture=null;highlight(-1);}});
- overlay.addEventListener('click',e=>{if(e.detail!==0)return;if(e.target===center)back();else{const i=nodes.indexOf(e.target);if(i>=0)commit(i);}});
+ overlay.addEventListener('click',e=>{if(e.detail!==0)return;if(e.target===center)back();else{const i=nodes.indexOf(e.target.closest(".radial-choice"));if(i>=0)commit(i);}});
  addEventListener('keydown',e=>{if(!overlay.hidden&&!e.repeat&&(e.code==='Escape'||e.code==='KeyF')){e.preventDefault();e.stopImmediatePropagation();back();}},true);
  return {get open(){return !overlay.hidden;},show,close};
 }

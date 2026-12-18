@@ -1,16 +1,88 @@
-import {ITEMS} from './items.js?v=0.0.50';
-export function createSurvival(inventory,nearWater){
- const state={day:1,hour:8,food:100,water:100,health:100};
- const clamp=n=>Math.max(0,Math.min(100,n));
- const hud=document.createElement('section');
- hud.style.cssText='position:fixed;left:10px;bottom:12px;z-index:6;background:#17251de8;color:#fff;padding:8px;border-radius:8px;font:12px system-ui;max-width:45vw';
- const label=document.createElement('div');hud.append(label);
- function button(name,action){const b=document.createElement('button');b.textContent=name;b.style.cssText='margin:4px 4px 0 0;padding:8px;background:#344c38;color:white;border:1px solid #809078;border-radius:5px';b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',()=>{action();render();});hud.append(b);return b;}
- const eat=button('Eat',()=>{for(const [id,value] of [['cookedMeat',30],['driedMeat',25],['berry',10]])if(state.food<100&&inventory.consume({[id]:1})){state.food=clamp(state.food+value);break;}});
- const drink=button('Drink',()=>{if(nearWater())state.water=100;});
- document.body.append(hud);
- function render(){label.textContent='Day '+state.day+' · '+String(Math.floor(state.hour)).padStart(2,'0')+':'+String(Math.floor(state.hour%1*60)).padStart(2,'0')+' | HP '+Math.ceil(state.health)+' · Food '+Math.ceil(state.food)+' · Water '+Math.ceil(state.water);eat.disabled=state.food>=100||!['cookedMeat','driedMeat','berry'].some(id=>inventory.count(id)>0);drink.disabled=!nearWater()||state.water>=100;}
- let elapsed=0;
- render();
- return {state,step(dt,paused){hud.hidden=paused;if(paused)return;state.hour+=dt/60;if(state.hour>=24){state.hour-=24;state.day++;}state.food=clamp(state.food-dt/36);state.water=clamp(state.water-dt/24);state.health=clamp(state.health+dt*(state.food===0||state.water===0?-.08:state.food>70&&state.water>70?.04:0));if(state.health===0){state.health=100;state.food=60;state.water=60;state.day++;}elapsed+=dt;if(elapsed>=.5){elapsed=0;render();}}};
+import { seasonOf } from './settlement.js';
+
+const FOODS = [['cookedMeat', 44], ['driedMeat', 36], ['berry', 18]];
+const SECONDS_PER_HOUR = 16;
+const clamp = value => Math.max(0, Math.min(100, value));
+
+export function createSurvival(inventory, nearWater, initial, onDawn, onCollapse) {
+  const state = initial ?? { day: 1, hour: 8, food: 100, water: 100, health: 100 };
+  const hud = document.querySelector('#survival');
+  const label = hud.querySelector('output');
+  const eat = document.querySelector('#eat');
+  const drink = document.querySelector('#drink');
+  const notice = document.querySelector('#survival-notice');
+  let elapsed = 0;
+  let remainingNotice = 0;
+
+  function notify(message) {
+    notice.textContent = message;
+    remainingNotice = 6;
+  }
+
+  function render() {
+    const hour = String(Math.floor(state.hour)).padStart(2, '0');
+    const minute = String(Math.floor(state.hour % 1 * 60)).padStart(2, '0');
+    label.textContent = `${seasonOf(state.day)} · ${hour}:${minute} · Health ${Math.ceil(state.health)} · Food ${Math.ceil(state.food)} · Water ${Math.ceil(state.water)}`;
+    eat.disabled = state.food >= 99 || !FOODS.some(([id]) => inventory.count(id));
+    drink.disabled = state.water >= 99 || !nearWater();
+  }
+
+  eat.addEventListener('click', () => {
+    if (state.food >= 99) return;
+    for (const [id, value] of FOODS) {
+      if (!inventory.consume({ [id]: 1 })) continue;
+      state.food = clamp(state.food + value);
+      break;
+    }
+    render();
+  });
+  drink.addEventListener('click', () => {
+    if (nearWater()) state.water = 100;
+    render();
+  });
+
+  function dawn() {
+    state.day++;
+    return onDawn(state.day);
+  }
+
+  function rest() {
+    const message = dawn();
+    state.hour = 6;
+    state.food = clamp(state.food - 12);
+    state.water = clamp(state.water - 16);
+    state.health = clamp(state.health + 10);
+    render();
+    return message;
+  }
+
+  function step(dt, paused) {
+    if (hud.hidden !== paused) hud.hidden = paused;
+    if (paused) return;
+    const before = state.hour;
+    state.hour = (state.hour + dt / SECONDS_PER_HOUR) % 24;
+    if (before < 6 && state.hour >= 6) notify(dawn());
+    state.food = clamp(state.food - dt / 23);
+    state.water = clamp(state.water - dt / 18);
+    state.health = clamp(state.health + dt * (state.food <= 0 || state.water <= 0 ? -.25 : state.food > 70 && state.water > 70 ? .12 : 0));
+    if (state.health === 0) {
+      state.health = 65;
+      state.food = 30;
+      state.water = 55;
+      onCollapse();
+      notify('You collapsed and woke at the clearing.');
+    }
+    if (remainingNotice > 0) {
+      remainingNotice -= dt;
+      if (remainingNotice <= 0) notice.textContent = '';
+    }
+    elapsed += dt;
+    if (elapsed >= .25) {
+      elapsed = 0;
+      render();
+    }
+  }
+
+  render();
+  return { state, step, rest };
 }
