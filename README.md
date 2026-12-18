@@ -198,3 +198,6 @@ Eight shared rock and curved twig geometry variants, denser grass, pointed shoot
 
 ### v0.0.61 · Visual V17
 Tapered curved trunks, exposed roots, seven irregular branches, instanced folded leaf clusters and deterministic crown size variation. Tree locations, health, felling and log rewards retained. Mobile performance and appearance require runtime testing.
+
+### v0.0.62 · Visual V18
+Articulated rabbit anatomy and movement-driven hopping, shared raw/dried meat mesh with fat colouring and dried shrinkage. Hunting rules and drying duration unchanged. Runtime validation pending.
