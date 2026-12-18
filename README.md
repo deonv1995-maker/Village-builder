@@ -242,3 +242,7 @@ Curved leaf silhouettes, connected fern fronds, fuller branched shrubs, clustere
 ## World atmosphere test — December 2026
 
 The initial visibility pass uses the existing deterministic biome coverage to blend fog distances continuously as the player moves. Dense forest approaches a 40 m fog end distance, while open terrain approaches 145 m; fog start tracks 27% of the end distance. The existing world footprint, tree generation, resource systems, and gameplay remain unchanged. This is the first fog-only pass, not the planned full canopy/undergrowth refinement or world expansion. Validate mobile performance, forest visibility, and transitions before increasing foliage density. The fixed-map, future-NPC-settlement world design remains a separate expansion phase.
+
+
+### v0.0.72 — Forest V30
+Fixed 200 m map and biome fog unchanged. Broader asymmetric crowns, taller varied decorative saplings and shrubs, additional understory clusters; tree count cap retained at 310 and foliage shadow radius reduced to 24 m. Mobile frame rate and visual acceptance pending. Future paths and map expansion remain separate work.
