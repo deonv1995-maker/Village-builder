@@ -1,0 +1,3 @@
+export const SPECIES=Object.freeze({rabbit:{name:'Rabbit',health:25,speed:.8,fleeSpeed:3.5,alert:5,yields:{meat:2,fur:1,leather:1}},deer:{name:'Deer',health:100,speed:1.1,fleeSpeed:5.5,alert:10,yields:{meat:8,fur:2,leather:4}}});
+export function damageAnimal(a,damage){if(a.health<=0)return false;a.health=Math.max(0,a.health-damage);a.alertTime=8;return true;}
+export function skinAnimal(a,inventory,equipment,items){if(a.health>0||a.harvested)return 'No carcass';if(equipment.active?.toolType!=='knife')return 'Equip a stone knife';if(!inventory.exchangeMany({},Object.entries(a.def.yields).map(([id,quantity])=>({item:items[id],quantity}))))return 'Inventory full';a.harvested=true;equipment.wear(items.knife.wear);return 'Collected meat, fur and leather';}
