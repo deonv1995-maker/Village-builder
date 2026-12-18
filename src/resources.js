@@ -7,7 +7,7 @@ import {buildingMaterial} from './building-materials.js?v=visual8';
 import {waterAt} from './water.js?v=visual8';
 import {heightAt} from './terrain.js?v=visual9';
 import {ITEMS} from './items.js?v=0.0.50';
-import {createTrees} from './trees.js?v=roots461';
+import {createTrees} from './trees.js?v=roots462';
 import {createClayDeposits} from './excavation.js?v=visual16';
 import {createShoots} from './shoots.js?v=visual23';
 export function createResources(THREE,scene,worldSize){
