@@ -201,3 +201,6 @@ Tapered curved trunks, exposed roots, seven irregular branches, instanced folded
 
 ### v0.0.62 · Visual V18
 Articulated rabbit anatomy and movement-driven hopping, shared raw/dried meat mesh with fat colouring and dried shrinkage. Hunting rules and drying duration unchanged. Runtime validation pending.
+
+### v0.0.63 · Visual V19
+Shaded original SVG item artwork, compact inventory with occupancy count, refined radial choices, unified HUD and dialogs, responsive landscape styling. Input gestures and inventory rules unchanged. Browser and mobile validation pending.
