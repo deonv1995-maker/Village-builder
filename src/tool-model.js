@@ -8,6 +8,7 @@ export function createToolModel(T,id,{held=false}={}){
  function wrap(x,y,z,r,count){const pts=Array.from({length:count*16+1},(_,i)=>{const a=i/16*Math.PI*2;return new T.Vector3(x+r*Math.cos(a),y+i/16*.008,z+r*Math.sin(a));});mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),count*16,.0035,5,false),rope);}
  function blade(outline,depth,mat,x,y,z){const s=new T.Shape();outline.forEach(([a,b],i)=>i?s.lineTo(a,b):s.moveTo(a,b));s.closePath();const geo=new T.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.008,bevelThickness:.006});geo.translate(0,0,-depth/2);return mesh(geo,mat,x,y,z);}
  if(id==='axe'){shaft(.63,.027);blade([[-.17,-.075],[-.19,-.015],[-.17,.075],[-.08,.10],[.035,.05],[.045,-.035],[-.07,-.06]],.052,stone,0,.48,-.04);wrap(0,.405,-.04,.037,9);}
+ else if(id==='knife'){shaft(.20,.023,.04,.005);blade([[-.035,0],[-.055,.11],[-.015,.25],[.04,.15],[.035,0]],.018,stone,0,.13,-.04);wrap(0,.11,-.04,.027,5);}
  else if(id==='shovel'){shaft(.62,.028);blade([[-.04,-.13],[-.10,-.035],[-.095,.065],[-.06,.13],[.025,.14],[.085,.09],[.10,-.02],[.04,-.13]],.025,wood,0,.53,-.04);wrap(0,.39,-.04,.035,7);}
  else if(id==='hammer'){shaft(.48,.029,.16);const h=mesh(new T.CylinderGeometry(.076,.088,.25,12,3),wood,-.025,.39,-.04);h.rotation.z=Math.PI/2;wrap(0,.32,-.04,.035,6);}
  else if(id==='spear'){shaft(1.4,.023,.22,.012);blade([[-.025,-.11],[-.033,-.04],[0,.14],[.029,-.035],[.021,-.11]],.018,wood,0,1.02,-.04);wrap(0,.91,-.04,.026,5);}
