@@ -1,8 +1,8 @@
 import {height,villageSites,paths,pathDistance,hash} from './world.js';
-// Alpha 7: distinct structural footprints, open bays, cross-wing and barn roof; shared collision and material batching.
+// Alpha 8: clear entrance circulation, roof-profile gables, functional annex furnishings and shared collision footprints.
 export function createVillage(T,scene){
  const root=new T.Group(), buildings=[],doors=[];
- const mat=(c)=>new T.MeshLambertMaterial({color:c,flatShading:true});
+ const materials=new Map();const mat=(c)=>{if(!materials.has(c))materials.set(c,new T.MeshLambertMaterial({color:c,flatShading:true}));return materials.get(c);};
  const m={stone:mat(0x898477),mortar:mat(0x645e52),plaster:mat(0xe0cba5),wood:mat(0x795035),trim:mat(0xa77b4d),roof:mat(0xc49a43),thatch:mat(0xe0b95e),shadow:mat(0x34291f),door:mat(0x59402d),glass:mat(0x4c6661),iron:mat(0x302c28)};
  const box=(g,w,h,d,x,y,z,material,rz=0)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.rotation.z=rz;g.add(o);return o;};
  const beam=(g,a,b,r,material)=>{const d=new T.Vector3().subVectors(b,a),o=new T.Mesh(new T.CylinderGeometry(r*.83,r,d.length(),6),material);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(o);return o;};
@@ -82,28 +82,28 @@ export function createVillage(T,scene){
  }
  for(const z of [d/2+.12])for(const side of [-1,1])beam(g,new T.Vector3(side*2.35,.45,z),new T.Vector3(side*.7,1.25,z),.09,m.wood);
  // Asymmetric sheltered entry with golden lean-to and exposed supports.
- for(const x of (style===1||style===3?[-2.15,2.15]:[-.95,.95]))beam(g,new T.Vector3(x,.2,-3.35),new T.Vector3(x,2.25,-3.35),.105,m.wood);
+ if(style===0){for(const x of [-1.18,1.18])beam(g,new T.Vector3(x,.2,-3.35),new T.Vector3(x,2.25,-3.35),.105,m.wood);
  const porch=box(g,style===1||style===3?4.8:style===2?3.3:2.35,.22,style===2?2.1:1.65,0,2.48,-2.95,roofMats[1]);porch.rotation.x=-.30;
  box(g,2.05,.17,1.15,0,.18,-2.95,m.stone);
- for(const x of [-.95,.95])beam(g,new T.Vector3(x,1.65,-3.35),new T.Vector3(x,2.3,-2.45),.075,m.trim);
+ for(const x of [-1.18,1.18])beam(g,new T.Vector3(x,1.65,-3.35),new T.Vector3(x,2.3,-2.45),.075,m.trim);}
  beam(g,new T.Vector3(0,ridge+.06,-roofFront),new T.Vector3(0,ridge+.06,roofFront),.13,m.trim);
  // Gable infill and decorative diagonal bracing.
  for(const z of [-d/2-.015,d/2+.015]){
- const verts=[-w/2,eave,z,w/2,eave,z,0,ridge-.12,z];
- const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setIndex([0,1,2]);geo.computeVertexNormals();
+ const verts=[],indices=[];for(let i=0;i<=16;i++){const x=-w/2+w*i/16;verts.push(x,eave,z,x,roofY(Math.abs(x)/roofHalf)-.07,z);if(i<16){const k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2);}}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();
  g.add(new T.Mesh(geo,new T.MeshLambertMaterial({color:0xa68a65,side:T.DoubleSide})));
  beam(g,new T.Vector3(-w/2,eave,z-.02),new T.Vector3(0,ridge-.12,z-.02),.09,m.wood);
  beam(g,new T.Vector3(w/2,eave,z-.02),new T.Vector3(0,ridge-.12,z-.02),.09,m.wood);
  }
  // Off-centre masonry chimney and a small timber entrance step.
  if(style===0||style===3){box(g,.68,ridge-2,.66,1.35,(ridge+2)/2,.55,m.stone);box(g,.85,.18,.83,1.35,ridge+.1,.55,m.mortar);}
- box(g,1.75,.22,.85,0,.23,-d/2-.68,m.stone);
+ box(g,style===4?2.8:1.75,.22,.85,0,.23,style===2?-4.55:-d/2-.68,m.stone);
  // Irregular faceted stone skirt and a small woodpile lend the house a lived-in silhouette.
  const rockGeo=new T.DodecahedronGeometry(1,0);
  for(const side of (style===0||style===1||style===3?[1]:[-1,1]))for(let i=0;i<12;i++){const o=new T.Mesh(rockGeo,i%4===0?m.mortar:m.stone);o.position.set(side*2.55,.22,-2.1+i*.38);o.scale.set(.24,.23+seed(i)*.09,.25);o.rotation.y=i*2.4;g.add(o);}
- for(let i=0;i<7;i++){const x=1.75+(i%3)*.24,y=.19+Math.floor(i/3)*.24;beam(g,new T.Vector3(x,y,-2.65),new T.Vector3(x,y,-3.05),.12,m.wood);}
+ if(style===0)for(let i=0;i<7;i++){const x=1.75+(i%3)*.24,y=.19+Math.floor(i/3)*.24;beam(g,new T.Vector3(x,y,-2.65),new T.Vector3(x,y,-3.05),.12,m.wood);}
  // Cross-wing and open work bays are real geometry, not facade decoration.
- const annex=(x,z,ww,dd,hh,material)=>{box(g,ww,.3,dd,x,.15,z,m.stone);box(g,ww,.1,dd,x,.31,z,m.trim);buildings.push({g,w:ww,d:dd,cx:x,cz:z,walls:[],furniture:[],floor:.35});};
+ const annex=(x,z,ww,dd,hh,material)=>{box(g,ww,.3,dd,x,.15,z,m.stone);box(g,ww,.1,dd,x,.31,z,m.trim);for(let i=0;i<Math.ceil(ww/.25);i++){const n=Math.ceil(ww/.25);box(g,ww/n-.012,.035,dd-.04,x-ww/2+(i+.5)*ww/n,.36,z,plankMats[i%4]);}buildings.push({g,w:ww,d:dd,cx:x,cz:z,walls:[],furniture:[],floor:.35});};
  if(style===0){annex(-3.45,.65,2.1,2.8,2.5,m.plaster);solid(.18,2.15,2.8,-4.5,1.425,.65);for(const z of [-.75,2.05])solid(2.1,2.15,.18,-3.45,1.425,z);for(const side of [-1,1]){const roof=box(g,2.5,.24,1.85,-3.45,3.05,.65+side*.72,m.thatch);roof.rotation.x=side*.65;}for(const z of [-.75,2.05])box(g,2.1,.18,.18,-3.45,2.5,z,m.wood);}
  if(style===1||style===3){annex(-3.55,0,2.1,4.3,2.5,m.wood);const canopy=box(g,2.8,.24,4.7,-3.65,eave-.15,0,roofMats[0]);canopy.rotation.z=.22;for(const z of [-2,0,2])solid(.2,eave-.5,.2,-4.55,(eave+.2)/2,z,m.wood);if(style===3){solid(1.25,.85,1.2,-3.6,.78,1.2,m.stone);box(g,.85,.15,.85,-3.6,1.3,1.2,m.iron);box(g,.65,2.3,.65,-4.1,2.25,1.6,m.stone);}}
  if(style===2){annex(0,-3.25,4.6,1.9,2.4,m.wood);for(const x of [-2.15,2.15]){solid(.16,2.2,.16,x,1.4,-4.05,m.wood);box(g,.12,.12,1.7,x,1.05,-3.25,m.trim);}const canopy=box(g,4.9,.23,2.4,0,2.55,-3.25,roofMats[1]);canopy.rotation.x=-.18;}
@@ -116,20 +116,20 @@ export function createVillage(T,scene){
  const log=(x,y,z,len=.9,r=.15)=>beam(g,new T.Vector3(x,y,z-len/2),new T.Vector3(x,y,z+len/2),r,m.wood);
  const chest=(x,z)=>{furniture.push({x,z,w:.92,d:.62});box(g,.85,.55,.55,x,.65,z,m.wood);box(g,.92,.13,.62,x,.98,z,m.trim);for(const dx of [-.28,.28])box(g,.07,.65,.58,x+dx,.7,z,m.iron);};
  const table=(x,z)=>{furniture.push({x,z,w:1.4,d:.75});box(g,1.4,.13,.75,x,1.05,z,m.trim);for(const dx of [-.55,.55])for(const dz of [-.25,.25])box(g,.12,.65,.12,x+dx,.67,z+dz,m.wood);};
- if(site.type==='house'){for(const x of [-1.65,1.65]){furniture.push({x,z:.85,w:.9,d:1.75});box(g,.9,.27,1.75,x,.53,.85,m.wood);box(g,.83,.17,1.6,x,.75,.85,mat(0xc7b68a));box(g,.72,.15,.4,x,.88,1.4,mat(0xe9dfc8));box(g,.84,.08,.95,x,.87,.55,mat(0x8b5140));}chest(-1.6,-.85);table(1.5,-.85);box(g,1.05,.85,.55,0,.78,1.85,m.stone);box(g,.65,.45,.06,0,.66,1.54,m.shadow);box(g,1.2,.15,.75,0,1.25,1.85,m.stone);box(g,.7,1.4,.5,0,1.95,1.9,m.stone);}
- if(site.type==='woodcutting'){for(let i=0;i<12;i++)log(1.3+(i%3)*.31,.55+Math.floor(i/3)*.28,1.1,1.6);chest(-1.4,1.4);const stump=new T.Mesh(new T.CylinderGeometry(.39,.48,.65,9),m.wood);stump.position.set(-1.6,.35,-3.65);g.add(stump);box(g,.7,.06,.7,-1.6,.69,-3.65,m.trim);for(const z of [-.5,.5])for(const side of [-1,1])beam(g,new T.Vector3(.9+side*.4,.15,z),new T.Vector3(.9-side*.22,.85,z),.08,m.wood);log(.9,.94,0,1.65,.2);}
- if(site.type==='hunter'){table(1.55,.85);chest(-1.6,.9);for(const x of [-1.1,1.1])box(g,.12,1.8,.12,x,1,1.65,m.wood);box(g,2.35,.12,.12,0,1.85,1.65,m.wood);for(let i=0;i<4;i++)box(g,.22,.38,.08,-.75+i*.5,1.53,1.65,mat(0xa35b48));const bone=mat(0xe7d7b4);box(g,.3,.4,.16,0,2.85,-2.32,bone);for(const side of [-1,1]){beam(g,new T.Vector3(side*.12,2.98,-2.4),new T.Vector3(side*.48,3.38,-2.4),.045,bone);beam(g,new T.Vector3(side*.32,3.2,-2.4),new T.Vector3(side*.58,3.25,-2.4),.035,bone);}}
+ if(site.type==='house'){for(const x of [-3.45,1.65]){furniture.push({x,z:.85,w:.9,d:1.75});box(g,.9,.27,1.75,x,.53,.85,m.wood);box(g,.83,.17,1.6,x,.75,.85,mat(0xc7b68a));box(g,.72,.15,.4,x,.88,1.4,mat(0xe9dfc8));box(g,.84,.08,.95,x,.87,.55,mat(0x8b5140));}chest(-1.65,-1.65);table(1.5,-.85);furniture.push({x:0,z:1.85,w:1.2,d:.75});box(g,1.05,.85,.55,0,.78,1.85,m.stone);box(g,.65,.45,.06,0,.66,1.54,m.shadow);box(g,1.2,.15,.75,0,1.25,1.85,m.stone);box(g,.7,1.4,.5,0,1.95,1.9,m.stone);}
+ if(site.type==='woodcutting'){for(let i=0;i<12;i++)log(1.3+(i%3)*.31,.55+Math.floor(i/3)*.28,1.1,1.6);chest(-1.4,1.4);const stump=new T.Mesh(new T.CylinderGeometry(.39,.48,.65,9),m.wood);stump.position.set(-3.55,.68,-1.45);g.add(stump);box(g,.7,.06,.7,-3.55,1.02,-1.45,m.trim);furniture.push({x:-3.55,z:-1.45,w:.9,d:.9},{x:1.6,z:1.1,w:1.05,d:1.6},{x:.9,z:0,w:.9,d:1.65});for(const z of [-.5,.5])for(const side of [-1,1])beam(g,new T.Vector3(.9+side*.4,.15,z),new T.Vector3(.9-side*.22,.85,z),.08,m.wood);log(.9,.94,0,1.65,.2);}
+ if(site.type==='hunter'){furniture.push({x:0,z:1.65,w:2.35,d:.35});table(1.55,.85);chest(-1.6,.9);for(const x of [-1.1,1.1])box(g,.12,1.8,.12,x,1,1.65,m.wood);box(g,2.35,.12,.12,0,1.85,1.65,m.wood);for(let i=0;i<4;i++)box(g,.22,.38,.08,-.75+i*.5,1.53,1.65,mat(0xa35b48));const bone=mat(0xe7d7b4);box(g,.3,.4,.16,0,2.85,-2.32,bone);for(const side of [-1,1]){beam(g,new T.Vector3(side*.12,2.98,-2.4),new T.Vector3(side*.48,3.38,-2.4),.045,bone);beam(g,new T.Vector3(side*.32,3.2,-2.4),new T.Vector3(side*.58,3.25,-2.4),.035,bone);}}
  if(site.type==='workshop'){table(1.35,.8);chest(-1.4,1.2);box(g,.55,.18,.3,1.35,1.22,.8,m.iron);box(g,.22,.25,.22,1.35,1.08,.8,m.iron);for(let i=0;i<5;i++)box(g,.13,.07,.55,.8+i*.23,1.15,1.15,m.trim);}
- if(site.type==='storage'){for(let i=0;i<4;i++){const o=new T.Mesh(new T.CylinderGeometry(.32,.38,.75,10),m.trim);o.position.set(-1.8+i*.48,.45,1.3);g.add(o);for(const y of [.2,.65]){const ring=new T.Mesh(new T.CylinderGeometry(.39,.39,.07,10),m.iron);ring.position.set(o.position.x,y,1.3);g.add(ring);}}chest(1.5,1.3);}
+ if(site.type==='storage'){for(let i=0;i<4;i++){const o=new T.Mesh(new T.CylinderGeometry(.32,.38,.75,10),m.trim);o.position.set(-1.8+i*.85,.735,1.3);furniture.push({x:o.position.x,z:1.3,w:.78,d:.78});g.add(o);for(const y of [.48,.93]){const ring=new T.Mesh(new T.CylinderGeometry(.39,.39,.07,10),m.iron);ring.position.set(o.position.x,y,1.3);g.add(ring);}}chest(1.65,1.95);}
  // Shared interior finishing, with profession-specific contents.
  const shelf=(x,z)=>{furniture.push({x,z,w:1.15,d:.42});for(const dx of [-.53,.53])box(g,.1,1.55,.42,x+dx,1.12,z,m.wood);for(const y of [.55,1.05,1.55])box(g,1.15,.09,.43,x,y,z,m.trim);};
  const crate=(x,y,z)=>{box(g,.48,.43,.44,x,y,z,m.trim);for(const dx of [-.19,.19])box(g,.07,.46,.47,x+dx,y,z,m.wood);};
  const pot=(x,y,z)=>{const o=new T.Mesh(new T.CylinderGeometry(.12,.18,.25,9),mat(0xa46a46));o.position.set(x,y,z);g.add(o);};
- if(style===0){box(g,1.12,.025,1.6,0,.395,-.45,mat(0x944c3d));for(const x of [-.48,.48])box(g,.065,.028,1.6,x,.4,-.45,mat(0xd3b16e));pot(1.35,1.24,-.85);pot(1.7,1.24,-.85);for(const x of [-1.65,1.65])box(g,.9,.55,.1,x,.82,1.7,m.wood);}
+ if(style===0){box(g,1.12,.025,1.6,0,.395,-.45,mat(0x944c3d));for(const x of [-.48,.48])box(g,.065,.028,1.6,x,.4,-.45,mat(0xd3b16e));pot(1.35,1.24,-.85);pot(1.7,1.24,-.85);for(const x of [-3.45,1.65])box(g,.9,.55,.1,x,.82,1.7,m.wood);}
  if(style===1){for(const x of [-1.9,-.9])box(g,.12,1.3,.12,x,1,1.85,m.wood);for(const y of [.65,1.15])box(g,1.2,.12,.45,-1.4,y,1.85,m.trim);for(let i=0;i<4;i++)log(-1.8+i*.23,1.35,1.8,.48,.09);}
  if(style===2){const hide=mat(0x986b46);for(const x of [-1.5,-.85]){const o=new T.Mesh(new T.DodecahedronGeometry(1,0),hide);o.scale.set(.28,.55,.06);o.position.set(x,1.75,2.05);g.add(o);}pot(1.45,1.24,.85);}
- if(style===3){shelf(-1.55,-.65);for(let i=0;i<3;i++)crate(-1.9+i*.34,.81,-.65);for(let i=0;i<4;i++){box(g,.045,.48,.05,-1.95+i*.23,1.8,2.04,m.trim);box(g,.17,.09,.1,-1.95+i*.23,2.03,2.04,m.iron);}}
- if(style===4){shelf(-1.65,-.65);for(let i=0;i<3;i++)crate(-2+i*.35,.81,-.65);for(const x of [1.45,1.95]){crate(x,.58,-.7);crate(x,1.02,-.7);furniture.push({x,z:-.7,w:.48,d:.44});}for(const x of [-.6,0,.6]){const o=new T.Mesh(new T.DodecahedronGeometry(1,0),mat(0xb6a07a));o.scale.set(.25,.38,.24);o.position.set(x,.73,1.85);g.add(o);}}
+ if(style===3){shelf(-1.55,-.65);for(let i=0;i<2;i++)crate(-1.82+i*.54,.81,-.65);for(let i=0;i<4;i++){box(g,.045,.48,.05,-1.95+i*.23,1.8,2.04,m.trim);box(g,.17,.09,.1,-1.95+i*.23,2.03,2.04,m.iron);}}
+ if(style===4){shelf(-1.65,-.65);for(let i=0;i<2;i++)crate(-1.92+i*.54,.81,-.65);for(const x of [1.45,1.95]){crate(x,.58,-.7);crate(x,1.02,-.7);furniture.push({x,z:-.7,w:.48,d:.44});}for(const x of [-.6,0,.6]){const o=new T.Mesh(new T.DodecahedronGeometry(1,0),mat(0xb6a07a));o.scale.set(.25,.38,.24);o.position.set(x,.73,1.85);g.add(o);furniture.push({x,z:1.85,w:.5,d:.48});}}
  }
  // Batch all static architecture by material to avoid hundreds of draw calls per house.
  root.updateMatrixWorld(true);const batches=new Map(),remove=[];
